@@ -123,7 +123,7 @@ test('about page includes the requested personal text and original portrait', as
     'Dafür steht Anna Filippi Studio.',
   ]) assert.ok(html.includes(text), text);
   assert.ok(html.includes('So arbeite ich'));
-  for (const heading of ['Ausbildung &amp; Qualifikationen', 'Ausbildung &amp; praktische Erfahrung', 'Aktuelle Weiterbildungen', 'Zertifikate &amp; ergänzende Kenntnisse']) assert.ok(html.includes(`<h2>${heading}</h2>`) || html.includes(`<h3>${heading}</h3>`), heading);
+  for (const heading of ['Ausbildung &amp; Qualifikationen', 'Ausbildung &amp; praktische Erfahrung', 'Aktuelle Weiterbildungen', 'Zusätzliche Zertifikate']) assert.ok(html.includes(`<h2>${heading}</h2>`) || html.includes(`<h3>${heading}</h3>`), heading);
   for (const item of ['Fachoberschule – Technik und Elektronik', 'Abgeschlossene Ausbildung zur Verkäuferin', 'E-Commerce &amp; Fulfillment', '2026–2027 · 20 Monate', 'Abschlussziel: internationales Zertifikat', 'E-Commerce Management (10 Monate; IHK-Zertifikat als Abschlussziel)']) assert.ok(html.includes(item), item);
   assert.match(html, /<strong>Full-Stack-Webentwicklung<\/strong>/);
   assert.ok(!html.includes('Zukünftige Spezialisierung'));

@@ -84,7 +84,7 @@ export default function AboutPage() {
                 </ul>
               </section>
               <section>
-                <h3>Zertifikate &amp; ergänzende Kenntnisse</h3>
+                <h3>Zusätzliche Zertifikate</h3>
                 {/* Bestätigte Zertifikate können hier mit Titel und öffentlichem Nachweis ergänzt werden. */}
                 <ul>
                   <li>Digitales Marketing, SEO, GEO und AEO</li>
