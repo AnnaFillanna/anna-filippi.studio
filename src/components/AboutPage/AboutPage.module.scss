@@ -4,6 +4,7 @@
 .back { display: inline-block; color: inherit; text-decoration: none; border-bottom: 1px solid #650d2040; padding: 12px 0; font: 16px/1.7 $sans; letter-spacing: .12em; }
 .back:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; align-content: start; column-gap: 8%; row-gap: $space-lg; margin-top: 42px; }
+.biography { display: contents; }
 .intro { min-width: 0; grid-column: 1; grid-row: 1; }
 .copy { min-width: 0; grid-column: 1; grid-row: 2; }
 .eyebrow { font: 16px/1.7 $sans; letter-spacing: .16em; margin-bottom: 26px; }
@@ -41,6 +42,13 @@
   }
 }
 @media (min-width: 1024px) { .copy { display: flex; flex-direction: column; align-self: stretch; } }
+@media (min-width: 1025px) {
+  .biography { display: grid; grid-column: 1; grid-row: 1; grid-template-columns: minmax(0, 1fr); align-content: start; gap: $space-lg; min-width: 0; }
+  .intro, .copy, .approach { grid-column: 1; grid-row: auto; }
+  .copy { display: block; align-self: start; }
+  .portrait { grid-column: 2; grid-row: 1; align-self: start; }
+  .details { grid-column: 1 / -1; grid-row: 2; }
+}
 @media (max-width: 1024px) and (min-width: 901px) { .layout { column-gap: 5%; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } .text { font-size: 16px; } }
 @media (max-width: 900px) and (min-width: 881px) { .layout { column-gap: 5%; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } .text { font-size: 16px; } }
 @media (max-width: 880px) {
