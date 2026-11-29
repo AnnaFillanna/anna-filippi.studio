@@ -18,7 +18,7 @@ export default function Header() {
           srcSet="/images/anna-filippi-studio-logo.png 85w, /images/anna-filippi-studio-logo-2x.png 170w, /images/anna-filippi-studio-logo-4x.png 340w"
           sizes="(min-width: 1301px) 85px, 72px"
           width="85"
-          height="57"
+          height="56"
           alt=""
         />
       </a>
