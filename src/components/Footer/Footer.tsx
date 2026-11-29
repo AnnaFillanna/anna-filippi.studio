@@ -41,7 +41,7 @@ export default function Footer() {
           <SocialLinks
             iconsOnly
             className={styles.socialProfiles}
-            ariaLabel="Anna Filippi auf GitHub und LinkedIn"
+            ariaLabel="Anna Filippi auf GitHub, LinkedIn und XING"
           />
         </div>
         <img className={styles.mobileFlower} {...imageProps("/images/footer-orchid-mobile.png", "100vw")} alt="" aria-hidden="true" loading="lazy" decoding="async" />

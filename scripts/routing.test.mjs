@@ -166,12 +166,15 @@ test('software page contains only the software project, without the general port
 
  test('footer links point to the implemented legal pages', async () => {
   const html = await readFile('dist/index.html', 'utf8');
+  const aboutHtml = await readFile('dist/ueber-mich/index.html', 'utf8');
   assert.ok(html.includes('href="/impressum"'));
   assert.ok(html.includes('href="/datenschutz"'));
-  for (const [url, label] of [
+  const profiles = [
     ['https://github.com/AnnaFillanna', 'GitHub-Profil von Anna Filippi (öffnet in neuem Tab)'],
     ['https://www.linkedin.com/in/anna-filippi-studio/', 'LinkedIn-Profil von Anna Filippi (öffnet in neuem Tab)'],
-  ]) {
+    ['https://www.xing.com/profile/Anna_Filippi085827', 'XING-Profil von Anna Filippi (öffnet in neuem Tab)'],
+  ];
+  for (const [url, label] of profiles) {
     const link = [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)]
       .map(([markup]) => markup)
       .find((markup) => markup.includes(`href="${url}"`));
@@ -179,6 +182,7 @@ test('software page contains only the software project, without the general port
     assert.ok(link.includes(`aria-label="${label}"`));
     assert.ok(link.includes('target="_blank"'));
     assert.ok(link.includes('rel="noopener noreferrer"'));
+    assert.ok(aboutHtml.includes(`href="${url}"`));
   }
  });
 
@@ -221,6 +225,7 @@ test('SEO metadata stays consistent across prerendered pages and client routes',
     assert.deepEqual(person.sameAs, [
       'https://github.com/AnnaFillanna',
       'https://www.linkedin.com/in/anna-filippi-studio/',
+      'https://www.xing.com/profile/Anna_Filippi085827',
     ]);
     assert.equal(websites[0].publisher['@id'], person['@id']);
     assert.equal(person.homeLocation.name, 'Andernach, Deutschland');
