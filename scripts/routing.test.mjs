@@ -122,9 +122,19 @@ test('about page includes the requested personal text and original portrait', as
     'SEO, GEO und AEO',
     'Dafür steht Anna Filippi Studio.',
   ]) assert.ok(html.includes(text), text);
-  assert.ok(html.includes('So arbeite ich'));
+  assert.ok(!html.includes('So arbeite ich'));
+  assert.ok(!html.includes('Mir ist der <strong>persönliche Kontakt</strong> wichtig.'));
+  assert.ok(!html.includes('Du musst dich dabei nicht mit technischen Details auskennen.'));
+  for (const removed of [
+    '<h2>Persönlich</h2>',
+    '<p>Direkter Kontakt</p>',
+    '<h2>Individuell</h2>',
+    '<p>Passende Lösungen</p>',
+    '<h2>Mit Liebe</h2>',
+    '<p>Zum Detail</p>',
+  ]) assert.ok(!html.includes(removed), removed);
   for (const heading of ['Ausbildung &amp; Qualifikationen', 'Ausbildung &amp; praktische Erfahrung', 'Aktuelle Weiterbildungen', 'Zusätzliche Zertifikate']) assert.ok(html.includes(`<h2>${heading}</h2>`) || html.includes(`<h3>${heading}</h3>`), heading);
-  for (const item of ['Fachoberschule – Technik und Elektronik', 'Abgeschlossene Ausbildung zur Verkäuferin', 'E-Commerce &amp; Fulfillment', '2026–2027 · 20 Monate', 'Abschlussziel: internationales Zertifikat', 'E-Commerce Management (10 Monate; IHK-Zertifikat als Abschlussziel)']) assert.ok(html.includes(item), item);
+  for (const item of ['Fachoberschule – Technik und Elektronik', 'Abgeschlossene Ausbildung zur Verkäuferin', 'E-Commerce &amp; Fulfillment', '2026–2027 · 20 Monate', 'Abschlussziel: internationales Zertifikat', '<strong>E-Commerce Management</strong> (10 Monate; IHK-Zertifikat als Abschlussziel)']) assert.ok(html.includes(item), item);
   assert.match(html, /<strong>Full-Stack-Webentwicklung<\/strong>/);
   assert.ok(!html.includes('Zukünftige Spezialisierung'));
   assert.ok(!html.includes('In Zukunft'));

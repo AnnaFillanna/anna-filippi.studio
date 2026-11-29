@@ -34,28 +34,7 @@ export default function AboutPage() {
               <p>Seit Februar 2026 absolviere ich eine Weiterbildung zur <strong>Full-Stack-Webentwicklerin</strong> und parallel eine zehnmonatige Weiterbildung zur E-Commerce-Managerin mit angestrebtem IHK-Zertifikat. Ergänzend habe ich Zertifikate der HubSpot Academy erworben und beschäftige mich mit <strong>SEO, GEO und AEO</strong>.</p>
               <p>Mein Ziel ist es, Technologie und unternehmerisches Denken miteinander zu verbinden, die Herausforderungen von Unternehmen zu verstehen und passende digitale Lösungen zu entwickeln. Dafür steht Anna Filippi Studio.</p>
             </div>
-            <ul className={styles.values} aria-label="Was meine Arbeit ausmacht">
-              <li>
-                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="9" r="5" /><path d="M6 28c0-7 4-11 10-11s10 4 10 11" /></svg>
-                <h2>Persönlich</h2><p>Direkter Kontakt</p>
-              </li>
-              <li>
-                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m10 9-6 7 6 7m12-14 6 7-6 7m-4-17-4 20" /></svg>
-                <h2>Individuell</h2><p>Passende Lösungen</p>
-              </li>
-              <li>
-                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 28 5 17C-2 8 10 2 16 11 22 2 34 8 27 17Z" /></svg>
-                <h2>Mit Liebe</h2><p>Zum Detail</p>
-              </li>
-            </ul>
           </motion.div>
-          <section className={styles.approach}>
-            <h2>So arbeite ich</h2>
-            <div className={styles.text}>
-              <p>Mir ist der <strong>persönliche Kontakt</strong> wichtig. Ich möchte wissen, was du mit deiner Webseite erreichen möchtest, bevor ich mit der Entwicklung beginne.</p>
-              <p>Du musst dich dabei nicht mit technischen Details auskennen. Ich erkläre dir, welche Möglichkeiten es gibt und welche davon für dein Unternehmen sinnvoll sind.</p>
-            </div>
-          </section>
         </div>
         <motion.div className={styles.portrait} {...reveal(30)}>
           <img {...imageProps("/images/about-anna-red.jpg", "(max-width: 1024px) min(86vw, 440px), 464px")} alt="Anna Filippi in einem roten Kleid vor einer hellen Wand" fetchPriority="high" decoding="async" />
@@ -83,7 +62,7 @@ export default function AboutPage() {
                     <span>2026–2027 · 20 Monate</span>
                     <span>Abschlussziel: internationales Zertifikat</span>
                   </li>
-                  <li>E-Commerce Management (10 Monate; IHK-Zertifikat als Abschlussziel)</li>
+                  <li><strong>E-Commerce Management</strong> (10 Monate; IHK-Zertifikat als Abschlussziel)</li>
                 </ul>
               </section>
               <section>
