@@ -1,0 +1,74 @@
+@use '../../styles/variables' as *;
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: $bordeaux;
+}
+
+.link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: inherit;
+  text-decoration: none;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.link:hover {
+  color: $ivory;
+  background-color: $bordeaux;
+  border-color: $bordeaux;
+}
+
+.icon {
+  display: block;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.label {
+  font: 500 14px/1.5 $sans;
+}
+
+.withLabels .link {
+  padding: 8px 13px;
+  border: 1px solid #650d2040;
+  border-radius: 999px;
+}
+
+.iconsOnly .link {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #650d2040;
+  border-radius: 50%;
+}
+
+.iconsOnly .label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

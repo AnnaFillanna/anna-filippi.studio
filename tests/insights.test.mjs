@@ -67,7 +67,7 @@ test('veröffentlichte Artikel werden mit vollständigem Inhalt und SEO statisch
     assert.ok(raw.includes('\\u003c'));
     const graph = JSON.parse(raw)['@graph'];
     assert.equal(graph[0]['@type'], 'Article');
-    assert.equal(graph[0].author.name, 'Anna Filippi');
+    assert.deepEqual(graph[0].author, { '@id': `${origin}/#anna-filippi` });
     assert.equal(graph[0].datePublished, '2025-01-15');
     assert.equal(graph[0].dateModified, '2025-02-20');
     assert.equal(graph[1]['@type'], 'BreadcrumbList');

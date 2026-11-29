@@ -2,6 +2,7 @@ import { imageProps } from "../../data/responsiveImage";
 import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router';
 import ExpertiseMap from '../ExpertiseMap/ExpertiseMap';
+import SocialLinks from '../SocialLinks/SocialLinks';
 import styles from './AboutPage.module.scss';
 
 const expertiseAreas = ['Technical SEO', 'Automation', 'Web Analytics', 'AEO & GEO', 'E-Commerce', 'KI-Integration', 'Markt- & Wettbewerbsanalyse'];
@@ -98,6 +99,10 @@ export default function AboutPage() {
               <p>Ob du eine neue Webseite brauchst oder deine bestehende verbessern möchtest – schreib mir einfach. Ich freue mich, von dir zu hören.</p>
             </div>
             <Link className={styles.back} to="/kontakt">Kontakt aufnehmen</Link>
+            <SocialLinks
+              className={styles.socialProfiles}
+              ariaLabel="Profile von Anna Filippi"
+            />
           </section>
         </div>
       </div>

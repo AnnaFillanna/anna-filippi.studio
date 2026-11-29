@@ -3,6 +3,7 @@ import { legal } from "../../config/legal";
 import { contact } from "../../config/contact";
 import styles from "./Footer.module.scss";
 import AnimatedLetters from "../Animation/AnimatedLetters";
+import SocialLinks from "../SocialLinks/SocialLinks";
 
 
 export default function Footer() {
@@ -37,6 +38,11 @@ export default function Footer() {
           </h2>
           <p className={styles.personalNote}>Mit Kreativität, Technologie und einem Blick fürs Detail entwickle ich digitale Lösungen für dein Business.</p>
           <p className={styles.signature}>Mit Liebe,<br /><span>Anna Filippi</span></p>
+          <SocialLinks
+            iconsOnly
+            className={styles.socialProfiles}
+            ariaLabel="Anna Filippi auf GitHub und LinkedIn"
+          />
         </div>
         <img className={styles.mobileFlower} {...imageProps("/images/footer-orchid-mobile.png", "100vw")} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div className={styles.bottom}>

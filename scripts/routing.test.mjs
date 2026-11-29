@@ -137,6 +137,8 @@ test('about page includes the requested personal text and original portrait', as
   assert.ok(html.includes('/images/about-anna-red.jpg'));
   assert.ok(html.includes('width="993" height="1600"'));
   assert.ok(html.includes('href="/#start"'));
+  assert.ok(html.includes('href="https://github.com/AnnaFillanna"'));
+  assert.ok(html.includes('href="https://www.linkedin.com/in/anna-filippi-studio/"'));
   assert.ok(!html.includes('ausgebildete Berufsfotografin'));
   assert.match(html, /<a\b[^>]*href="\/kontakt"[^>]*>Kontakt aufnehmen<\/a>/);
 });
@@ -166,6 +168,18 @@ test('software page contains only the software project, without the general port
   const html = await readFile('dist/index.html', 'utf8');
   assert.ok(html.includes('href="/impressum"'));
   assert.ok(html.includes('href="/datenschutz"'));
+  for (const [url, label] of [
+    ['https://github.com/AnnaFillanna', 'GitHub-Profil von Anna Filippi (öffnet in neuem Tab)'],
+    ['https://www.linkedin.com/in/anna-filippi-studio/', 'LinkedIn-Profil von Anna Filippi (öffnet in neuem Tab)'],
+  ]) {
+    const link = [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)]
+      .map(([markup]) => markup)
+      .find((markup) => markup.includes(`href="${url}"`));
+    assert.ok(link);
+    assert.ok(link.includes(`aria-label="${label}"`));
+    assert.ok(link.includes('target="_blank"'));
+    assert.ok(link.includes('rel="noopener noreferrer"'));
+  }
  });
 
 test('SEO metadata stays consistent across prerendered pages and client routes', async () => {
@@ -195,6 +209,7 @@ test('SEO metadata stays consistent across prerendered pages and client routes',
     assert.equal(websites[0].sameAs, undefined);
     assert.equal(websites[0].url, `${origin}/`);
     const person = data['@graph'].find(item => item['@type'] === 'Person');
+    assert.equal(data['@graph'].filter(item => item['@type'] === 'Person').length, 1);
     assert.equal(person.name, 'Anna Filippi');
     assert.equal(person.url, `${origin}/ueber-mich`);
     assert.equal(person.jobTitle, 'Webentwicklerin (in Weiterbildung)');
@@ -202,7 +217,10 @@ test('SEO metadata stays consistent across prerendered pages and client routes',
     assert.ok(!person.knowsAbout.includes('Produktfotografie'));
     assert.ok(!person.knowsAbout.includes('KI-Integrationen'));
     assert.equal(person.alternateName, undefined);
-    assert.equal(person.sameAs, undefined);
+    assert.deepEqual(person.sameAs, [
+      'https://github.com/AnnaFillanna',
+      'https://www.linkedin.com/in/anna-filippi-studio/',
+    ]);
     assert.equal(websites[0].publisher['@id'], person['@id']);
     assert.equal(person.homeLocation.name, 'Andernach, Deutschland');
   }

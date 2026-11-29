@@ -54,7 +54,7 @@ export function insightStructuredData(article: InsightArticle) {
         image: origin + article.image.src,
         datePublished: article.publishedAt,
         dateModified: article.updatedAt,
-        author: { '@type': 'Person', '@id': `${origin}/#anna-filippi`, name: article.author, url: `${origin}/ueber-mich` },
+        author: { '@id': `${origin}/#anna-filippi` },
         mainEntityOfPage: url,
       },
       {

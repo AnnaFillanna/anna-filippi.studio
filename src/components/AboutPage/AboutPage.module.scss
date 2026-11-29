@@ -104,6 +104,7 @@
 .qualificationGroups > section { min-width: 0; }
 .qualificationGroups ul { overflow-wrap: anywhere; }
 .details > section:last-child { border-top: 1px solid #650d2030; padding-top: $space-lg; }
+.socialProfiles { margin-top: $space-md; }
 @media (max-width: 1024px) and (min-width: 761px) {
   .intro, .copy { width: min(100%, 64ch); justify-self: center; }
   .qualificationGroups { grid-template-columns: minmax(0, 1fr); }
