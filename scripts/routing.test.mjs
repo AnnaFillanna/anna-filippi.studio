@@ -189,6 +189,7 @@ test('SEO metadata stays consistent across prerendered pages and client routes',
   for (const [path, meta] of Object.entries(routes.pages)) {
     const html = await readFile(`dist${path === '/' ? '' : path}/index.html`, 'utf8');
     assert.ok(html.includes(`<title>${escape(meta.title)}</title>`));
+    assert.ok(html.includes('src="/images/anna-filippi-studio-logo.png"'));
     assert.ok(html.includes(`<meta name="description" content="${escape(meta.description)}"`));
     assert.ok(html.includes(`<meta property="og:title" content="${escape(meta.title)}"`));
     assert.ok(html.includes(`<meta property="og:description" content="${escape(meta.description)}"`));

@@ -12,7 +12,15 @@ export default function Header() {
         className={styles.monogram}
         aria-label="Anna Filippi – Startseite"
       >
-        A<span>F</span>
+        <img
+          className={styles.logo}
+          src="/images/anna-filippi-studio-logo.png"
+          srcSet="/images/anna-filippi-studio-logo.png 85w, /images/anna-filippi-studio-logo-2x.png 170w, /images/anna-filippi-studio-logo-4x.png 340w"
+          sizes="(min-width: 1301px) 85px, 72px"
+          width="85"
+          height="57"
+          alt=""
+        />
       </a>
 
       <button

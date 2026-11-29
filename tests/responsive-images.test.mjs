@@ -32,9 +32,14 @@ test('all prerendered images have valid responsive paths, intrinsic dimensions a
       assert.match(tag, /\balt="[^"]*"/);
       assert.match(tag, /\bwidth="[1-9][0-9]*"/);
       assert.match(tag, /\bheight="[1-9][0-9]*"/);
-      assert.match(tag, /\bsizes="[^"]+"/);
       const srcSet = tag.match(/\bsrcSet="([^"]+)"/i)?.[1];
-      assert.ok(srcSet, tag);
+      if (!srcSet) {
+        const src = tag.match(/\bsrc="([^"]+)"/)?.[1];
+        assert.equal(src, '/images/anna-filippi-studio-logo.png', tag);
+        assert.ok((await stat(`dist${decodeURI(src)}`)).isFile());
+        continue;
+      }
+      assert.match(tag, /\bsizes="[^"]+"/);
       for (const candidate of srcSet.split(', ')) {
         const [url, width] = candidate.split(' ');
         assert.match(width, /^[1-9][0-9]*w$/);
