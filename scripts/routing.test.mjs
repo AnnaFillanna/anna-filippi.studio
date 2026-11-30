@@ -70,9 +70,29 @@ test('sitemap and Vercel rules cover all portfolio pages', async () => {
   for (const [path] of examples) assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`));
   const config = JSON.parse(await readFile('vercel.json', 'utf8'));
   assert.equal(config.trailingSlash, false);
-  const fixedRules = config.rewrites.filter(rule => !rule.source.includes(':'));
+  assert.equal(config.proxy.entrypoint, 'proxy.ts');
+  assert.deepEqual(config.proxy.matcher, ['/admin/:path*', '/admin.html']);
+  const adminRules = config.rewrites.filter(rule => rule.source.startsWith('/admin/'));
+  assert.deepEqual(adminRules.map(rule => rule.source), [
+    '/admin/login',
+    '/admin/analytics',
+    '/admin/analytics/integrations',
+    '/admin/analytics/settings',
+  ]);
+  assert.ok(adminRules.every(rule => rule.destination === '/admin.html'));
+  const fixedRules = config.rewrites.filter(rule => !rule.source.includes(':') && !rule.source.startsWith('/admin/'));
   assert.equal(fixedRules.length, examples.length - 1);
   for (const rule of fixedRules) await access(`dist${rule.destination}`);
+  const adminHtml = await readFile('dist/admin.html', 'utf8');
+  assert.match(adminHtml, /<meta name="robots" content="noindex, nofollow, noarchive"/);
+  assert.ok(!sitemap.includes('/admin'));
+  const adminScript = adminHtml.match(/<script type="module" crossorigin src="([^"]+)"/)?.[1];
+  const publicHtml = await readFile('dist/index.html', 'utf8');
+  const publicScript = publicHtml.match(/<script type="module" crossorigin src="([^"]+)"/)?.[1];
+  assert.ok(adminScript);
+  assert.ok(publicScript);
+  assert.notEqual(adminScript, publicScript);
+  assert.ok(!publicHtml.includes('admin-'));
   assert.ok(config.rewrites.some(rule => rule.source === '/insights/:slug' && rule.destination === '/insights/:slug/index.html'));
   assert.ok(!config.rewrites.some(rule => rule.source.includes('(.*)')));
   const photographyRedirect = config.redirects.find(rule => rule.source === '/fotografie');

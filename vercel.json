@@ -1,7 +1,30 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "proxy": {
+    "entrypoint": "proxy.ts",
+    "matcher": [
+      "/admin/:path*",
+      "/admin.html"
+    ]
+  },
   "rewrites": [
+    {
+      "source": "/admin/login",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/analytics",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/analytics/integrations",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/analytics/settings",
+      "destination": "/admin.html"
+    },
     {
       "source": "/projekte",
       "destination": "/projekte/index.html"

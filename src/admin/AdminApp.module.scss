@@ -1,0 +1,653 @@
+@use '../styles/variables' as *;
+
+:global(html) {
+  min-width: 320px;
+  background: $ivory;
+}
+
+:global(body.admin-body) {
+  min-width: 320px;
+  margin: 0;
+  background: $ivory;
+  color: $black;
+  font-family: $sans;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+:global(body.admin-body *) {
+  box-sizing: border-box;
+}
+
+:global(body.admin-body button),
+:global(body.admin-body input) {
+  font: inherit;
+}
+
+:global(body.admin-body button) {
+  cursor: pointer;
+}
+
+.loginPage,
+.messagePage {
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 72px);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 48px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, .72), transparent 58%),
+    $ivory;
+}
+
+.brand,
+.wordmark {
+  color: $bordeaux;
+  text-decoration: none;
+  letter-spacing: .14em;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.loginCard {
+  width: min(100%, 480px);
+  padding: clamp(28px, 6vw, 56px);
+  border: 1px solid rgba($bordeaux, .13);
+  background: rgba($white, .86);
+  box-shadow: 0 24px 80px rgba($black, .07);
+}
+
+.eyebrow {
+  color: $bordeaux;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+
+.loginCard h1,
+.messagePage h1,
+.pageHeader h1 {
+  margin: 14px 0 0;
+  color: $bordeaux;
+  font-family: $serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 400;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.loginIntro {
+  margin-top: 16px;
+  color: $text-muted;
+}
+
+.loginForm {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.loginForm label {
+  margin-top: 8px;
+  color: $black;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.loginForm input {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid rgba($bordeaux, .24);
+  border-radius: 0;
+  padding: 12px 14px;
+  background: $white;
+  color: $black;
+}
+
+.loginForm input:focus-visible {
+  outline: 2px solid $bordeaux;
+  outline-offset: 3px;
+}
+
+.primaryButton {
+  min-height: 52px;
+  margin-top: 14px;
+  border: 1px solid $bordeaux;
+  padding: 12px 18px;
+  background: $bordeaux;
+  color: $white;
+  font-size: 13px;
+  letter-spacing: .04em;
+  transition: background .2s ease, color .2s ease;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: transparent;
+  color: $bordeaux;
+}
+
+.primaryButton:disabled,
+.logoutButton:disabled,
+.mobileNavigation button:disabled {
+  cursor: wait;
+  opacity: .66;
+}
+
+.secondaryButton {
+  min-height: 44px;
+  border: 1px solid rgba($bordeaux, .24);
+  padding: 10px 14px;
+  background: transparent;
+  color: $bordeaux;
+  font-size: 12px;
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: rgba($bordeaux, .05);
+}
+
+.totpQrCode {
+  width: min(100%, 220px);
+  aspect-ratio: 1;
+  justify-self: center;
+  border: 1px solid rgba($bordeaux, .13);
+  padding: 10px;
+  background: $white;
+}
+
+.totpSecretLabel {
+  margin: 8px 0 0;
+  color: $text-muted;
+  font-size: 12px;
+}
+
+.totpSecret {
+  overflow-wrap: anywhere;
+  border: 1px solid rgba($bordeaux, .13);
+  padding: 12px;
+  background: $ivory;
+  color: $bordeaux;
+  font-size: 13px;
+  user-select: all;
+}
+
+.loginFootnote {
+  margin-top: 28px;
+  color: $text-muted;
+  font-size: 12px;
+}
+
+.formError {
+  margin: 8px 0 0;
+  color: #8d1b2c;
+  font-size: 13px;
+}
+
+.messagePage {
+  align-content: center;
+  text-align: center;
+}
+
+.messagePage h1 {
+  font-size: clamp(36px, 6vw, 56px);
+}
+
+.messagePage > p:last-child {
+  max-width: 540px;
+  color: $text-muted;
+}
+
+.adminLayout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-160%);
+  padding: 12px 16px;
+  background: $white;
+  color: $bordeaux;
+  text-decoration: underline;
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  min-height: 620px;
+  flex-direction: column;
+  border-right: 1px solid rgba($bordeaux, .14);
+  padding: 34px 22px 24px;
+  background: $white;
+}
+
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wordmark span {
+  font-size: 13px;
+  letter-spacing: .17em;
+}
+
+.wordmark small {
+  font-size: 9px;
+  letter-spacing: .18em;
+  font-weight: 500;
+}
+
+.navigation {
+  display: grid;
+  gap: 4px;
+  margin-top: 56px;
+}
+
+.navHeading,
+.accountLabel {
+  margin: 0;
+  color: #756a6a;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+
+.navHeading:not(:first-child) {
+  margin-top: 22px;
+}
+
+.navigation > a,
+.plannedItem {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-left: 2px solid transparent;
+  padding: 8px 10px;
+  color: $text-muted;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.navigation > a:hover,
+.mobileNavigation a:hover {
+  color: $bordeaux;
+}
+
+.navigation > a[aria-current='page'] {
+  border-left-color: $bordeaux;
+  background: rgba($bordeaux, .06);
+  color: $bordeaux;
+  font-weight: 600;
+}
+
+.plannedItem {
+  color: #756a6a;
+  cursor: default;
+}
+
+.plannedItem small {
+  color: #756a6a;
+  font-size: 9px;
+}
+
+.account {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  border-top: 1px solid rgba($bordeaux, .13);
+  padding-top: 18px;
+}
+
+.account strong {
+  color: $bordeaux;
+  font-family: $serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.roleBadge {
+  width: fit-content;
+  border: 1px solid rgba($bordeaux, .2);
+  border-radius: 999px;
+  padding: 3px 9px;
+  color: $bordeaux;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.logoutButton,
+.mobileNavigation button {
+  width: fit-content;
+  margin-top: 6px;
+  border: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: $text-muted;
+  font-size: 12px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mainContent {
+  min-width: 0;
+  padding: clamp(30px, 5vw, 72px);
+}
+
+.mobileBrand,
+.mobileNavigation,
+.mobileLogoutError,
+.mobilePlanned {
+  display: none;
+}
+
+.pageHeader {
+  max-width: 820px;
+  margin-bottom: clamp(30px, 5vw, 56px);
+}
+
+.pageHeader h1 {
+  font-size: clamp(40px, 5vw, 62px);
+}
+
+.pageHeader > p:last-child {
+  max-width: 600px;
+  margin-top: 16px;
+  color: $text-muted;
+}
+
+.emptyPanel {
+  max-width: 1000px;
+  border: 1px solid rgba($bordeaux, .13);
+  padding: clamp(28px, 5vw, 52px);
+  background: rgba($white, .72);
+}
+
+.emptyMark {
+  margin-bottom: 24px;
+  color: rgba($bordeaux, .55);
+  font-family: $serif;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.emptyPanel h2 {
+  margin: 12px 0;
+  color: $bordeaux;
+  font-family: $serif;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.emptyPanel > p:not(.eyebrow) {
+  max-width: 650px;
+  color: $text-muted;
+}
+
+.textLink {
+  display: inline-block;
+  margin-top: 22px;
+  border-bottom: 1px solid $bordeaux;
+  padding-bottom: 4px;
+  color: $bordeaux;
+  font-size: 12px;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.metricCard {
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid rgba($bordeaux, .11);
+  padding: 18px;
+  background: rgba($white, .48);
+}
+
+.metricCard span {
+  color: $text-muted;
+  font-size: 11px;
+}
+
+.metricCard strong {
+  color: $bordeaux;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.integrationList {
+  display: grid;
+  gap: 12px;
+}
+
+.integrationCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(220px, .9fr);
+  align-items: center;
+  gap: 24px;
+  border: 1px solid rgba($bordeaux, .13);
+  padding: 24px clamp(20px, 3vw, 32px);
+  background: rgba($white, .7);
+}
+
+.integrationCard h2 {
+  margin: 8px 0 4px;
+  color: $bordeaux;
+  font-family: $serif;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.integrationCard > div:first-child > p:last-child {
+  color: $text-muted;
+  font-size: 12px;
+}
+
+.integrationStatus {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  align-items: center;
+  gap: 4px 10px;
+  color: $text-muted;
+  font-size: 11px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #8a7b71;
+  border-radius: 50%;
+}
+
+.integrationStatus small {
+  grid-column: 2;
+  color: #756a6a;
+  font-size: 10px;
+}
+
+.note {
+  max-width: 760px;
+  margin-top: 22px;
+  color: $text-muted;
+  font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+  .adminLayout {
+    grid-template-columns: 238px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .mainContent {
+    padding: 40px 32px;
+  }
+
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .adminLayout {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mainContent {
+    padding: 22px 20px 48px;
+  }
+
+  .mobileBrand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+  }
+
+  .mobileNavigation {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    overflow-x: auto;
+    border-top: 1px solid rgba($bordeaux, .13);
+    border-bottom: 1px solid rgba($bordeaux, .13);
+    padding: 9px 0;
+    scrollbar-width: thin;
+    white-space: nowrap;
+  }
+
+  .mobileLogoutError {
+    display: block;
+    margin-top: 10px;
+    color: #8d1b2c;
+    font-size: 12px;
+  }
+
+  .mobileNavigation a,
+  .mobileNavigation button {
+    flex: 0 0 auto;
+    margin: 0;
+    border: 0;
+    padding: 6px 0;
+    color: $text-muted;
+    font-size: 11px;
+    text-decoration: none;
+  }
+
+  .mobilePlanned {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 1px;
+    border-left: 1px solid rgba($bordeaux, .13);
+    padding-left: 12px;
+    color: #756a6a;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .mobilePlanned small {
+    font-size: 8px;
+  }
+
+  .mobileNavigation a[aria-current='page'] {
+    color: $bordeaux;
+    font-weight: 600;
+  }
+
+  .mobileNavigation button {
+    margin-left: auto;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pageHeader {
+    margin-top: 38px;
+    margin-bottom: 30px;
+  }
+
+  .pageHeader h1 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  .emptyPanel {
+    padding: 26px 22px;
+  }
+
+  .metricGrid {
+    gap: 9px;
+  }
+
+  .metricCard {
+    min-height: 100px;
+    padding: 14px;
+  }
+
+  .integrationCard {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .integrationStatus {
+    border-top: 1px solid rgba($bordeaux, .1);
+    padding-top: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mainContent {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .metricGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricCard {
+    min-height: 76px;
+  }
+
+  .loginCard {
+    padding: 28px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton {
+    transition: none;
+  }
+}
