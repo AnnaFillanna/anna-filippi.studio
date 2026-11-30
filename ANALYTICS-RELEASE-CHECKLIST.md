@@ -97,6 +97,17 @@ Die drei Upstash-Namen wurden in den lokalen `.env`-Dateien nicht gefunden; dara
 
 Da das Projekt vorhandene Kontakt-Endpunkte enthält, Preview-Variablen nicht unbesehen aus Production übernehmen. `CONTACT_ENABLED` darf im Preview nicht auf `true` gesetzt werden; keinen Maildienstschlüssel hinzufügen. Keine Kontaktmigration oder Kontaktkonfiguration ändern.
 
+### Geschütztes Preview ohne Production-Datenbank
+
+1. Vor dem Push im Vercel-Dashboard das verknüpfte Studio-Projekt prüfen: `main` bleibt Production-Branch; `fix/analytics-vercel-build` darf nur ein Preview erzeugen. Einen Push erst nach ausdrücklicher Freigabe ausführen, da er automatisch einen Build bzw. ein Preview auslösen kann.
+2. Unter **Settings → Deployment Protection** Vercel Authentication für alle Preview-Deployments aktivieren. Zugriff nur den ausdrücklich benannten Projektmitgliedern geben. Keine Protection-Bypass-URL oder -Secrets an Testpersonen weitergeben. Vor dem Teilen in einem ausgeloggten Browser prüfen, dass das Preview nicht öffentlich erreichbar ist.
+3. Für `fix/analytics-vercel-build` ausschließlich **Preview-scoped** Environment Variables setzen. Keine Production-Variable für Preview freigeben oder kopieren. `VITE_SUPABASE_URL` und `VITE_SUPABASE_PUBLISHABLE_KEY` müssen zu einem eigenen, nichtproduktiven Supabase-Projekt mit separaten Testkonten gehören. Die URL und Projekt-ID vor dem ersten Login gegen das Testprojekt abgleichen.
+4. Keine Production-URL, keinen Production-Schlüssel, keinen `service_role`-Schlüssel und keine Produktionsdatenbank-URL im Preview hinterlegen. Preview-Migrationen dürfen niemals gegen Production laufen. Wenn kein isoliertes, autorisiertes Supabase-Testprojekt existiert, Preview nicht verbinden und den Schritt blockieren.
+5. Upstash-URL und -Token nur verwenden, wenn ein bereits verfügbarer, nichtproduktiver Namespace ohne Zusatzkosten bestätigt ist; `RATE_LIMIT_SECRET` separat und nur für Preview setzen. Ohne Isolation keine gemeinsamen Production-Rate-Limits verwenden.
+6. `CONTACT_ENABLED` im Preview unset oder `false` lassen und keinen Maildienstschlüssel einrichten. Dadurch kann das Preview keine Kontaktanfragen versenden; bestehende Kontaktkonfiguration und -migrationen bleiben unverändert.
+7. Erst nach geprüften Schutz- und Variableneinstellungen den freigegebenen Preview-Build testen. Anmeldung, TOTP und Analytics-Zugriffe ausschließlich mit Testkonten und gegen das isolierte Projekt prüfen. Bei jeder unerwarteten Projekt-ID oder Produktionsverbindung sofort abbrechen und Preview-Variablen entfernen.
+8. Preview-URL nicht öffentlich teilen. Nach der Abnahme Testzugänge und Preview-Daten nach dem freigegebenen Verfahren widerrufen bzw. entfernen; kein automatisches Promotion oder Production Deployment auslösen.
+
 ### Schutz und Kostenentscheidung
 
 - Vercel Deployment Protection mit **Vercel Authentication** aktivieren, bevor ein Preview-Link geteilt wird. Zugriff nur für die Projektinhaberin und ausdrücklich berechtigte Vercel-Benutzer. Auf Hobby ist laut Vercel-Dokumentation ein externer Benutzer pro Account möglich.
@@ -113,6 +124,7 @@ Da das Projekt vorhandene Kontakt-Endpunkte enthält, Preview-Variablen nicht un
 - [ ] Backupumfang und Restore-Test festgelegt und in isolierter Umgebung erfolgreich geprüft.
 - [ ] Fünf Variablen mit Preview-Scope und ausschließlich nichtproduktiven Werten eingerichtet; keine Werte in Git oder Chat.
 - [ ] Vercel Authentication und Zugriff für benannte Preview-Testpersonen aktiviert; Kosten/Quota bestätigt.
+- [ ] `main` bleibt Production-Branch; `fix/analytics-vercel-build` erzeugt ausschließlich ein geschütztes Preview, das mit einem isolierten Supabase-Testprojekt verbunden ist.
 - [ ] Erst nach separater ausdrücklicher Freigabe Preview-Deployment erstellen.
 - [ ] Im Preview Migrationen in der gelisteten Reihenfolge prüfen/anwenden, pgTAP (43 Assertions), Auth/TOTP, Faktorentzug mit altem AAL2-Token, Session API, Proxy und REST-Zugriffe erneut abnehmen.
 - [ ] Nach erfolgreicher Abnahme Preview-Daten und Testkonten nach vereinbartem Verfahren bereinigen; Deployment nicht automatisch in Production übernehmen.
