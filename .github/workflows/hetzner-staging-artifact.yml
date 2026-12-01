@@ -1,0 +1,45 @@
+name: Prepare isolated Hetzner staging artifact
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_SUPABASE_URL: ""
+      VITE_SUPABASE_PUBLISHABLE_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.23.0
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: python3 tests/staging_setup_test.py
+      - run: RUN_NGINX_TESTS=1 node --test tests/hetzner-nginx.integration.test.mjs tests/hetzner-staging.integration.test.mjs
+      - name: Package staging artifact
+        run: |
+          set -euo pipefail
+          mkdir -p release/public release/server
+          cp -R dist/. release/public/
+          cp -R dist-server/. release/server/
+          printf '%s\n' "$GITHUB_SHA" > release/COMMIT
+          printf 'staging-no-backends\n' > release/TARGET
+          tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
+            --mode='u+rwX,go+rX,go-w' -cf - -C release . | gzip -n > anna-staging-release.tar.gz
+          sha256sum anna-staging-release.tar.gz > anna-staging-release.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anna-staging-${{ github.sha }}
+          path: |
+            anna-staging-release.tar.gz
+            anna-staging-release.tar.gz.sha256
+          retention-days: 7

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomBytes, randomUUID, createHmac } from 'node:crypto';
+import { createServer, request as httpRequest } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { transformWithEsbuild } from 'vite';
@@ -110,6 +111,27 @@ function sessionRequest(path, cookies, method = 'GET', body) {
   });
 }
 
+function adapterRequest(port, path, cookies) {
+  return new Promise((resolve, reject) => {
+    const request = httpRequest({
+      host: '127.0.0.1',
+      port,
+      path,
+      headers: {
+        host: 'annafilippi.studio',
+        'x-real-ip': '203.0.113.24',
+        'x-forwarded-proto': 'https',
+        cookie: cookieHeader(cookies),
+      },
+    }, response => {
+      response.resume();
+      response.on('end', () => resolve(response.statusCode));
+    });
+    request.on('error', reject);
+    request.end();
+  });
+}
+
 test('real AAL2-TOTP-Faktorentzug sperrt altes Token in Session API, Proxy und allen Analytics-Tabellen', {
   skip: !enabled,
 }, async () => {
@@ -133,6 +155,7 @@ test('real AAL2-TOTP-Faktorentzug sperrt altes Token in Session API, Proxy und a
   const integrationId = randomUUID();
   let userId;
   let testClient;
+  let adapterServer;
   const cookies = new Map();
   const nativeFetch = globalThis.fetch;
   const counters = new Map();
@@ -146,6 +169,7 @@ test('real AAL2-TOTP-Faktorentzug sperrt altes Token in Session API, Proxy und a
       counters.set(command[4], addressCount);
       return Response.json({ result: [accountCount, addressCount] });
     }
+    assert.ok(['127.0.0.1', 'localhost'].includes(url.hostname), 'Nur lokales Supabase darf erreicht werden.');
     return nativeFetch(input, init);
   };
   process.env.RATE_LIMIT_SECRET = 'local-phase24-test-secret-never-used-outside-tests';
@@ -286,6 +310,17 @@ test('real AAL2-TOTP-Faktorentzug sperrt altes Token in Session API, Proxy und a
     );
     assert.equal(beforeRemoval.status, 200, 'AAL2-Zugriff über den Proxy muss vor dem Entzug funktionieren.');
 
+    const { createHetznerHandler } = await import('../dist-server/server.mjs');
+    adapterServer = createServer(createHetznerHandler({
+      PUBLIC_ORIGIN: 'https://annafilippi.studio',
+      SOCKET_PATH: '/tmp/unused-studio-e2e.sock',
+      ADMIN_HTML_PATH: 'dist/admin.html',
+    }));
+    await new Promise(resolve => adapterServer.listen(0, '127.0.0.1', resolve));
+    const port = adapterServer.address().port;
+    assert.equal(await adapterRequest(port, '/admin/analytics', oldCookies), 200);
+    assert.equal(await adapterRequest(port, '/api/admin/session', oldCookies), 200);
+
     const removalClient = imports.createServerClient(apiUrl, publishableKey, {
       cookies: {
         getAll: () => [...oldCookies].map(([name, value]) => ({ name, value })),
@@ -310,6 +345,8 @@ test('real AAL2-TOTP-Faktorentzug sperrt altes Token in Session API, Proxy und a
       303,
       'Altes AAL2-Token muss der Proxy nach Faktorentzug zum Login umleiten.',
     );
+    assert.equal(await adapterRequest(port, '/admin/analytics', oldCookies), 303);
+    assert.ok([401, 428].includes(await adapterRequest(port, '/api/admin/session', oldCookies)));
 
     for (const table of tables) {
       const response = await restRequest(table, oldAccessToken);
@@ -338,6 +375,7 @@ test('real AAL2-TOTP-Faktorentzug sperrt altes Token in Session API, Proxy und a
       'Passwort-Login darf nach Faktorentzug keine eigenmächtige Neueinschreibung starten.',
     );
   } finally {
+    if (adapterServer) await new Promise(resolve => adapterServer.close(resolve));
     globalThis.fetch = nativeFetch;
     if (userId) {
       runSql(`

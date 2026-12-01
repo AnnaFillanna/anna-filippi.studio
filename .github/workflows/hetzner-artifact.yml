@@ -1,0 +1,43 @@
+name: Prepare Hetzner artifact
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.23.0
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: RUN_NGINX_TESTS=1 node --test tests/hetzner-nginx.integration.test.mjs
+      - name: Package immutable release
+        run: |
+          set -euo pipefail
+          mkdir -p release/public release/server
+          cp -R dist/. release/public/
+          cp -R dist-server/. release/server/
+          printf '%s\n' "$GITHUB_SHA" > release/COMMIT
+          tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
+            --mode='u+rwX,go+rX,go-w' -cf - -C release . | gzip -n > anna-studio-release.tar.gz
+          sha256sum anna-studio-release.tar.gz > anna-studio-release.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anna-studio-${{ github.sha }}
+          path: |
+            anna-studio-release.tar.gz
+            anna-studio-release.tar.gz.sha256
+          retention-days: 7

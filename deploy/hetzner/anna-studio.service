@@ -1,0 +1,32 @@
+[Unit]
+Description=Anna Filippi Studio API and admin guard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=anna-studio
+Group=www-data
+EnvironmentFile=/etc/anna-studio/server.env
+Environment=NODE_ENV=production
+Environment=SOCKET_PATH=/run/anna-studio/app.sock
+Environment=ADMIN_HTML_PATH=/srv/anna-studio/current/public/admin.html
+RuntimeDirectory=anna-studio
+RuntimeDirectoryMode=0750
+UMask=0007
+ExecStart=/usr/bin/node /srv/anna-studio/current/server/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

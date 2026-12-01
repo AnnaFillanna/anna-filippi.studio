@@ -47,7 +47,10 @@ function authorizationResponse(
   return response(503, 'Der Admin-Bereich ist vorübergehend nicht verfügbar.', headers);
 }
 
-export default async function proxy(request: Request): Promise<Response> {
+export async function handleAdminProxy(
+  request: Request,
+  continueRequest: (options: { headers: Headers }) => Response,
+): Promise<Response> {
   const url = new URL(request.url);
   const headers = createAdminSecurityHeaders();
 
@@ -62,7 +65,7 @@ export default async function proxy(request: Request): Promise<Response> {
     headers.set('Location', new URL('/admin/login', request.url).toString());
     return new Response(null, { status: 308, headers });
   }
-  if (url.pathname === '/admin/login') return next({ headers });
+  if (url.pathname === '/admin/login') return continueRequest({ headers });
   if (!protectedPaths.has(url.pathname)) {
     return response(404, 'Nicht gefunden.', headers);
   }
@@ -73,7 +76,7 @@ export default async function proxy(request: Request): Promise<Response> {
     const authorization = await authorizeAdmin(context.supabase);
     if (authorization.kind === 'unauthenticated') clearAdminAuthCookies(request, context);
     const result = authorizationResponse(request, authorization, context.getResponseHeaders());
-    return result ?? next({ headers: context.getResponseHeaders() });
+    return result ?? continueRequest({ headers: context.getResponseHeaders() });
   } catch (error) {
     const code = error instanceof Error && error.name === 'AdminConfigurationError'
       ? 'configuration'
@@ -81,4 +84,8 @@ export default async function proxy(request: Request): Promise<Response> {
     console.error(`[admin-guard] Anfrage fehlgeschlagen: ${code}`);
     return response(503, 'Der Admin-Bereich ist vorübergehend nicht verfügbar.', headers);
   }
+}
+
+export default function proxy(request: Request): Promise<Response> {
+  return handleAdminProxy(request, next);
 }

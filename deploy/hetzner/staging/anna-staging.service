@@ -1,0 +1,34 @@
+[Unit]
+Description=Anna Filippi Studio isolated staging
+After=network.target
+
+[Service]
+Type=simple
+User=anna-staging
+Group=www-data
+Environment=NODE_ENV=production
+Environment=PUBLIC_ORIGIN=https://staging.annafilippi.studio:8443
+Environment=SOCKET_PATH=/run/anna-staging/app.sock
+Environment=ADMIN_HTML_PATH=/srv/anna-studio-staging/current/public/admin.html
+Environment=CONTACT_ENABLED=false
+Environment=PROJECT_RATINGS_ENABLED=false
+UnsetEnvironment=VITE_SUPABASE_URL VITE_SUPABASE_PUBLISHABLE_KEY UPSTASH_REDIS_REST_URL UPSTASH_REDIS_REST_TOKEN UPSPLASH_REDIS_REST_TOKEN RATE_LIMIT_SECRET RESEND_API_KEY IT_RECHT_API_TOKEN
+RuntimeDirectory=anna-staging
+RuntimeDirectoryMode=0750
+UMask=0007
+ExecStart=/usr/bin/node /srv/anna-studio-staging/current/server/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
