@@ -83,3 +83,6 @@
   .tableHint { display: block; color: $text-muted; font-size: .875rem; }
   .tableHint + .tableWrap { margin-top: $space-xs; }
 }
+
+.card { @include card-surface; height: 100%; padding: 24px; }
+.card img { border-radius: 10px; }

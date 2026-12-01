@@ -42,3 +42,14 @@ $text-muted: #534447;
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
+
+// Opaque surfaces stay distinct from the warm page backgrounds at every width.
+$card-surface: #fff;
+$card-border: #ded5d2;
+$card-shadow: 0 10px 28px rgba(55, 30, 35, .08);
+@mixin card-surface {
+  background: $card-surface;
+  border: 1px solid $card-border;
+  border-radius: 20px;
+  box-shadow: $card-shadow;
+}

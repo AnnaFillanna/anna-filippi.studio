@@ -120,8 +120,7 @@
   flex-direction: column;
   min-width: 0;
   padding: $space-md;
-  border: 1px solid #650d2026;
-  background: #e9dfd326;
+  @include card-surface;
   h3 { font: 500 clamp(24px, 2vw, 28px)/1.2 $serif; margin: 0 0 18px; overflow-wrap: break-word; }
   .description { font: 16px/1.7 $sans; margin: 0 0 24px; overflow-wrap: break-word; }
   .serviceLink { margin-top: auto; align-self: flex-start; letter-spacing: 0; font-size: 16px; }
@@ -138,14 +137,14 @@
 
 // Separate hover translation from Motion's scroll transform.
 .primaryService {
-  transition: translate .3s ease, border-color .3s ease, background-color .3s ease;
-  &:focus-within { border-color: #650d2070; background-color: #e9dfd350; }
+  transition: translate .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
+  &:focus-within { border-color: #650d2070; background-color: $card-surface; box-shadow: 0 14px 34px rgba(55, 30, 35, .12); }
 }
 @media (hover: hover) and (pointer: fine) {
-  .primaryService:hover { translate: 0 -6px; border-color: #650d2070; background-color: #e9dfd350; }
+  .primaryService:hover { translate: 0 -6px; border-color: #650d2070; background-color: $card-surface; box-shadow: 0 14px 34px rgba(55, 30, 35, .12); }
 }
 @media (hover: none) {
-  .primaryService:active { background-color: #e9dfd370; }
+  .primaryService:active { background-color: $card-surface; border-color: $bordeaux; }
 }
 @media (prefers-reduced-motion: reduce) {
   .primaryService { transition: none; }

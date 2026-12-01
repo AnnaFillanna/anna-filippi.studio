@@ -552,3 +552,5 @@
   .projects .projectStatus { grid-row: 3; }
   .projects .ratingDisclosure { grid-row: 4; }
 }
+
+.projects .card { @include card-surface; padding: clamp(18px, 2.5vw, 28px); }
