@@ -102,3 +102,9 @@
   .copy h3 { overflow-wrap: break-word; }
   .projectActions { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
+
+// Keep the full project preview and its copy on one distinct surface.
+.grid { padding: 12px 4px 32px; }
+.grid > li { @include card-surface; }
+.image { border-radius: 19px 19px 0 0; }
+.copy { padding: 24px; }

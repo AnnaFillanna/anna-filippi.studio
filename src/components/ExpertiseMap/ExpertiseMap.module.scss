@@ -70,3 +70,5 @@
   li:nth-child(3), li:nth-child(4) { font-size: 1rem; letter-spacing: -.02em; }
   li:nth-child(even) { justify-self: end; }
 }
+
+.areas li { background: $card-surface; box-shadow: 0 4px 12px rgba(55, 30, 35, .06); }

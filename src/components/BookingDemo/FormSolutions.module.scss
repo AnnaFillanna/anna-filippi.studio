@@ -26,3 +26,5 @@
 .section p + p { margin-top: 16px; }
 .section .cards .detail { margin-top: auto; }
 .section .cards .detail, .eyebrow { font-size: .875rem; }
+
+.cards article { @include card-surface; }

@@ -651,3 +651,5 @@
     transition: none;
   }
 }
+
+.loginCard, .emptyPanel, .metricCard, .integrationCard { @include card-surface; }
