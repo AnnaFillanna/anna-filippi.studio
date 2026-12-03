@@ -1,4 +1,4 @@
-name: Prepare isolated Hetzner staging artifact
+name: Build and verify Hetzner staging release
 
 on:
   workflow_dispatch:
@@ -24,6 +24,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: python3 tests/staging_setup_test.py
+      - run: python3 tests/staging_deploy_test.py
       - run: RUN_NGINX_TESTS=1 node --test tests/hetzner-nginx.integration.test.mjs tests/hetzner-staging.integration.test.mjs
       - name: Package staging artifact
         run: |
@@ -32,14 +33,18 @@ jobs:
           cp -R dist/. release/public/
           cp -R dist-server/. release/server/
           printf '%s\n' "$GITHUB_SHA" > release/COMMIT
-          printf 'staging-no-backends\n' > release/TARGET
+          printf 'staging-local-supabase-redis\n' > release/TARGET
           tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
             --mode='u+rwX,go+rX,go-w' -cf - -C release . | gzip -n > anna-staging-release.tar.gz
           sha256sum anna-staging-release.tar.gz > anna-staging-release.tar.gz.sha256
+          cp deploy/hetzner/staging/activate-staging.py ./activate-staging.py
+          sha256sum activate-staging.py > activate-staging.py.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: anna-staging-${{ github.sha }}
+          name: anna-staging-local-supabase-redis-${{ github.sha }}
           path: |
             anna-staging-release.tar.gz
             anna-staging-release.tar.gz.sha256
+            activate-staging.py
+            activate-staging.py.sha256
           retention-days: 7

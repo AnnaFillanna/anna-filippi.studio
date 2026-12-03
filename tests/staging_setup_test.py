@@ -2,6 +2,7 @@ import hashlib
 import importlib.util
 import io
 from pathlib import Path
+import sys
 import tarfile
 import tempfile
 import types
@@ -97,6 +98,20 @@ class SetupTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             setup.prepare(self.archive, self.sha, COMMIT)
         self.assertFalse((self.base / "current").exists())
+
+    def test_isolated_staging_requires_both_explicit_confirmations(self):
+        args = ["setup-staging.py", str(self.archive), self.sha, COMMIT]
+        for flags in ([], ["--confirm-isolated-staging"], ["--accept-deferred-recovery"],
+                      ["--confirm-prerequisites"]):
+            with self.subTest(flags=flags), patch.object(sys, "argv", args + flags), \
+                    patch.object(setup, "prepare") as prepare:
+                with self.assertRaises(SystemExit):
+                    setup.main()
+                prepare.assert_not_called()
+        with patch.object(sys, "argv", args + ["--confirm-isolated-staging", "--accept-deferred-recovery"]), \
+                patch.object(setup, "prepare") as prepare:
+            setup.main()
+            prepare.assert_called_once_with(self.archive, self.sha, COMMIT)
 
 
 if __name__ == "__main__":

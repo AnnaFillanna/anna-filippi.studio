@@ -223,11 +223,13 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("sha256")
     parser.add_argument("commit")
-    parser.add_argument("--confirm-prerequisites", action="store_true",
-                        help="Bestätigt Freigabe, Host-Fingerprint und getesteten Notfallzugang.")
+    parser.add_argument("--confirm-isolated-staging", action="store_true",
+                        help="Bestätigt die separate Installationsfreigabe und die Staging-Voraussetzungen einschließlich Host-Fingerprint.")
+    parser.add_argument("--accept-deferred-recovery", action="store_true",
+                        help="Akzeptiert für Staging das Risiko der noch ungetesteten Schlüsselwiederherstellung und des SSH-unabhängigen Notfallzugangs; beides bleibt vor Production verpflichtend.")
     args = parser.parse_args()
-    if not args.confirm_prerequisites:
-        fail("Freigabe, Host-Fingerprint und getesteter Notfallzugang sind erforderlich.")
+    if not args.confirm_isolated_staging or not args.accept_deferred_recovery:
+        fail("Staging-Freigabe und ausdrückliche Risikoübernahme für die verschobenen Wiederherstellungsprüfungen sind erforderlich.")
     try:
         prepare(args.archive, args.sha256, args.commit)
     except (OSError, ValueError, tarfile.TarError, subprocess.SubprocessError) as error:
