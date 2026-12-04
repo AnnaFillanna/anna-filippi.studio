@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import handler from "../api/contact.js";
-import { reserveScript, mailGateScript } from '../server/contact-delivery.js';
+import handler, { handleContact } from "../api/contact.js";
+import { reserveScript, mailGateScript, replaceStateScript } from '../server/contact-delivery.js';
 const data = {
   name: "Test",
   email: "test@example.org",
@@ -23,12 +23,14 @@ const env = {
   CONTACT_ALLOWED_ORIGINS: "https://annafilippi.studio",
   UPSTASH_REDIS_REST_URL: "https://redis.example.org",
   UPSTASH_REDIS_REST_TOKEN: "test",
+  REDIS_SOCKET_PATH: "",
   RATE_LIMIT_SECRET: "x".repeat(32),
 };
 async function request(
   overrides = {},
   responses = [{ result: 1 }, { id: "email-test" }],
   envOverrides = {},
+  contactHandler = handler,
 ) {
   const originalFetch = globalThis.fetch;
   const originalEnv = { ...process.env };
@@ -75,7 +77,7 @@ async function request(
     return { ok: !body?.error, json: async () => body };
   };
   try {
-    await handler(
+    await contactHandler(
       {
         method: "POST",
         headers: {
@@ -268,4 +270,91 @@ test('rate limit response never reports successful submission or writes to Supab
   assert.equal(r.body.ok, false);
   assert.equal(r.headers['Retry-After'], '600');
   assert.ok(!r.externalUrls.some(url => url.includes('supabase')));
+});
+
+function localRedisFixture(enabled = true) {
+  const records = new Map();
+  const commands = [];
+  let count = 0;
+  const createClient = options => {
+    assert.equal(options.socket.path, '/run/redis/redis-server.sock');
+    assert.equal(options.socket.reconnectStrategy, false);
+    assert.equal(options.disableOfflineQueue, true);
+    return {
+      isOpen: false,
+      on() {},
+      async connect() { this.isOpen = true; },
+      destroy() { this.isOpen = false; },
+      async sendCommand(args) {
+        commands.push(args);
+        if (args[1] === reserveScript) {
+          if (!enabled) return -1;
+          if (records.has(args[4])) return 0;
+          records.set(args[4], args[5]);
+          return 1;
+        }
+        if (args[1] === mailGateScript) return enabled ? 1 : 0;
+        if (args[1] === replaceStateScript) {
+          if (records.get(args[3]) !== args[4]) return 0;
+          records.set(args[3], args[5]);
+          return 1;
+        }
+        if (args[0] === 'GET') return records.get(args[1]) ?? null;
+        assert.equal(args[0], 'EVAL');
+        return ++count;
+      },
+    };
+  };
+  return { contactHandler: (req, res) => handleContact(req, res, createClient), commands, records };
+}
+
+const localEnv = {
+  REDIS_SOCKET_PATH: '/run/redis/redis-server.sock',
+  UPSTASH_REDIS_REST_URL: '',
+  UPSTASH_REDIS_REST_TOKEN: '',
+  UPSPLASH_REDIS_REST_TOKEN: '',
+};
+
+test('local Redis preserves delivery idempotency and the five-request rate limit', async () => {
+  const fixture = localRedisFixture();
+  const first = await request({}, [{ id: 'email-test' }], localEnv, fixture.contactHandler);
+  assert.equal(first.code, 200);
+  assert.equal(first.mails.length, 1);
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const retry = await request({}, [], localEnv, fixture.contactHandler);
+    assert.equal(retry.code, 200);
+    assert.equal(retry.mails.length, 0);
+  }
+  const limited = await request({}, [], localEnv, fixture.contactHandler);
+  assert.equal(limited.code, 429);
+  assert.equal(limited.mails.length, 0);
+  assert.ok(fixture.commands.some(args => args[1] === reserveScript));
+  assert.ok(fixture.commands.some(args => args[1] === replaceStateScript));
+  assert.ok(!JSON.stringify([...fixture.records.values()]).includes(data.email));
+});
+
+test('local Redis requires an enabled contact switch and rejects ambiguous backends', async () => {
+  const fixture = localRedisFixture(false);
+  const paused = await request({}, [], localEnv, fixture.contactHandler);
+  assert.equal(paused.code, 503);
+  assert.equal(paused.mails.length, 0);
+  for (const overrides of [
+    { ...localEnv, UPSTASH_REDIS_REST_URL: 'https://redis.example.org' },
+    { ...localEnv, REDIS_SOCKET_PATH: 'relative.sock' },
+  ]) {
+    const rejected = await request({}, [], overrides, fixture.contactHandler);
+    assert.equal(rejected.code, 503);
+    assert.equal(rejected.externalUrls.length, 0);
+  }
+});
+
+test('local Redis connection failure prevents delivery', async () => {
+  const contactHandler = (req, res) => handleContact(req, res, () => ({
+    isOpen: false,
+    on() {},
+    async connect() { throw new Error('socket unavailable'); },
+  }));
+  const result = await request({}, [], localEnv, contactHandler);
+  assert.equal(result.code, 503);
+  assert.equal(result.externalUrls.length, 0);
 });

@@ -1,4 +1,6 @@
 import { createHmac } from 'node:crypto';
+import { isAbsolute } from 'node:path';
+import { createClient } from 'redis';
 import { deliverContact } from '../server/contact-delivery.js';
 
 const projects = ['Webdesign / Website', 'Software / Web-App', 'E-Commerce / Onlineshop', 'SEO / AEO / GEO', 'KI-Integration / Automatisierung', 'Markt- / Wettbewerbsanalyse', 'Etwas anderes'];
@@ -8,17 +10,48 @@ const unavailable = 'Der Formularversand ist momentan nicht verfügbar. Bitte ve
 const script = "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end; return n";
 
 export default async function handler(req, res) {
+  return handleContact(req, res, createClient);
+}
+
+export async function handleContact(req, res, createRedisClient) {
   const send = (code, message) => res.status(code).json({ ok: code === 200, ...(message ? { message } : {}) });
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return send(405, 'Bitte verwenden Sie das Anfrageformular.'); }
   if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return send(415, 'Ungültiges Anfrageformat.');
   const env = process.env;
   const redisToken = env.UPSTASH_REDIS_REST_TOKEN || env.UPSPLASH_REDIS_REST_TOKEN;
+  const socketPath = env.REDIS_SOCKET_PATH?.trim();
   const from = env.CONTACT_EMAIL_FROM || env.CONTACT_FROM;
   const to = env.CONTACT_EMAIL_TO || env.CONTACT_TO;
-  const required = ['RESEND_API_KEY', 'CONTACT_ALLOWED_ORIGINS', 'UPSTASH_REDIS_REST_URL', 'RATE_LIMIT_SECRET'];
-  if (required.some(key => !env[key]) || !from || !to || !redisToken || env.CONTACT_ENABLED !== 'true' || env.RATE_LIMIT_SECRET.length < 32) return send(503, unavailable);
+  const required = ['RESEND_API_KEY', 'CONTACT_ALLOWED_ORIGINS', 'RATE_LIMIT_SECRET'];
+  const localRedis = socketPath && isAbsolute(socketPath) && !socketPath.includes('\0')
+    && !env.UPSTASH_REDIS_REST_URL && !redisToken;
+  const restRedis = !socketPath && env.UPSTASH_REDIS_REST_URL && redisToken;
+  if (required.some(key => !env[key]) || !from || !to || (!localRedis && !restRedis) || env.CONTACT_ENABLED !== 'true' || env.RATE_LIMIT_SECRET.length < 32) return send(503, unavailable);
   const redis = async command => {
+    if (localRedis) {
+      const client = createRedisClient({
+        socket: { path: socketPath, connectTimeout: 2000, reconnectStrategy: false },
+        disableOfflineQueue: true,
+      });
+      client.on('error', () => console.error('[contact] Lokaler Redis ist nicht verfügbar.'));
+      let timeout;
+      try {
+        await client.connect();
+        return await Promise.race([
+          client.sendCommand(command),
+          new Promise((_, reject) => {
+            timeout = setTimeout(() => reject(new Error('Redis command timed out')), 2000);
+          }),
+        ]);
+      } catch (error) {
+        console.error('[contact] Lokaler Redis-Befehl fehlgeschlagen.');
+        throw error;
+      } finally {
+        if (timeout) clearTimeout(timeout);
+        if (client.isOpen) client.destroy();
+      }
+    }
     const response = await fetch(env.UPSTASH_REDIS_REST_URL, {
       method: 'POST', headers: { Authorization: `Bearer ${redisToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(command), signal: AbortSignal.timeout(2000), redirect: 'error',

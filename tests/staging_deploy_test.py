@@ -5,6 +5,7 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SOURCE = Path(__file__).resolve().parents[1] / "deploy/hetzner/staging/activate-staging.py"
 spec = importlib.util.spec_from_file_location("activate_staging", SOURCE)
@@ -33,6 +34,38 @@ def make_archive(path, target=activation.TARGET, entries=None):
 
 
 class StagingDeployTests(unittest.TestCase):
+    def test_supabase_health_uses_configured_publishable_key(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            env = Path(temporary) / "supabase.env"
+            env.write_text('VITE_SUPABASE_PUBLISHABLE_KEY="sb_publishable_test-key"\n')
+            with patch.object(activation, "SUPABASE_ENV", env), \
+                 patch.object(activation, "systemd_property", side_effect=lambda name: str(env) if name == "EnvironmentFiles" else ""), \
+                 patch.object(activation.http.client, "HTTPConnection") as factory:
+                connection = factory.return_value
+                connection.getresponse.return_value.status = 200
+                activation.check_supabase_health()
+                factory.assert_called_once_with("127.0.0.1", 8000, timeout=2)
+                connection.request.assert_called_once_with(
+                    "GET", "/auth/v1/health", headers={"apikey": "sb_publishable_test-key"}
+                )
+                connection.close.assert_called_once()
+                connection.getresponse.return_value.status = 401
+                with self.assertRaises(SystemExit):
+                    activation.check_supabase_health()
+
+    def test_supabase_health_rejects_missing_or_ambiguous_key(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            env = Path(temporary) / "supabase.env"
+            with patch.object(activation, "SUPABASE_ENV", env), \
+                 patch.object(activation, "systemd_property", side_effect=lambda name: str(env) if name == "EnvironmentFiles" else ""), \
+                 patch.object(activation.http.client, "HTTPConnection") as factory:
+                for content in ("", "VITE_SUPABASE_PUBLISHABLE_KEY=bad\n",
+                                "VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_one\nVITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_two\n"):
+                    env.write_text(content)
+                    with self.assertRaises(SystemExit):
+                        activation.check_supabase_health()
+                factory.assert_not_called()
+
     def test_service_template_keeps_unix_and_loopback_families_for_redis_and_supabase(self):
         service = (SOURCE.parent / "anna-staging.service").read_text()
         self.assertIn("RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6", service)

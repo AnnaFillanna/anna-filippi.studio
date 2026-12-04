@@ -24,6 +24,7 @@ SERVICE = "anna-staging.service"
 APP_SOCKET = Path("/run/anna-staging/app.sock")
 REDIS_SOCKET = Path("/run/redis/redis-server.sock")
 RATE_LIMIT_ENV = Path("/etc/anna-studio-staging/rate-limit.env")
+SUPABASE_ENV = Path("/etc/anna-studio-staging/supabase.env")
 TARGET = "staging-local-supabase-redis"
 HOST = "staging.annafilippi.studio:8443"
 MAX_ARCHIVE_SIZE = 1024 * 1024 * 1024
@@ -77,6 +78,37 @@ def check_secret_file():
         fail("Der Rate-Limit-HMAC-Schlüssel fehlt oder hat ein ungültiges Format.")
 
 
+def check_supabase_health():
+    if str(SUPABASE_ENV) not in systemd_property("EnvironmentFiles"):
+        fail("Die Supabase-Environment-Datei ist nicht in systemd eingebunden.")
+    if "VITE_SUPABASE_PUBLISHABLE_KEY" in systemd_property("UnsetEnvironment").split():
+        fail("systemd entfernt den Supabase Publishable Key aus der Staging-Umgebung.")
+    lines = SUPABASE_ENV.read_text(encoding="utf-8").splitlines()
+    values = [
+        line.partition("=")[2].strip()
+        for line in lines
+        if line.startswith("VITE_SUPABASE_PUBLISHABLE_KEY=")
+    ]
+    if len(values) != 1:
+        fail("Der Supabase Publishable Key fehlt oder ist mehrfach definiert.")
+    value = values[0]
+    if len(value) >= 2 and value[0] in ("'", '"') and value[-1] == value[0]:
+        value = value[1:-1]
+    if not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]+", value):
+        fail("Der Supabase Publishable Key hat ein ungültiges Format.")
+    try:
+        connection = http.client.HTTPConnection("127.0.0.1", 8000, timeout=2)
+        try:
+            connection.request("GET", "/auth/v1/health", headers={"apikey": value})
+            response = connection.getresponse()
+            if response.status != 200:
+                fail("Self-hosted Supabase Auth auf Loopback ist nicht gesund.")
+        finally:
+            connection.close()
+    except (OSError, http.client.HTTPException):
+        fail("Self-hosted Supabase Auth auf Loopback ist nicht erreichbar.")
+
+
 def check_runtime():
     if os.geteuid() != 0:
         fail("Der Aktivator muss mit sudo ausgeführt werden.")
@@ -119,19 +151,7 @@ def check_runtime():
         fail("Redis ist für den Staging-Servicebenutzer nicht erreichbar.")
 
     check_secret_file()
-    try:
-        with socket.create_connection(("127.0.0.1", 8000), timeout=2) as connection:
-            request = (
-                b"GET /auth/v1/health HTTP/1.1\r\n"
-                b"Host: 127.0.0.1:8000\r\n"
-                b"Connection: close\r\n\r\n"
-            )
-            connection.sendall(request)
-            response = connection.recv(128)
-        if b" 200 " not in response.split(b"\r\n", 1)[0]:
-            fail("Self-hosted Supabase Auth auf Loopback ist nicht gesund.")
-    except OSError:
-        fail("Self-hosted Supabase Auth auf Loopback ist nicht erreichbar.")
+    check_supabase_health()
 
 
 def inspect_archive(archive):
