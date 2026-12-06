@@ -1,7 +1,14 @@
 name: Build and verify Hetzner staging release
 
 on:
+  push:
+    branches: [migration/hetzner-node]
   workflow_dispatch:
+    inputs:
+      deploy_staging:
+        description: Transfer and activate the tested release on staging
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,6 +32,7 @@ jobs:
       - run: npm test
       - run: python3 tests/staging_setup_test.py
       - run: python3 tests/staging_deploy_test.py
+      - run: python3 tests/staging_receive_test.py
       - run: RUN_NGINX_TESTS=1 node --test tests/hetzner-nginx.integration.test.mjs tests/hetzner-staging.integration.test.mjs
       - name: Package staging artifact
         run: |
@@ -48,3 +56,47 @@ jobs:
             activate-staging.py
             activate-staging.py.sha256
           retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/migration/hetzner-node' && (github.event_name == 'push' || inputs.deploy_staging)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: hetzner-staging
+    concurrency:
+      group: hetzner-staging-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: anna-staging-local-supabase-redis-${{ github.sha }}
+      - name: Transfer and activate staging release
+        shell: bash
+        env:
+          STAGING_HOST: ${{ vars.HETZNER_STAGING_HOST }}
+          STAGING_KNOWN_HOSTS: ${{ vars.HETZNER_STAGING_KNOWN_HOSTS }}
+          STAGING_SSH_KEY: ${{ secrets.HETZNER_STAGING_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$STAGING_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]
+          [[ -n "$STAGING_KNOWN_HOSTS" && -n "$STAGING_SSH_KEY" ]]
+          sha256sum --check anna-staging-release.tar.gz.sha256
+          ssh_dir="$(mktemp -d)"
+          trap 'rm -f "$ssh_dir/key" "$ssh_dir/known_hosts"; rmdir "$ssh_dir"' EXIT
+          chmod 700 "$ssh_dir"
+          printf '%s\n' "$STAGING_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$STAGING_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          chmod 600 "$ssh_dir/key" "$ssh_dir/known_hosts"
+          [[ "$(ssh-keygen -lf "$ssh_dir/known_hosts" -E sha256 | wc -l)" -eq 1 ]]
+          [[ "$(ssh-keygen -lf "$ssh_dir/known_hosts" -E sha256 | awk '{print $2, $4}')" == \
+            "SHA256:dfG9NBQNQSnkfD/fvkX5eWVUVZhjeq5vpiQAeBEarz0 (ED25519)" ]]
+          digest="$(sha256sum anna-staging-release.tar.gz | cut -d ' ' -f 1)"
+          size="$(wc -c < anna-staging-release.tar.gz | tr -d ' ')"
+          {
+            printf '%s %s %s\n' "$digest" "$GITHUB_SHA" "$size"
+            cat anna-staging-release.tar.gz
+          } | ssh -T -i "$ssh_dir/key" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null \
+            -o UpdateHostKeys=no -o ConnectTimeout=15 \
+            "anna-staging-deploy@$STAGING_HOST" deploy-staging-v1

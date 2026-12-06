@@ -162,11 +162,10 @@ def inspect_archive(archive):
         "public/sitemap.xml", "server/server.mjs",
     }
     with tarfile.open(archive, "r:gz") as bundle:
-        members = bundle.getmembers()
-        if len(members) > MAX_FILES:
-            fail("Das Release enthält zu viele Dateien.")
         values = {}
-        for member in members:
+        for index, member in enumerate(bundle, 1):
+            if index > MAX_FILES:
+                fail("Das Release enthält zu viele Dateien.")
             name = member.name.removeprefix("./")
             if name in ("", "."):
                 continue
@@ -327,6 +326,23 @@ def expected_archive_sha(archive):
     return parts[0]
 
 
+def switch_and_restart(new_target, old_target):
+    switch_current(new_target)
+    try:
+        command(["systemctl", "restart", SERVICE])
+        if not wait_healthy():
+            raise RuntimeError("Healthcheck fehlgeschlagen.")
+    except (OSError, RuntimeError, subprocess.SubprocessError, http.client.HTTPException):
+        switch_current(old_target)
+        try:
+            command(["systemctl", "restart", SERVICE])
+        except subprocess.CalledProcessError:
+            fail("Deployment und automatisches Rollback fehlgeschlagen; Staging-Service prüfen.")
+        if not wait_healthy():
+            fail("Deployment fehlgeschlagen; altes Release aktiviert, aber Healthcheck weiterhin fehlerhaft.")
+        fail("Deployment fehlgeschlagen; vorheriges Release wurde automatisch wiederhergestellt.")
+
+
 def activate(archive, activate_requested):
     expected_sha = expected_archive_sha(archive)
     if not re.fullmatch(r"[a-f0-9]{64}", expected_sha):
@@ -346,8 +362,10 @@ def activate(archive, activate_requested):
     if (
         not stat.S_ISDIR(base_details.st_mode)
         or base_details.st_uid != 0
+        or stat.S_IMODE(base_details.st_mode) & 0o022
         or not stat.S_ISDIR(releases_details.st_mode)
         or releases_details.st_uid != 0
+        or stat.S_IMODE(releases_details.st_mode) & 0o022
         or current_details.st_uid != 0
     ):
         fail("Die Staging-Releasepfade müssen root gehören und dürfen keine Symlinks enthalten.")
@@ -356,7 +374,11 @@ def activate(archive, activate_requested):
         fail("Das bestehende Staging-current-Symlink zeigt auf ein unerwartetes Ziel.")
     old_release = BASE / old_target
     old_release_details = old_release.lstat()
-    if not stat.S_ISDIR(old_release_details.st_mode) or old_release_details.st_uid != 0:
+    if (
+        not stat.S_ISDIR(old_release_details.st_mode)
+        or old_release_details.st_uid != 0
+        or stat.S_IMODE(old_release_details.st_mode) & 0o022
+    ):
         fail("Das vorherige Staging-Release fehlt; Rollback wäre nicht möglich.")
     if not activate_requested:
         print("Vorprüfung erfolgreich. Es wurde nichts entpackt, umgeschaltet oder neu gestartet.")
@@ -366,20 +388,7 @@ def activate(archive, activate_requested):
         fail("Das aktive Staging-Release änderte sich während der Vorprüfung.")
     prepare_release(archive, expected_sha, commit)
     new_target = f"releases/{commit}"
-    switch_current(new_target)
-    try:
-        command(["systemctl", "restart", SERVICE])
-        if not wait_healthy():
-            raise RuntimeError("Healthcheck fehlgeschlagen.")
-    except (OSError, RuntimeError, subprocess.SubprocessError, http.client.HTTPException):
-        switch_current(old_target)
-        try:
-            command(["systemctl", "restart", SERVICE])
-        except subprocess.CalledProcessError:
-            fail("Deployment und automatisches Rollback fehlgeschlagen; Staging-Service prüfen.")
-        if not wait_healthy():
-            fail("Deployment fehlgeschlagen; altes Release aktiviert, aber Healthcheck weiterhin fehlerhaft.")
-        fail("Deployment fehlgeschlagen; vorheriges Release wurde automatisch wiederhergestellt.")
+    switch_and_restart(new_target, old_target)
     print(f"Staging-Release {commit} aktiv; Supabase-, Redis-, systemd- und Nginx-Konfigurationen blieben unangetastet.")
 
 

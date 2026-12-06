@@ -4,8 +4,9 @@ import io
 from pathlib import Path
 import tarfile
 import tempfile
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 SOURCE = Path(__file__).resolve().parents[1] / "deploy/hetzner/staging/activate-staging.py"
 spec = importlib.util.spec_from_file_location("activate_staging", SOURCE)
@@ -94,6 +95,14 @@ class StagingDeployTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 activation.inspect_archive(archive)
 
+    def test_rejects_archive_when_file_count_exceeds_limit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            archive = Path(temporary) / "release.tar.gz"
+            make_archive(archive)
+            with patch.object(activation, "MAX_FILES", 5):
+                with self.assertRaises(SystemExit):
+                    activation.inspect_archive(archive)
+
     def test_current_switch_is_atomic_and_uses_relative_release_target(self):
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary)
@@ -104,6 +113,42 @@ class StagingDeployTests(unittest.TestCase):
             activation.CURRENT.symlink_to("releases/old")
             activation.switch_current("releases/new")
             self.assertEqual(activation.CURRENT.readlink().as_posix(), "releases/new")
+
+    def test_unhealthy_release_restores_previous_release(self):
+        with patch.object(activation, "switch_current") as switch, \
+             patch.object(activation, "command") as command, \
+             patch.object(activation, "wait_healthy", side_effect=[False, True]):
+            with self.assertRaisesRegex(SystemExit, "vorheriges Release wurde automatisch wiederhergestellt"):
+                activation.switch_and_restart("releases/new", "releases/old")
+        self.assertEqual(switch.call_args_list, [call("releases/new"), call("releases/old")])
+        self.assertEqual(command.call_count, 2)
+
+    def test_preflight_rejects_writable_release_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            releases = base / "releases"
+            releases.mkdir()
+            old = releases / COMMIT
+            old.mkdir()
+            current = base / "current"
+            current.symlink_to(f"releases/{COMMIT}")
+            archive = base / "release.tar.gz"
+            digest = make_archive(archive)
+            Path(f"{archive}.sha256").write_text(f"{digest}  {archive.name}\n")
+            releases.chmod(0o777)
+            real_lstat = Path.lstat
+
+            def root_owned(path):
+                result = real_lstat(path)
+                return SimpleNamespace(st_mode=result.st_mode, st_uid=0)
+
+            with patch.object(activation, "BASE", base), \
+                 patch.object(activation, "RELEASES", releases), \
+                 patch.object(activation, "CURRENT", current), \
+                 patch.object(activation, "check_runtime"), \
+                 patch.object(Path, "lstat", autospec=True, side_effect=root_owned):
+                with self.assertRaisesRegex(SystemExit, "Staging-Releasepfade"):
+                    activation.activate(archive, False)
 
     def test_release_preparation_is_idempotent_only_for_identical_content(self):
         with tempfile.TemporaryDirectory() as temporary:
