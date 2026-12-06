@@ -1,7 +1,9 @@
 import hashlib
 import importlib.util
 import io
+import os
 from pathlib import Path
+import stat
 import tarfile
 import tempfile
 from types import SimpleNamespace
@@ -158,6 +160,32 @@ class StagingDeployTests(unittest.TestCase):
             activation.prepare_release(archive, digest, COMMIT)
             activation.prepare_release(archive, digest, COMMIT)
             self.assertTrue((activation.RELEASES / COMMIT / "server/server.mjs").is_file())
+
+    def test_release_directories_are_accessible_with_restrictive_umask(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            archive = Path(temporary) / "release.tar.gz"
+            digest = make_archive(archive, entries={"server/assets/chunk.js": "chunk"})
+            activation.RELEASES = Path(temporary) / "releases"
+            old_umask = os.umask(0o077)
+            try:
+                activation.prepare_release(archive, digest, COMMIT)
+            finally:
+                os.umask(old_umask)
+            release = activation.RELEASES / COMMIT
+            for directory in (release, release / "server", release / "server/assets", release / "public"):
+                self.assertEqual(stat.S_IMODE(directory.stat().st_mode), 0o755)
+
+    def test_existing_release_with_inaccessible_directory_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            archive = Path(temporary) / "release.tar.gz"
+            digest = make_archive(archive)
+            activation.RELEASES = Path(temporary) / "releases"
+            activation.prepare_release(archive, digest, COMMIT)
+            release = activation.RELEASES / COMMIT
+            release.chmod(0o700)
+            with self.assertRaises(SystemExit):
+                activation.prepare_release(archive, digest, COMMIT)
+            self.assertEqual(stat.S_IMODE(release.stat().st_mode), 0o700)
 
     def test_checksum_sidecar_must_name_the_archive_and_have_sha256_format(self):
         with tempfile.TemporaryDirectory() as temporary:

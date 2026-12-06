@@ -220,15 +220,15 @@ def extract_archive(archive, destination):
 
 
 def tree_signature(root):
-    signature = []
+    signature = [(".", "directory", stat.S_IMODE(root.stat().st_mode))]
     for path in sorted(root.rglob("*")):
         if path.is_symlink():
             fail("Release-Verzeichnisse dürfen keine Symlinks enthalten.")
         relative = path.relative_to(root).as_posix()
         if path.is_dir():
-            signature.append((relative, "directory"))
+            signature.append((relative, "directory", stat.S_IMODE(path.stat().st_mode)))
         elif path.is_file():
-            signature.append((relative, "file", sha256(path)))
+            signature.append((relative, "file", stat.S_IMODE(path.stat().st_mode), sha256(path)))
         else:
             fail("Unerwarteter Dateityp im Release-Verzeichnis.")
     return signature
@@ -300,6 +300,10 @@ def prepare_release(archive, expected_sha, commit):
         extracted = Path(temporary) / "release"
         extracted.mkdir()
         extract_archive(copied_archive, extracted)
+        os.chmod(extracted, 0o755)
+        for directory in extracted.rglob("*"):
+            if directory.is_dir():
+                os.chmod(directory, 0o755)
         if final.exists() or final.is_symlink():
             final_details = final.lstat()
             if (
