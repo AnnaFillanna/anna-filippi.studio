@@ -82,8 +82,43 @@ test('existing Production secret alias works and the canonical token takes prece
       env: { ...env, UPSTASH_REDIS_REST_TOKEN: canonical, UPSPLASH_REDIS_REST_TOKEN: 'legacyTestToken' },
       fetchImpl: store.fetchImpl,
     });
+
     const response = await request(handler, undefined, 'GET', '/api/legal?type=datenschutz');
     assert.equal(response.code, 404); // Configuration succeeded; no document in this test store.
     assert.equal(store.calls[0].options.headers.Authorization, `Bearer ${canonical || 'legacyTestToken'}`);
   }
+});
+
+test('split backend mode leaves legal storage on Upstash', async () => {
+  const store = storage();
+  const handler = createLegalHandler({
+    env: { ...env, REDIS_SPLIT_BACKENDS: 'true', REDIS_SOCKET_PATH: '/run/redis/production.sock' },
+    fetchImpl: store.fetchImpl,
+  });
+  const response = await request(handler, undefined, 'GET', '/api/legal?type=datenschutz');
+  assert.equal(response.code, 404);
+  assert.equal(store.calls[0].url, new URL(env.UPSTASH_REDIS_REST_URL).href);
+});
+
+test('local Redis stores legal texts without contacting Upstash and fails closed on errors', async () => {
+  const store = storage();
+  const localEnv = { IT_RECHT_API_TOKEN: env.IT_RECHT_API_TOKEN, REDIS_SOCKET_PATH: '/run/anna/redis.sock' };
+  const createRedisClient = options => ({
+    isOpen: true,
+    on() {},
+    async connect() { assert.equal(options.socket.path, localEnv.REDIS_SOCKET_PATH); },
+    async sendCommand(args) {
+      const response = await store.fetchImpl('', { body: JSON.stringify(args) });
+      return (await response.json()).result;
+    },
+    destroy() {},
+  });
+  const handler = createLegalHandler({ env: localEnv, createRedisClient, fetchImpl: () => { throw new Error('Unexpected network request'); } });
+  assert.match((await request(handler)).body, /<status>success<\/status>/);
+  assert.equal((await request(handler, undefined, 'GET', '/api/legal?type=impressum')).body.text, base.rechtstext_text);
+  const unavailable = createLegalHandler({ env: localEnv, createRedisClient: () => ({
+    isOpen: false, on() {}, async connect() { throw new Error('offline'); },
+  }) });
+  errorCode(await request(unavailable), 50);
+  errorCode(await request(createLegalHandler({ env: { ...localEnv, UPSTASH_REDIS_REST_URL: env.UPSTASH_REDIS_REST_URL } })), 80);
 });

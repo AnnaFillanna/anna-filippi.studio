@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import sax from 'sax';
+import { redisStorageCommand, redisStorageConfiguration } from '../server/redis-storage.js';
 
 const LIMIT = 2 * 1024 * 1024;
 const TYPES = new Set(['impressum', 'datenschutz']);
@@ -67,31 +68,18 @@ function authenticated(received, expected) {
   return typeof received === 'string' && timingSafeEqual(digest(received), digest(expected));
 }
 function storageConfig(env) {
-  let url;
-  // Compatibility with the existing write-only Production secret in Vercel.
-  const token = env.UPSTASH_REDIS_REST_TOKEN || env.UPSPLASH_REDIS_REST_TOKEN;
-  try { url = new URL(env.UPSTASH_REDIS_REST_URL); } catch { fail(80, 'Configure Upstash Redis storage in Vercel.'); }
-  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || !token) fail(80, 'Invalid storage configuration.');
+  let storage;
+  try { storage = redisStorageConfiguration(env); } catch { fail(80, 'Invalid storage configuration.'); }
   const prefix = env.IT_RECHT_STORAGE_PREFIX || 'legal:annafilippi.studio';
   if (!/^[a-zA-Z0-9:_.-]{1,100}$/.test(prefix)) fail(80, 'Invalid storage prefix.');
-  return { url: url.href, token, prefix };
-}
-async function command(config, fetchImpl, args) {
-  const response = await fetchImpl(config.url, {
-    method: 'POST', headers: { Authorization: `Bearer ${config.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(args), signal: AbortSignal.timeout(8000), redirect: 'error',
-  });
-  if (!response.ok) throw new Error('Storage unavailable');
-  const data = await response.json();
-  if (!data || data.error || !Object.hasOwn(data, 'result')) throw new Error('Storage rejected command');
-  return data.result;
+  return { ...storage, prefix };
 }
 function xmlResponse(res, inner) {
   res.setHeader('Content-Type', 'text/xml; charset=utf-8');
   return res.status(200).send(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><response>${inner}<meta_shopversion>1.0</meta_shopversion><meta_modulversion>1.0.0</meta_modulversion></response>`);
 }
 
-export function createLegalHandler({ env = process.env, fetchImpl = globalThis.fetch } = {}) {
+export function createLegalHandler({ env = process.env, fetchImpl = globalThis.fetch, createRedisClient } = {}) {
   return async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -101,7 +89,7 @@ export function createLegalHandler({ env = process.env, fetchImpl = globalThis.f
       if (!TYPES.has(type)) return res.status(400).json({ error: 'Unbekannter Rechtstext.' });
       try {
         const config = storageConfig(env);
-        const stored = await command(config, fetchImpl, ['GET', `${config.prefix}:${type}:de:DE`]);
+        const stored = await redisStorageCommand(config, fetchImpl, ['GET', `${config.prefix}:${type}:de:DE`], 8000, createRedisClient);
         if (stored === null) return res.status(404).json({ error: 'Der Rechtstext wurde noch nicht übertragen.' });
         const document = JSON.parse(stored);
         if (document.type !== type || typeof document.title !== 'string' || typeof document.text !== 'string' || !document.text.trim()) throw new Error('Invalid stored document');
@@ -136,7 +124,7 @@ export function createLegalHandler({ env = process.env, fetchImpl = globalThis.f
       const document = { type, title: fields.rechtstext_title, text: fields.rechtstext_text, updatedAt: new Date().toISOString() };
       try {
         // Atomic replacement without TTL. Never store the authentication token or request envelope.
-        const result = await command(config, fetchImpl, ['SET', `${config.prefix}:${type}:de:DE`, JSON.stringify(document)]);
+        const result = await redisStorageCommand(config, fetchImpl, ['SET', `${config.prefix}:${type}:de:DE`, JSON.stringify(document)], 8000, createRedisClient);
         if (result !== 'OK') throw new Error('Write not acknowledged');
       } catch { fail(50, 'Legal text storage failed. Check the Redis connection and quota, then retry the transfer.'); }
       return success(`<target_url>${ORIGIN}/${type}</target_url>`);

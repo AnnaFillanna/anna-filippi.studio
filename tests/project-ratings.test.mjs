@@ -99,6 +99,41 @@ test('existing Redis and hash-secret settings work without new configuration; th
   assert.equal(r.code, 200); assert.equal(r.body.count, 1);
 });
 
+test('split backend mode leaves ratings on Upstash', async () => {
+  const store = storage();
+  const handler = createRatingsHandler({
+    env: { ...env, REDIS_SPLIT_BACKENDS: 'true', REDIS_SOCKET_PATH: '/run/redis/production.sock' },
+    fetchImpl: store.fetchImpl,
+  });
+  const response = await request(handler);
+  assert.equal(response.code, 200);
+  assert.ok(store.calls.length > 0);
+  assert.ok(store.calls.every(call => call.url === new URL(env.UPSTASH_REDIS_REST_URL).href));
+});
+
+test('local Redis retains votes without contacting Upstash and fails closed on errors', async () => {
+  const store = storage();
+  const localEnv = { PROJECT_RATINGS_ENABLED: 'true', RATE_LIMIT_SECRET: env.RATE_LIMIT_SECRET, REDIS_SOCKET_PATH: '/run/anna/redis.sock' };
+  const createRedisClient = options => ({
+    isOpen: true,
+    on() {},
+    async connect() { assert.equal(options.socket.path, localEnv.REDIS_SOCKET_PATH); },
+    async sendCommand(args) {
+      const response = await store.fetchImpl('', { body: JSON.stringify(args) });
+      return (await response.json()).result;
+    },
+    destroy() {},
+  });
+  const handler = createRatingsHandler({ env: localEnv, createRedisClient, fetchImpl: () => { throw new Error('Unexpected network request'); } });
+  assert.equal((await request(handler)).body.count, 1);
+  assert.equal((await request(handler)).body.count, 1);
+  const unavailable = createRatingsHandler({ env: localEnv, createRedisClient: () => ({
+    isOpen: false, on() {}, async connect() { throw new Error('offline'); },
+  }) });
+  assert.equal((await request(unavailable)).code, 503);
+  assert.equal((await request(createRatingsHandler({ env: { ...localEnv, UPSTASH_REDIS_REST_URL: env.UPSTASH_REDIS_REST_URL } }))).code, 503);
+});
+
 test('storage errors or corrupt responses never report successful votes or leak secrets', async () => {
   for (const result of [{ error: 'internal test-secret' }, { result: null }, { result: [1, 9, 4, 1] }, { result: [0, 0, 4, 1] }, { result: ['1', '4', '4', '1'] }]) {
     const handler = createRatingsHandler({ env, fetchImpl: async (_url, options) => JSON.parse(options.body)[1] === rateScript

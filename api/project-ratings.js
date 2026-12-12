@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto';
+import { redisStorageCommand, redisStorageConfiguration } from '../server/redis-storage.js';
 
 // Explicit allowlist: FilliCat is in development and must not accept votes.
 export const ratedProjects = ['dana', 'mamma-mia', 'kavro', 'velora'];
@@ -23,15 +24,14 @@ end
 return {count,sum,previous,created}`;
 
 function configuration(env) {
-  const url = new URL(env.UPSTASH_REDIS_REST_URL);
-  const token = env.UPSTASH_REDIS_REST_TOKEN || env.UPSPLASH_REDIS_REST_TOKEN;
+  const storage = redisStorageConfiguration(env);
   const secret = env.PROJECT_RATINGS_SECRET || env.RATE_LIMIT_SECRET;
-  if ((env.PROJECT_RATINGS_ENABLED ?? 'true') !== 'true' || url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || !token || typeof secret !== 'string' || secret.length < 32) throw new Error('Ratings not configured');
+  if ((env.PROJECT_RATINGS_ENABLED ?? 'true') !== 'true' || typeof secret !== 'string' || secret.length < 32) throw new Error('Ratings not configured');
   const allowedOrigins = (env.PROJECT_RATINGS_ALLOWED_ORIGINS || origin).split(',').map(value => value.trim());
-  return { url: url.href, token, secret, allowedOrigins };
+  return { ...storage, secret, allowedOrigins };
 }
 
-export function createRatingsHandler({ env = process.env, fetchImpl = globalThis.fetch } = {}) {
+export function createRatingsHandler({ env = process.env, fetchImpl = globalThis.fetch, createRedisClient } = {}) {
   return async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -68,14 +68,7 @@ export function createRatingsHandler({ env = process.env, fetchImpl = globalThis
     const digest = value => createHmac('sha256', config.secret).update(`project-ratings:v1:${value}`).digest('hex');
     const voter = `v:${digest(`${project}:${ip}`)}`;
     async function redis(args) {
-      const response = await fetchImpl(config.url, {
-        method: 'POST', headers: { Authorization: `Bearer ${config.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(args), redirect: 'error', signal: AbortSignal.timeout(4000),
-      });
-      if (!response.ok) throw new Error('Storage unavailable');
-      const result = await response.json();
-      if (!result || result.error || !Object.hasOwn(result, 'result')) throw new Error('Storage unavailable');
-      return result.result;
+      return redisStorageCommand(config, fetchImpl, args, 4000, createRedisClient);
     }
     try {
       if (req.method === 'POST') {
