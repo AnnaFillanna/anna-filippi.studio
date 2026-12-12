@@ -14,11 +14,9 @@ export default function Header() {
       >
         <img
           className={styles.logo}
-          src="/images/anna-filippi-studio-logo.png"
-          srcSet="/images/anna-filippi-studio-logo.png 85w, /images/anna-filippi-studio-logo-2x.png 170w, /images/anna-filippi-studio-logo-4x.png 340w"
-          sizes="(min-width: 1301px) 120px, 72px"
-          width="85"
-          height="56"
+          src="/images/anna-filippi-studio-logo-neu.png"
+          width="570"
+          height="460"
           alt=""
         />
       </a>
