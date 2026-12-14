@@ -159,5 +159,8 @@
       "destination": "https://annafilippi.studio/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }
