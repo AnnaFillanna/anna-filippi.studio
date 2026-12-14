@@ -29,6 +29,7 @@ TARGET = "staging-local-supabase-redis"
 HOST = "staging.annafilippi.studio:8443"
 MAX_ARCHIVE_SIZE = 1024 * 1024 * 1024
 MAX_FILES = 20000
+PREVIOUS_RELEASE_PATTERN = r"releases/[a-f0-9]{40}"
 
 
 def fail(message):
@@ -374,7 +375,7 @@ def activate(archive, activate_requested):
     ):
         fail("Die Staging-Releasepfade müssen root gehören und dürfen keine Symlinks enthalten.")
     old_target = os.readlink(CURRENT)
-    if not re.fullmatch(r"releases/[a-f0-9]{40}", old_target):
+    if not re.fullmatch(PREVIOUS_RELEASE_PATTERN, old_target):
         fail("Das bestehende Staging-current-Symlink zeigt auf ein unerwartetes Ziel.")
     old_release = BASE / old_target
     old_release_details = old_release.lstat()

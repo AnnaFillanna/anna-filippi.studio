@@ -2,11 +2,16 @@ name: Build and verify Hetzner staging release
 
 on:
   push:
-    branches: [migration/hetzner-node]
+    branches: [migration/hetzner-node, main]
   workflow_dispatch:
     inputs:
       deploy_staging:
         description: Transfer and activate the tested release on staging
+        type: boolean
+        default: false
+
+      deploy_production:
+        description: Promote this run's successfully tested staging archive (protected approval required)
         type: boolean
         default: false
 
@@ -33,6 +38,8 @@ jobs:
       - run: python3 tests/staging_setup_test.py
       - run: python3 tests/staging_deploy_test.py
       - run: python3 tests/staging_receive_test.py
+      - run: python3 tests/production_cicd_test.py
+      - run: python3 tests/production_bootstrap_test.py
       - run: RUN_NGINX_TESTS=1 node --test tests/hetzner-nginx.integration.test.mjs tests/hetzner-staging.integration.test.mjs
       - name: Package staging artifact
         run: |
@@ -58,7 +65,10 @@ jobs:
           retention-days: 7
 
   deploy:
-    if: github.ref == 'refs/heads/migration/hetzner-node' && (github.event_name == 'push' || inputs.deploy_staging)
+    if: >-
+      (github.ref == 'refs/heads/migration/hetzner-node' && (github.event_name == 'push' || inputs.deploy_staging)) ||
+      (github.ref == 'refs/heads/main' && vars.HETZNER_MAIN_STAGING_ENABLED == 'true' &&
+      (github.event_name == 'push' || inputs.deploy_staging || inputs.deploy_production))
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -67,6 +77,11 @@ jobs:
       group: hetzner-staging-deploy
       cancel-in-progress: false
     steps:
+      - uses: actions/checkout@v4
+      - name: Reject stale staging releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 deploy/hetzner/production/check-approval.py --staging
       - uses: actions/download-artifact@v4
         with:
           name: anna-staging-local-supabase-redis-${{ github.sha }}
@@ -100,3 +115,40 @@ jobs:
             -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null \
             -o UpdateHostKeys=no -o ConnectTimeout=15 \
             "anna-staging-deploy@$STAGING_HOST" deploy-staging-v1
+
+  production:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.deploy_production &&
+      github.ref == 'refs/heads/main' && vars.HETZNER_MAIN_STAGING_ENABLED == 'true' &&
+      vars.HETZNER_PRODUCTION_CICD_ENABLED == 'true'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    environment: hetzner-production
+    concurrency:
+      group: hetzner-production-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require explicit production approval and current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 deploy/hetzner/production/check-approval.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: anna-staging-local-supabase-redis-${{ github.sha }}
+      - name: Transfer the unchanged staging archive to production
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ vars.HETZNER_PRODUCTION_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.HETZNER_PRODUCTION_KNOWN_HOSTS }}
+          DEPLOY_SSH_KEY: ${{ secrets.HETZNER_PRODUCTION_SSH_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Recheck after waiting for approval/artifact download; never promote an older main.
+          python3 deploy/hetzner/production/check-approval.py
+          bash deploy/hetzner/production/transfer.sh
