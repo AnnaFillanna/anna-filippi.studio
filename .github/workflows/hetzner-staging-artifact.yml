@@ -45,12 +45,17 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p release/public release/server
-          cp -R dist/. release/public/
+          if [[ "$GITHUB_REF" == refs/heads/migration/hetzner-node ]]; then
+            python3 deploy/hetzner/staging/package-public.py
+          else
+            cp -R dist/. release/public/
+          fi
           cp -R dist-server/. release/server/
           printf '%s\n' "$GITHUB_SHA" > release/COMMIT
           printf 'staging-local-supabase-redis\n' > release/TARGET
           tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
             --mode='u+rwX,go+rX,go-w' -cf - -C release . | gzip -n > anna-staging-release.tar.gz
+          wc -c anna-staging-release.tar.gz
           sha256sum anna-staging-release.tar.gz > anna-staging-release.tar.gz.sha256
           cp deploy/hetzner/staging/activate-staging.py ./activate-staging.py
           sha256sum activate-staging.py > activate-staging.py.sha256
@@ -107,6 +112,7 @@ jobs:
             "SHA256:dfG9NBQNQSnkfD/fvkX5eWVUVZhjeq5vpiQAeBEarz0 (ED25519)" ]]
           digest="$(sha256sum anna-staging-release.tar.gz | cut -d ' ' -f 1)"
           size="$(wc -c < anna-staging-release.tar.gz | tr -d ' ')"
+          started=$SECONDS
           {
             printf '%s %s %s\n' "$digest" "$GITHUB_SHA" "$size"
             cat anna-staging-release.tar.gz
@@ -115,6 +121,7 @@ jobs:
             -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null \
             -o UpdateHostKeys=no -o ConnectTimeout=15 \
             "anna-staging-deploy@$STAGING_HOST" deploy-staging-v1
+          echo "Staging transfer and activation took $((SECONDS-started)) seconds for $size bytes"
 
   production:
     if: >-
