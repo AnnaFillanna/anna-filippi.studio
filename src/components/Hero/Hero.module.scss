@@ -71,7 +71,7 @@
 // Mobile-only navigation and composition. Original portrait and mask remain intact.
 .mobileServices { display: none; }
 @media (max-width: 760px) {
-  .copy { padding: 86px 6% 0; }
+  .copy { padding: 118px 6% 0; }
   .eyebrow { display: none; }
   .copy h1 { font-size: clamp(60px, 18vw, 110px); line-height: .98; }
   .mobileServices {
@@ -105,7 +105,6 @@
 }
 
 @media (max-width: 600px) {
-  .copy { padding-top: 80px; }
   .eyebrow { margin-bottom: $space-sm; }
   .copy h1 { font-size: clamp(58px, 17vw, 94px); }
   .mobileServices {
