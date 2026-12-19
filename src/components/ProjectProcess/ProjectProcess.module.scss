@@ -35,7 +35,7 @@
   max-width: 780px;
   margin: clamp(60px, 8vw, 110px) auto 0;
   padding-top: 32px;
-  border-top: 1px solid #650d2033;
+  border-top: 1px solid rgba($bordeaux, 0.2);
   .pricingLabel { font-size: 16px; letter-spacing: .16em; text-transform: uppercase; }
   h2 { font: 400 clamp(32px, 4vw, 52px)/1.12 $serif; margin: 18px 0 24px; }
   p { font: 16px/1.9 $sans; color: #534447; }
@@ -58,7 +58,7 @@
 .process h2 em { font-weight: 400; font-style: normal; }
 .process .eyebrow { font-size: 11px; }
 .process .intro { margin-top: 22px; }
-.number { font: italic 400 38px/1 $serif; letter-spacing: 0; color: #956971; }
+.number { font: italic 400 38px/1 $serif; letter-spacing: 0; color: $bordeaux-accent; }
 .step p { font-size: 16px; line-height: 1.75; }
 @media (max-width: 1000px) {
   .number { font-size: 24px; left: 38px; }

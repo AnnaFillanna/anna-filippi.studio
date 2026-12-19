@@ -1,9 +1,12 @@
-$ivory: #F5F0E9;
-$bordeaux: #650D20;
+$ivory: #F8F5EF;
+$bordeaux: #302D2B;
+$bordeaux-hover: #1D1B1A;
+$bordeaux-accent: #650D20;
+$accent-hover: #490A18;
 $black: #191516;
-$white: #FAF7F2;
-$serif: 'Cormorant Garamond', Georgia, serif;
-$sans: 'Montserrat', Arial, sans-serif;
+$white: #FFFCF8;
+$serif: var(--studio-font, 'Cormorant Garamond', Georgia, serif);
+$sans: var(--studio-font, 'Montserrat', Arial, sans-serif);
 
 // Shared typography and rhythm; display wordmarks retain their own scale.
 $text-body: clamp(1rem, .95rem + .2vw, 1.125rem);

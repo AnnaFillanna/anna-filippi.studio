@@ -1,4 +1,4 @@
-import { useRef, type Dispatch, type SetStateAction } from 'react';
+import { type Dispatch, type SetStateAction } from 'react';
 import {
   VAT_PERCENT, packages, featureLabels, extras, extraPagePrice, maintenancePlans,
   formatMoney, formatPrice, extraAvailability, compatibleExtras, calculate, selectionSummary,
@@ -9,7 +9,10 @@ import styles from './Pricing.module.scss';
 const disclaimer = 'Die angezeigten Preise dienen als unverbindliche Kostenschätzung. Der endgültige Preis richtet sich nach dem vereinbarten Leistungsumfang. Hosting, Domains, Lizenzen und externe Dienstleistungen werden gegebenenfalls separat berechnet.';
 const individualNotice = 'Weitere individuell zu kalkulierende Leistungen sind nicht in der angezeigten Summe enthalten.';
 
-export type PricingDraft = Omit<Selection, 'additionalPages'> & { pagesInput: string };
+export type PricingDraft = Omit<Selection, 'additionalPages' | 'packageId'> & {
+  packageId: PackageId | null;
+  pagesInput: string;
+};
 
 export function initialPricingDraft(): PricingDraft {
   return { packageId: 'business', extraIds: [], pagesInput: '0', maintenanceId: 'none', requirements: '' };
@@ -21,18 +24,20 @@ export default function Pricing({ draft, setDraft, onRequest }: {
   onRequest: (summary: string) => void;
 }) {
   const { packageId, extraIds, pagesInput, maintenanceId, requirements } = draft;
-  const calculatorHeading = useRef<HTMLHeadingElement>(null);
   const selectedPackage = packages.find(item => item.id === packageId);
-  if (!selectedPackage) throw new RangeError('Unbekanntes Website-Paket.');
+  if (packageId !== null && !selectedPackage) throw new RangeError('Unbekanntes Website-Paket.');
   const additionalPages = /^(0|[1-9]\d*)$/.test(pagesInput) ? Number(pagesInput) : NaN;
-  const selection: Selection = { packageId, extraIds, additionalPages, maintenanceId, requirements };
+  const selection: Selection | null = packageId === null
+    ? null : { packageId, extraIds, additionalPages, maintenanceId, requirements };
   let result: ReturnType<typeof calculate> | undefined;
   let error = '';
-  try {
-    result = calculate(selection);
-  } catch (cause) {
-    if (!(cause instanceof RangeError)) throw cause;
-    error = cause.message;
+  if (selection) {
+    try {
+      result = calculate(selection);
+    } catch (cause) {
+      if (!(cause instanceof RangeError)) throw cause;
+      error = cause.message;
+    }
   }
 
   function choosePackage(id: PackageId) {
@@ -45,7 +50,7 @@ export default function Pricing({ draft, setDraft, onRequest }: {
         ? `${formatMoney(result.monthlyNet + result.monthlyTax)} brutto`
         : result.maintenance ? 'auf Anfrage' : 'keine Betreuung ausgewählt'
     }.${result.individual.length > 0 ? ` ${individualNotice}` : ''}`
-    : '';
+    : selectedPackage ? '' : 'Kein Website-Paket ausgewählt. Bitte wähle ein Paket für die Kostenschätzung.';
 
   return (
     <div className={styles.page}>
@@ -69,10 +74,15 @@ export default function Pricing({ draft, setDraft, onRequest }: {
         <p className={styles.eyebrow}>Dein Webauftritt</p>
         <h2 id="packages-title">Das passende Paket für deine Website.</h2>
         <p className={styles.intro}>Die Preise gelten für den beschriebenen Standardumfang. Abweichende Anforderungen werden individuell angeboten.</p>
-        <div className={styles.packageGrid}>
+        <fieldset className={styles.packageGrid} aria-label="Website-Paket auswählen">
           {packages.map(item => (
-            <article key={item.id} className={`${styles.card} ${item.recommended ? styles.recommended : ''}`}>
+            <article key={item.id} className={`${styles.card} ${packageId === item.id ? styles.selectedCard : ''}`}>
+              <input className={styles.cardRadio} type="radio" name="package-card" id={`package-card-${item.id}`}
+                value={item.id} checked={packageId === item.id} onChange={() => choosePackage(item.id)}
+                aria-label={`${item.name} auswählen`} />
+              <label className={styles.cardHitArea} htmlFor={`package-card-${item.id}`} aria-hidden="true" />
               {item.recommended && <span className={styles.badge}>Meine Empfehlung</span>}
+              {packageId === item.id && <span className={styles.selectedLabel}>Ausgewählt</span>}
               <h3>{item.name}</h3>
               <p>{item.description}</p>
               <p className={styles.cardPrice}>{formatPrice(item.price, true)} <small>brutto</small></p>
@@ -87,11 +97,10 @@ export default function Pricing({ draft, setDraft, onRequest }: {
               <a className={styles.secondary} href="#rechner" onClick={event => {
                 if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 choosePackage(item.id);
-                calculatorHeading.current?.focus({ preventScroll: true });
               }}>Im Rechner auswählen</a>
             </article>
           ))}
-        </div>
+        </fieldset>
       </section>
 
       <section className={`${styles.section} ${styles.alternate}`} aria-labelledby="comparison-title">
@@ -115,7 +124,7 @@ export default function Pricing({ draft, setDraft, onRequest }: {
 
       <section id="rechner" className={styles.section} aria-labelledby="calculator-title">
         <p className={styles.eyebrow}>Deine Kostenschätzung</p>
-        <h2 id="calculator-title" className={styles.calculatorHeading} tabIndex={-1} ref={calculatorHeading}>Was kostet deine Website?</h2>
+        <h2 id="calculator-title" className={styles.calculatorHeading} tabIndex={-1}>Was kostet deine Website?</h2>
         <p className={styles.intro}>Wähle ein Paket und ergänze die Leistungen, die zu deinem Vorhaben passen. Deine Auswahl wird erst beim anschließenden Absenden des Kontaktformulars übermittelt.</p>
         <div className={styles.calculator}>
           <div className={styles.controls}>
@@ -124,9 +133,14 @@ export default function Pricing({ draft, setDraft, onRequest }: {
               <div className={styles.radioGrid}>
                 {packages.map(item => <label className={styles.choice} key={item.id}><input type="radio" name="website-package" value={item.id} checked={packageId === item.id} onChange={() => choosePackage(item.id)} /><span><strong>{item.name}</strong><small>{formatPrice(item.price)} netto</small></span></label>)}
               </div>
+              <button type="button" className={`${styles.secondary} ${styles.reset}`}
+                onClick={() => setDraft(current => ({ ...current, packageId: null }))}>
+                Auswahl zurücksetzen
+              </button>
             </fieldset>
-            <fieldset>
+            <fieldset disabled={!selectedPackage}>
               <legend>2. Zusatzleistungen wählen</legend>
+              {!selectedPackage && <p>Bitte wähle zuerst ein Website-Paket. Deine bisherige Auswahl bleibt erhalten.</p>}
               <label className={styles.numberLabel}>Zusätzliche Inhaltsseiten <span>{formatPrice(extraPagePrice)} netto pro Seite</span>
                 <input type="number" min="0" step="1" inputMode="numeric" value={pagesInput} onChange={event => {
                   const value = event.currentTarget.value;
@@ -135,7 +149,7 @@ export default function Pricing({ draft, setDraft, onRequest }: {
               </label>
               <div className={styles.extraGrid}>
                 {extras.map(extra => {
-                  const reason = extraAvailability(extra, selectedPackage, extraIds.filter(id => id !== extra.id));
+                  const reason = selectedPackage ? extraAvailability(extra, selectedPackage, extraIds.filter(id => id !== extra.id)) : null;
                   return <label className={styles.choice} key={extra.id}>
                     <input type="checkbox" checked={extraIds.includes(extra.id)} disabled={Boolean(reason)} onChange={event => {
                       const checked = event.currentTarget.checked;
@@ -162,9 +176,10 @@ export default function Pricing({ draft, setDraft, onRequest }: {
           </div>
           <aside className={styles.summary} aria-labelledby="summary-title">
             <h3 id="summary-title">Deine Auswahl</h3>
-            <p>{selectedPackage.name}{extraIds.length > 0 ? ` · ${extraIds.length} Zusatzleistung${extraIds.length === 1 ? '' : 'en'}` : ''}</p>
+            <p>{selectedPackage?.name ?? 'Kein Website-Paket ausgewählt'}{extraIds.length > 0 ? ` · ${extraIds.length} Zusatzleistung${extraIds.length === 1 ? '' : 'en'}` : ''}</p>
             <p className={styles.srOnly} role="status" aria-live="polite" aria-atomic="true">{announcement}</p>
-            {error ? <p id="calculator-error" role="alert">{error}</p> : result && <>
+            {!selectedPackage && <p>Wähle ein Website-Paket, um deine Kostenschätzung zu sehen.</p>}
+            {error ? <p id="calculator-error" role="alert">{error}</p> : result && selection && <>
               <div className={styles.total}><h4>Einmalig</h4>
                 <strong>{result.from ? 'ab ' : ''}{formatMoney(result.grossCents)} <small>brutto</small></strong>
                 <span>{result.from ? 'ab ' : ''}{formatMoney(result.netCents)} netto</span>

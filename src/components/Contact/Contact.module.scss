@@ -58,7 +58,7 @@
     min-width: 0;
     min-height: 48px;
     border: 0;
-    border-bottom: 1px solid #650d2055;
+    border-bottom: 1px solid rgba($bordeaux, 0.3333);
     border-radius: 0;
     background: transparent;
     color: $black;
@@ -111,7 +111,7 @@
   min-height: 48px;
   padding: 12px 0;
   border: 0;
-  border-bottom: 1px solid #650d2070;
+  border-bottom: 1px solid rgba($bordeaux, 0.4392);
   background: transparent;
   color: $bordeaux;
   font: inherit;
@@ -133,7 +133,7 @@
   letter-spacing: 0.02em;
   line-height: 1.8;
   padding: 14px 0;
-  border-bottom: 1px solid #650d2055;
+  border-bottom: 1px solid rgba($bordeaux, 0.3333);
   transition: border-color 0.25s;
   &:hover {
     border-color: $bordeaux;
@@ -153,7 +153,7 @@
 }
 .bottom {
   margin-top: 70px;
-  border-top: 1px solid #650d2030;
+  border-top: 1px solid rgba($bordeaux, 0.1882);
   padding-top: 25px;
   display: flex;
   flex-wrap: wrap;
@@ -223,7 +223,7 @@
   }
 }
 .footer {
-  border-top: 1px solid #650d2030;
+  border-top: 1px solid rgba($bordeaux, 0.1882);
   scroll-margin-top: 28px;
 }
 .flower {
@@ -269,7 +269,7 @@
 @media (max-width: 600px) { .actions { grid-template-columns: minmax(0, 1fr); } }
 
 .footer { padding-bottom: $space-section; }
-.actions .submit { background: $bordeaux; color: $ivory; &:hover:not(:disabled) { background: #580618; } }
+.actions .submit { background: $bordeaux-accent; color: $white; &:hover:not(:disabled) { background: $accent-hover; } }
 
 // Consistent reading rhythm, including narrow screens.
 .description { @include reading-text; margin-inline: auto; max-width: 54ch; }

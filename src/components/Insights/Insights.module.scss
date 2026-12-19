@@ -14,7 +14,7 @@
 .filters button {
   padding: 10px 16px;
   min-height: 44px;
-  border: 1px solid #650d2055;
+  border: 1px solid rgba($bordeaux, 0.3333);
   border-radius: 999px;
   background: transparent;
   font-size: .875rem;
@@ -71,8 +71,8 @@
 .tableWrap:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
 .tableWrap table { border-collapse: collapse; width: 100%; text-align: left; }
 .tableWrap caption { text-align: left; font-weight: 600; margin-bottom: $space-sm; }
-.tableWrap th, .tableWrap td { padding: 10px; border-bottom: 1px solid #650d2033; vertical-align: top; }
-.cta { display: inline-block; max-width: 100%; margin-top: $space-xl; padding: 12px 20px; border-radius: 999px; background: $bordeaux; color: $ivory; text-align: center; text-wrap: balance; }
+.tableWrap th, .tableWrap td { padding: 10px; border-bottom: 1px solid rgba($bordeaux, 0.2); vertical-align: top; }
+.cta { display: inline-block; max-width: 100%; margin-top: $space-xl; padding: 12px 20px; border-radius: 999px; background: $bordeaux-accent; color: $white; text-align: center; text-wrap: balance; }
 .content .ctaIntro { margin-top: $space-xl; }
 .ctaIntro + p .cta { margin-top: $space-sm; }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

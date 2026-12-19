@@ -30,18 +30,8 @@ export default function ExpertiseMap({ title, center, areas }: ExpertiseMapProps
           ))}
         </svg>
         <p className={styles.center} style={{ top: `${centerY}%` }}>{center}</p>
-        <ul className={styles.areas} style={{ gridTemplateRows: `repeat(${rows}, minmax(4.5rem, 1fr))` }}>
-          {areas.map((area, index) => (
-            <li
-              key={area}
-              style={{
-                gridColumn: Math.floor(index / 2) === 1 ? (index % 2 === 0 ? '1 / 2' : '4 / 5') : (index % 2 === 0 ? '1 / 3' : '3 / 5'),
-                gridRow: Math.floor(index / 2) + 1,
-              }}
-            >
-              {area}
-            </li>
-          ))}
+        <ul className={styles.areas}>
+          {areas.map(area => <li key={area}>{area}</li>)}
         </ul>
       </div>
     </section>

@@ -157,6 +157,71 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
     await send('Runtime.enable');
     await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
+    await t.test('service navigation reaches the calculator with keyboard focus', async () => {
+      await navigate('/');
+      assert.equal(await evaluate("!!document.querySelector('#buchungsdemo')"), true);
+      assert.notEqual(await evaluate("getComputedStyle(document.querySelector('#buchungsdemo')).display"), 'none');
+      const menu = "document.querySelector('nav[aria-label=\"Hauptnavigation\"] details')";
+      const summary = `${menu}.querySelector('summary')`;
+      await click(summary);
+      assert.equal(await element(menu, 'return el.open;'), true);
+      await key('Escape', 'Escape', 27);
+      assert.equal(await element(menu, 'return el.open;'), false);
+      assert.equal(await evaluate(`document.activeElement === ${summary}`), true);
+      await click(summary);
+      await click(`${menu}.querySelector('a[href="/preise#rechner"]')`);
+      await waitFor("location.pathname === '/preise' && location.hash === '#rechner' && document.activeElement?.id === 'calculator-title'");
+    });
+
+    await t.test('package cards select and reflect the calculator choice', async () => {
+      await navigate('/preise');
+      const card = id => `document.querySelector('input[name="package-card"][value="${id}"]')`;
+      const cardBackground = id => element(card(id), 'return getComputedStyle(el.closest("article")).backgroundColor;');
+      const unselectedColor = await cardBackground('mini');
+      await click("document.querySelector('label[for=package-card-mini]')");
+      assert.equal(await element(card('mini'), 'return el.checked;'), true);
+      assert.equal(await element("document.querySelector('input[name=website-package][value=mini]')", 'return el.checked;'), true);
+      assert.notEqual(await cardBackground('mini'), unselectedColor);
+      assert.equal(await element(card('mini'), `const article = el.closest('article');
+        const label = Array.from(article.querySelectorAll('span')).find(item => item.textContent === 'Ausgewählt');
+        return label.getBoundingClientRect().bottom < article.getBoundingClientRect().top;`), true);
+      await key('ArrowRight', 'ArrowRight', 39);
+      assert.equal(await element(card('start'), 'return el.checked;'), true);
+      await click("document.querySelector('input[name=website-package][value=business]')");
+      assert.equal(await element(card('business'), 'return el.checked;'), true);
+      assert.equal(await cardBackground('mini'), unselectedColor);
+    });
+
+    await t.test('reset clears only the package and preserves the remaining choices', async () => {
+      await navigate('/preise');
+      await click(labelInput('Logo-Design'));
+      await click(labelInput('SEO-Optimierung'));
+      await click(labelInput('Plus49'));
+      const pages = "document.querySelector('input[type=number]')";
+      await click(pages);
+      await key('End', 'End', 35);
+      await key('Backspace', 'Backspace', 8);
+      await send('Input.insertText', { text: '2' });
+      await enterText("document.querySelector('#rechner textarea')", sentinel);
+      await click("document.querySelector('fieldset button')");
+      assert.equal(await evaluate("document.querySelectorAll('input[name=website-package]:checked, input[name=package-card]:checked').length"), 0);
+      assert.equal(await element(labelInput('Logo-Design'), 'return el.checked && el.matches(\":disabled\");'), true);
+      assert.equal(await element(labelInput('SEO-Optimierung'), 'return el.checked && el.matches(\":disabled\");'), true);
+      assert.equal(await element(labelInput('Plus49'), 'return el.checked;'), true);
+      assert.equal(await element(pages, 'return el.value;'), '2');
+      assert.equal(await element("document.querySelector('#rechner textarea')", 'return el.value;'), sentinel);
+      assert.match(await evaluate("document.querySelector('aside').innerText"), /Kein Website-Paket ausgewählt/);
+      assert.equal(await evaluate("!!document.querySelector('aside h4')"), false);
+      assert.equal(await evaluate("!!Array.from(document.querySelectorAll('button')).find(el => el.textContent.includes('Unverbindliches Angebot anfragen'))"), false);
+      await click("document.querySelector('input[name=website-package][value=start]')");
+      assert.equal(await element(labelInput('Logo-Design'), 'return el.checked && !el.disabled;'), true);
+      assert.equal(await element(labelInput('SEO-Optimierung'), 'return el.checked && !el.disabled;'), true);
+      assert.match(await evaluate("document.querySelector('aside').innerText"), /58,31/);
+      await click("document.querySelector('input[name=website-package][value=plus]')");
+      assert.equal(await element(labelInput('SEO-Optimierung'), 'return !el.checked && el.disabled;'), true);
+      assert.equal(await element(labelInput('Logo-Design'), 'return el.checked;'), true);
+    });
+
     await t.test('keyboard focus moves from a package to the calculator', async () => {
       await navigate('/preise');
       let found = false;
@@ -169,6 +234,8 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
       await waitFor("location.hash === '#rechner' && document.activeElement?.id === 'calculator-title'");
       await key('Tab', 'Tab', 9);
       assert.equal(await evaluate("document.activeElement?.getAttribute('name')"), 'website-package');
+      await key('Tab', 'Tab', 9);
+      assert.equal(await evaluate("document.activeElement?.textContent.trim()"), 'Auswahl zurücksetzen');
       await key('Tab', 'Tab', 9);
       assert.equal(await evaluate("document.activeElement?.getAttribute('type')"), 'number');
       await key('Tab', 'Tab', 9);
@@ -188,7 +255,10 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
       assert.notEqual(await element(status, 'return el.textContent;'), before);
       await click("document.querySelector('input[name=website-package][value=plus]')");
       assert.equal(await element(labelInput('SEO-Optimierung'), 'return el.disabled && !el.checked;'), true);
+      await click("document.querySelector('fieldset button')");
+      assert.equal(await evaluate("!!document.querySelector('input[name=website-package]:checked')"), false);
       await click("document.querySelector('input[name=website-package][value=business]')");
+      assert.equal(await element(status, 'return el.textContent;'), before);
       await click(labelInput('Website-Texte'));
       await click(labelInput('API-Integration'));
       await click(labelInput('Plus49'));
@@ -246,7 +316,18 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
     await t.test('mobile touch controls and table scrolling remain usable', async () => {
       await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
       await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+      await navigate('/');
+      assert.equal(await evaluate("getComputedStyle(document.querySelector('#buchungsdemo')).display"), 'none');
+      await navigate('/softwareentwicklung');
+      assert.equal(await evaluate("getComputedStyle(document.querySelector('#buchungsdemo')).display"), 'none');
+      assert.equal(await evaluate("getComputedStyle(document.querySelector('a[href=\"#buchungsdemo\"]')).display"), 'none');
       await navigate('/preise');
+      await click("document.querySelector('label[for=package-card-mini]')", true);
+      assert.equal(await element("document.querySelector('input[name=website-package][value=mini]')", 'return el.checked;'), true);
+      assert.equal(await element("document.querySelector('input[name=package-card][value=mini]')", `const article = el.closest('article');
+        const label = Array.from(article.querySelectorAll('span')).find(item => item.textContent === 'Ausgewählt');
+        return label.getBoundingClientRect().bottom < article.getBoundingClientRect().top;`), true);
+      await click("document.querySelector('input[name=website-package][value=business]')", true);
       const dimensions = await evaluate(`(() => { const table = document.querySelector('[aria-label="Paketvergleich, horizontal scrollbar"]');
         return { width: innerWidth, scroll: document.documentElement.scrollWidth, tableWidth: table.clientWidth, tableScroll: table.scrollWidth }; })()`);
       assert.equal(dimensions.width, dimensions.scroll);

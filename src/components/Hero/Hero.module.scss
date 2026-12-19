@@ -1,18 +1,18 @@
 @use '../../styles/variables' as *;
-.hero { position: relative; isolation: isolate; min-height: 720px; height: max(720px, 56.25vw); overflow: hidden; color: $bordeaux; background: #f3e8dc url("/images/optimized/1fa7f813caca-1672.webp") center / cover no-repeat; }
+.hero { position: relative; isolation: isolate; min-height: 720px; height: max(720px, 56.25vw); overflow: hidden; color: $bordeaux; background: $ivory; }
 .portrait { position: absolute; inset: 0 15% 0 auto; width: min(48%, max(480px, 37.5vw)); z-index: -2;  img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; -webkit-mask: url("/images/anna-laptop-mask-alpha.png") center bottom / contain no-repeat; mask: url("/images/anna-laptop-mask-alpha.png") center bottom / contain no-repeat; mask-mode: alpha; } }
-.curve { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; pointer-events: none; fill: none; stroke: #963f4b; stroke-width: 1.2; path { vector-effect: non-scaling-stroke; } }
+.curve { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; pointer-events: none; fill: none; stroke: $bordeaux-accent; stroke-width: 1.2; path { vector-effect: non-scaling-stroke; } }
 .copy { position: relative; padding: clamp(145px, 11.7vw, 225px) 5.6% 90px; width: 52%; }
 .eyebrow { font: 500 clamp(10px, .95vw, 16px)/1.5 $sans; letter-spacing: .48em; margin-bottom: 14px; }
-.copy h1 { font: 400 clamp(76px, 8.15vw, 150px)/1 'Bodoni Moda', Georgia, serif; letter-spacing: -.015em; margin: 0; span { display: block; } span + span { margin-top: .06em; } }
+.copy h1 { font: 400 clamp(76px, 8.15vw, 150px)/1 $sans; letter-spacing: -.015em; margin: 0; span { display: block; } span + span { margin-top: .06em; } }
 .headline { display: flex; align-items: center; gap: 1.3vw; margin-top: 30px; font: 500 clamp(15px, 1.4vw, 24px)/1.05 $serif; color: #493e34; }
-.service { display: flex; align-items: center; gap: 1vw; white-space: nowrap; svg { width: 2.5vw; min-width: 24px; height: 2.5vw; min-height: 24px; fill: none; stroke: #813441; stroke-width: 1.7; } }
+.service { display: flex; align-items: center; gap: 1vw; white-space: nowrap; svg { width: 2.5vw; min-width: 24px; height: 2.5vw; min-height: 24px; fill: none; stroke: $bordeaux-accent; stroke-width: 1.7; } }
 .separator { font-size: 0; width: 1px; min-width: 1px; height: 30px; background: #946b60; }
 .description { margin-top: 27px; font: 400 #{$text-body}/1.55 $sans; color: #51463f; strong { font-weight: 600; } }
 .actions { display: grid; grid-template-columns: 1.18fr 1fr; gap: 15px; margin-top: 22px; max-width: 490px; }
-.servicesLink, .projectLink { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 48px; padding: 10px 16px; border: 1px solid #813441; border-radius: 999px; white-space: normal; font: 500 #{$text-control}/1.3 $serif; transition: background .2s; }
-.servicesLink { background: #79091c; color: #fff4e4; &:hover { background: #580618; } }
-.projectLink { color: #78312f; &:hover { background: #ffffff50; } }
+.servicesLink, .projectLink { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 48px; padding: 10px 16px; border: 1px solid $bordeaux-accent; border-radius: 999px; white-space: normal; font: 500 #{$text-control}/1.3 $serif; transition: background .2s; }
+.servicesLink { background: $bordeaux-accent; color: $white; &:hover { background: $accent-hover; } }
+.projectLink { color: $bordeaux; &:hover { background: #ffffff50; } }
 .arrow { font-family: Arial, sans-serif; font-size: .9em; }
 .aiCredit { position: absolute; bottom: 12px; left: 5.6%; font: 400 8px/1.4 $sans; letter-spacing: .06em; color: #725b52; }
 @media (min-width: 761px) and (max-width: 1050px) {
@@ -27,7 +27,7 @@
   .servicesLink, .projectLink { padding-inline: 10px; gap: 8px; font-size: $text-control; }
 }
 @media (max-width: 760px) {
-  .hero { height: auto; min-height: 0; display: flex; flex-direction: column; background: #f3e8dc url("/images/optimized/1fa7f813caca-1672.webp") center / cover no-repeat; }
+  .hero { height: auto; min-height: 0; display: flex; flex-direction: column; background: $ivory; }
   .copy { width: 100%; padding: 105px 6% 22px; }
   .eyebrow { font-size: 9px; letter-spacing: .4em; margin-bottom: 17px; }
   .copy h1 { font-size: clamp(66px, 18vw, 125px); line-height: 1; }
@@ -46,7 +46,7 @@
 @media (max-width: 360px) { .service svg { display: none; } }
 
 // The photograph remains untouched; a separate alpha mask hides only its backdrop.
-.hero::before { content: ''; position: absolute; inset: 0 0 0 auto; width: 5%; z-index: -3; background: linear-gradient(135deg, #9c4656, #650d20 45%, #400c18); box-shadow: -12px 0 32px #44251b18; }
+.hero::before { display: none; }
 
 @media (max-width: 760px) { .hero::before { top: 55%; width: 4%; } }
 
@@ -69,29 +69,11 @@
 }
 
 // Mobile-only navigation and composition. Original portrait and mask remain intact.
-.mobileServices { display: none; }
+
 @media (max-width: 760px) {
   .copy { padding: 118px 6% 0; }
   .eyebrow { display: none; }
   .copy h1 { font-size: clamp(60px, 18vw, 110px); line-height: .98; }
-  .mobileServices {
-    display: grid;
-    margin-top: 20px;
-    a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 48px;
-      padding: 12px 0;
-      border-bottom: 1px solid #650d2040;
-      color: $bordeaux;
-      font: 500 14px/1.5 $sans;
-      letter-spacing: .045em;
-      span { flex-shrink: 0; font-size: 20px; line-height: 1; }
-      &:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    }
-  }
   .description { margin-top: 20px; line-height: 1.55; }
   .actions { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 20px; max-width: 340px; }
   .servicesLink, .projectLink { min-height: 50px; padding: 12px 18px; font-size: 16px; gap: 16px; }
@@ -107,10 +89,6 @@
 @media (max-width: 600px) {
   .eyebrow { margin-bottom: $space-sm; }
   .copy h1 { font-size: clamp(58px, 17vw, 94px); }
-  .mobileServices {
-    margin-top: $space-sm;
-    a { min-height: 44px; padding-block: 10px; font-size: 13px; letter-spacing: .035em; }
-  }
   .description { margin-top: $space-md; font-size: 15px; line-height: 1.55; }
   .actions { margin-top: $space-md; gap: $space-sm; max-width: none; }
   .servicesLink, .projectLink { min-height: 48px; padding-block: 10px; }
@@ -124,3 +102,25 @@
 // Consistent reading rhythm, including narrow screens.
 .description { @include reading-text; max-width: 48ch; }
 .eyebrow { font-size: .875rem; letter-spacing: .16em; }
+
+.paths {
+  width: min(88%, 1260px);
+  margin: $space-section auto 0;
+  color: $bordeaux;
+  h2 { font: 500 #{$text-section}/1.1 $serif; margin: 0 0 $space-md; }
+  div { display: grid; grid-template-columns: repeat(3, 1fr); gap: $space-sm; }
+  a {
+    display: flex; flex-direction: column; justify-content: space-between;
+    gap: $space-md; padding: clamp(20px, 2vw, 36px);
+    background: $white; border: 1px solid $card-border; border-radius: 20px;
+    color: inherit; font: 500 clamp(24px, 2vw, 32px)/1.12 $serif;
+    transition: border-color .2s, background-color .2s;
+    &:hover, &:focus-visible { border-color: $bordeaux; background: #fff; }
+    &:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
+  }
+  small { font: 500 #{$text-small}/1.5 $sans; }
+  @media (max-width: 800px) {
+    div { grid-template-columns: 1fr; }
+    a { gap: $space-sm; }
+  }
+}

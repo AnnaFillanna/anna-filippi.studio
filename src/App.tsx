@@ -114,7 +114,12 @@ function Site() {
       let id = location.hash.slice(1);
       try { id = decodeURIComponent(id); } catch { /* Retain malformed hashes as harmless literal anchors. */ }
       const target = id ? document.getElementById(id) : null;
-      if (target) target.scrollIntoView();
+      if (target) {
+        target.scrollIntoView();
+        if (pagePath === '/preise' && id === 'rechner') {
+          document.getElementById('calculator-title')?.focus({ preventScroll: true });
+        }
+      }
       else {
         window.scrollTo({ top: 0, behavior: 'instant' });
         const heading = pagePath === '/kontakt' ? 'contact-title' : pagePath === '/preise' ? 'preise-title' : pagePath === '/impressum' || pagePath === '/datenschutz' ? 'legal-title' : (pagePath === '/softwareentwicklung' || pagePath === '/dana-tattoo-studio') ? 'software-title' : pagePath === '/projekte' ? 'projects-title' : pagePath === '/ueber-mich' ? 'about-page-title' : pagePath === '/insights' ? 'insights-title' : pagePath.startsWith('/insights/') ? 'insight-title' : null;
@@ -133,7 +138,7 @@ function Site() {
       <Header />
       <main id="inhalt">
         <Routes>
-          <Route path="/" element={<><Hero /><Services /><FeaturedProjects /><ProjectProcess /></>} />
+          <Route path="/" element={<><Hero /><FeaturedProjects /><Services /><ProjectProcess /></>} />
           <Route path="/softwareentwicklung" element={<><Projects softwareOnly /><FormSolutions /></>} />
           <Route path="/dana-tattoo-studio" element={<Projects danaOnly />} />
           <Route path="/projekte" element={<Projects />} />

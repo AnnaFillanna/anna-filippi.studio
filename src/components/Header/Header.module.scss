@@ -57,7 +57,7 @@
 .startProject {
   background: none;
   border: 0;
-  border-bottom: 1px solid #650d2060;
+  border-bottom: 1px solid rgba($bordeaux, 0.3765);
   padding: 10px 0;
   display: flex;
   gap: 28px;
@@ -126,9 +126,9 @@
 @media (min-width: 761px) and (max-width: 1100px) { .startProject { display: none; } }
 
 @media (max-width:1300px) {
- .nav { left: 6%; right: 6%; padding: 14px 24px; gap: 0; background: rgba(250,247,242,.97); border: 1px solid #650d2020; border-radius: 3px; box-shadow: 0 12px 32px #1915160d; max-height: calc(100dvh - 100px); overflow-y: auto; }
+ .nav { left: 6%; right: 6%; padding: 14px 24px; gap: 0; background: rgba(250,247,242,.97); border: 1px solid rgba($bordeaux, 0.1255); border-radius: 3px; box-shadow: 0 12px 32px #1915160d; max-height: calc(100dvh - 100px); overflow-y: auto; }
  .nav a { font-family: $serif; font-size: clamp(24px,6vw,31px); line-height: 1.2; letter-spacing: 0; padding: 17px 0; min-height: 48px; }
- .nav a + a { border-top: 1px solid #650d2018; }
+ .nav a + a { border-top: 1px solid rgba($bordeaux, 0.0941); }
  .nav.open { animation: menuAppear .3s ease both; }
  .menuToggle:focus-visible,.nav a:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
 }
@@ -150,6 +150,25 @@
   .atelier .logo { width: clamp(136px, 10vw, 156px); }
   .atelier .nav { flex: 1; gap: 24px; justify-content: center; }
   .atelier .nav a, .atelier .nav a:nth-child(n+4), .atelier .nav a:nth-child(-n+3) { font: 500 15px/1.5 $sans; text-transform: uppercase; letter-spacing: .02em; color: $bordeaux; }
-  .atelier .inquiry { display: flex; align-items: center; gap: 15px; padding: 13px 20px; border: 1px solid #813441; border-radius: 999px; font: 500 15px/1.5 $sans; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+  .atelier .inquiry { display: flex; align-items: center; gap: 15px; padding: 13px 20px; border: 1px solid $bordeaux-accent; border-radius: 999px; font: 500 15px/1.5 $sans; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
   .inquiry span { font-size: 18px; }
+}
+
+.servicesMenu {
+  position: relative; color: $bordeaux;
+  summary { cursor: pointer; padding: 12px 0; font: 500 15px/1.5 $sans; text-transform: uppercase; letter-spacing: .02em; }
+  summary:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
+  div { display: grid; padding: 8px 16px; }
+  .atelier .nav & div a:nth-child(n) {
+    font: 500 15px/1.4 $sans; text-transform: none; letter-spacing: 0;
+    padding: 12px 0; text-align: left;
+    &:hover { text-decoration: underline; }
+  }
+  @media (min-width: 1301px) {
+    div { position: absolute; top: 100%; left: -16px; width: 270px; max-height: 70dvh; overflow-y: auto;
+      background: $white; border: 1px solid rgba($bordeaux,.16); border-radius: 12px; box-shadow: 0 10px 24px #19151612; }
+  }
+  @media (max-width: 1300px) {
+    summary { font: 500 clamp(24px,6vw,31px)/1.2 $serif; text-transform: none; letter-spacing: 0; padding: 17px 0; }
+  }
 }

@@ -1,4 +1,18 @@
 @use "./variables" as *;
+@font-face {
+  font-family: 'Manrope';
+  src: url('./manrope/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root { --studio-font: 'Manrope', system-ui, sans-serif; }
+#inhalt :is(h1, h2, h3) {
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
 * {
   box-sizing: border-box;
 }

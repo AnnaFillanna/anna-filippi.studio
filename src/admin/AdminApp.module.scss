@@ -1,5 +1,9 @@
 @use '../styles/variables' as *;
 
+$bordeaux: #650D20;
+$ivory: #F5F0E9;
+$white: #FAF7F2;
+
 :global(html) {
   min-width: 320px;
   background: $ivory;

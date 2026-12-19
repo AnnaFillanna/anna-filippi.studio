@@ -10,8 +10,8 @@
 .content {padding:48px 0 56px; flex:1;}
 .wordmark {display:inline-block; font:400 clamp(68px,8vw,120px)/.85 $serif; letter-spacing:-.045em; color:inherit; text-decoration:none; em {font-weight:400;}}
 .content p {margin:25px 0 0; font:16px/1.85 $sans;}
-.navigation {display:flex; flex-wrap:wrap; gap:12px 26px; margin-top:28px; a {color:inherit; text-decoration:none; font:16px/1.8 $sans; padding:8px 0; border-bottom:1px solid #650d2050;}}
-.bottom {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px 26px; padding-top:20px; border-top:1px solid #650d2040; font:16px/1.8 $sans;}
+.navigation {display:flex; flex-wrap:wrap; gap:12px 26px; margin-top:28px; a {color:inherit; text-decoration:none; font:16px/1.8 $sans; padding:8px 0; border-bottom:1px solid rgba($bordeaux, 0.3137);}}
+.bottom {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px 26px; padding-top:20px; border-top:1px solid rgba($bordeaux, 0.251); font:16px/1.8 $sans;}
 .legal {display:flex; flex-wrap:wrap; gap:20px; a {color:inherit; text-underline-offset:4px;} span {color:#65565a;}}
 .up {color:inherit; text-decoration:none; letter-spacing:.08em; padding:8px 0;}
 .footer a:focus-visible {outline:2px solid currentColor; outline-offset:5px;}
@@ -24,7 +24,7 @@
 .invitation {font:400 clamp(30px,3.5vw,48px)/1.12 $serif; letter-spacing:-.02em; margin:25px 0 28px; em {font-weight:400;}}
 .channels {display:grid; gap:24px; max-width:380px;}
 .channel p {font:16px/1.8 $sans; margin:0 0 8px; color:#655056;}
-.channel a,.pending {display:flex; justify-content:space-between; gap:20px; align-items:center; padding:10px 0; border-bottom:1px solid #650d2050; font:16px/1.8 $sans; letter-spacing:.09em; color:inherit; text-decoration:none;}
+.channel a,.pending {display:flex; justify-content:space-between; gap:20px; align-items:center; padding:10px 0; border-bottom:1px solid rgba($bordeaux, 0.3137); font:16px/1.8 $sans; letter-spacing:.09em; color:inherit; text-decoration:none;}
 .channel a span {font-size:19px; transition:transform .25s;}
 .channel a:hover span {transform:translate(2px,-2px);}
 .pending {opacity:.6;}
@@ -40,7 +40,7 @@
 .wordmark { font-family: $serif; font-size: 28px; font-weight: 400; letter-spacing: .035em; }
 .invitation { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; }
 .navigation { gap: 6px 22px; margin: 0 0 28px; }
-.navigation a { font-size: $text-control; border-bottom-color: #650d2026; }
+.navigation a { font-size: $text-control; border-bottom-color: rgba($bordeaux, 0.149); }
 .channel p { font-size: 15px; }
 .channel a, .pending { font-size: 14px; letter-spacing: .02em; }
 .bottom { font-size: $text-small; }
@@ -126,7 +126,7 @@
   padding: 28px;
   margin-bottom: 32px;
   background: #f5f0e9ed;
-  border: 1px solid #650d2026;
+  border: 1px solid rgba($bordeaux, 0.149);
   border-radius: 12px;
 }
 .linkGrid h2 { margin: 0 0 14px; font: 600 1rem/1.5 $sans; }

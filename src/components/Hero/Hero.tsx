@@ -11,6 +11,7 @@ export default function Hero() {
     transition: { duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] as const },
   });
   return (
+    <>
     <section
       id="start"
       ref={section}
@@ -38,19 +39,23 @@ export default function Hero() {
         </motion.h1>
 
         </div>
-        <nav className={styles.mobileServices} aria-label="Leistungen im Überblick">
-          <a href="/softwareentwicklung">SOFTWARE & DIGITALE LÖSUNGEN<span aria-hidden="true">→</span></a>
-          <a href="/projekte">MEINE PROJEKTE<span aria-hidden="true">→</span></a>
-          <a href="/#leistungen">E-COMMERCE & ONLINESHOPS<span aria-hidden="true">→</span></a>
-        </nav>
         <motion.p {...intro(0.4)} className={styles.description}>
           Du hast eine Idee, möchtest dein <strong>Business online sichtbar</strong> machen oder deinen Kundinnen und Kunden etwas Besonderes bieten? Ich helfe dir dabei. Mit <strong>individuellem Webdesign</strong>, <strong>durchdachter Webentwicklung</strong> und kreativen Lösungen, die zu dir passen. Aus Andernach bei Koblenz – für dein Business, deutschlandweit.
         </motion.p>
         <motion.div {...intro(0.55)} className={styles.actions}>
-          <a href="/kontakt" className={styles.servicesLink}>Lass uns über deine Idee sprechen<span className={styles.arrow} aria-hidden="true">→</span></a>
-          <a href="/projekte" className={styles.projectLink}>Meine Projekte entdecken<span className={styles.arrow} aria-hidden="true">→</span></a>
+          <a href="/kontakt" className={styles.servicesLink}>Projekt besprechen<span className={styles.arrow} aria-hidden="true">→</span></a>
+          <a href="/preise#rechner" className={styles.projectLink}>Preis berechnen<span className={styles.arrow} aria-hidden="true">→</span></a>
         </motion.div>
       </div>
     </section>
+    <nav className={styles.paths} aria-labelledby="paths-title">
+      <h2 id="paths-title">Was hast du vor?</h2>
+      <div>
+        <a href="/#webdesign">Ich brauche eine Website<small>Webdesign entdecken →</small></a>
+        <a href="/#ausgewaehlte-projekte">Ich möchte meine Website erneuern<small>Projekte ansehen →</small></a>
+        <a href="/#e-commerce">Ich möchte online verkaufen<small>Onlineshops entdecken →</small></a>
+      </div>
+    </nav>
+    </>
   );
 }

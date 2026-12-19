@@ -14,7 +14,7 @@
   align-items: start;
   margin-top: clamp(56px, 7vw, 100px);
   padding-top: clamp(32px, 4vw, 52px);
-  border-top: 1px solid #650d2026;
+  border-top: 1px solid rgba($bordeaux, 0.149);
 }
 .eyebrow {
   font: 400 11px/1.7 $sans;
@@ -33,7 +33,7 @@
 .service { min-width: 0; }
 .service h3 { font: 400 clamp(28px, 2.8vw, 39px)/1.15 $serif; letter-spacing: -.02em; margin: 0 0 16px; overflow-wrap: break-word; }
 .description { font: 16px/1.75 $sans; max-width: 46ch; color: #534447; }
-.serviceLink { display: inline-block; margin-top: 22px; padding: 10px 0; border-bottom: 1px solid #650d2070; color: inherit; font: 14px/1.7 $sans; letter-spacing: .1em; text-decoration: none; }
+.serviceLink { display: inline-block; margin-top: 22px; padding: 10px 0; border-bottom: 1px solid rgba($bordeaux, 0.4392); color: inherit; font: 14px/1.7 $sans; letter-spacing: .1em; text-decoration: none; }
 .serviceLink:hover { border-color: currentColor; }
 .serviceLink:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 @media (max-width: 760px) {
@@ -68,7 +68,7 @@
 .serviceHeading { min-width: 0; }
 @media (max-width: 900px) {
   .intro { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-  .serviceHeading { padding-top: 32px; border-top: 1px solid #650d2026; }
+  .serviceHeading { padding-top: 32px; border-top: 1px solid rgba($bordeaux, 0.149); }
   .pricing h2 { font-size: clamp(34px, 7.5vw, 52px); }
 }
 
@@ -77,12 +77,12 @@
   padding: 24px 0 0;
   margin: 0;
   li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 22px; align-items: center; padding: 24px 0; }
-  li + li { border-top: 1px solid #650d2026; }
+  li + li { border-top: 1px solid rgba($bordeaux, 0.149); }
   h3 { font: 500 clamp(24px, 2vw, 28px)/1.2 $serif; margin: 0 0 10px; overflow-wrap: break-word; }
   p { font: 16px/1.7 $sans; color: #534447; margin: 0; }
 }
 .benefitIcon {
-  width: 58px; height: 58px; border: 1px solid #650d2033; border-radius: 50%;
+  width: 58px; height: 58px; border: 1px solid rgba($bordeaux, 0.2); border-radius: 50%;
   display: grid; place-items: center;
   svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
 }
@@ -125,7 +125,7 @@
   .description { font: 16px/1.7 $sans; margin: 0 0 24px; overflow-wrap: break-word; }
   .serviceLink { margin-top: auto; align-self: flex-start; letter-spacing: 0; font-size: 16px; }
 }
-.serviceNumber { font: italic 400 30px/1 $serif; color: #956971; margin-bottom: 28px; }
+.serviceNumber { font: italic 400 30px/1 $serif; color: $bordeaux-accent; margin-bottom: 28px; }
 .intro { margin-top: $space-section; padding-top: $space-xl; column-gap: 10%; row-gap: 64px; }
 .pricing h2 { font-size: $text-section; }
 .pricing .pricingNote { margin-top: 22px; font: italic 400 24px/1.4 $serif; color: $bordeaux; max-width: 30ch; }
@@ -138,10 +138,10 @@
 // Separate hover translation from Motion's scroll transform.
 .primaryService {
   transition: translate .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
-  &:focus-within { border-color: #650d2070; background-color: $card-surface; box-shadow: 0 3px 8px rgba(55, 30, 35, .07), 0 16px 34px rgba(55, 30, 35, .14); }
+  &:focus-within { border-color: rgba($bordeaux, 0.4392); background-color: $card-surface; box-shadow: 0 3px 8px rgba(55, 30, 35, .07), 0 16px 34px rgba(55, 30, 35, .14); }
 }
 @media (hover: hover) and (pointer: fine) {
-  .primaryService:hover { translate: 0 -6px; border-color: #650d2070; background-color: $card-surface; box-shadow: 0 3px 8px rgba(55, 30, 35, .07), 0 16px 34px rgba(55, 30, 35, .14); }
+  .primaryService:hover { translate: 0 -6px; border-color: rgba($bordeaux, 0.4392); background-color: $card-surface; box-shadow: 0 3px 8px rgba(55, 30, 35, .07), 0 16px 34px rgba(55, 30, 35, .14); }
 }
 @media (hover: none) {
   .primaryService:active { background-color: $card-surface; border-color: $bordeaux; }
@@ -229,7 +229,7 @@
 }
 .benefitIcon { margin-top: 2px; }
 @media (max-width: 900px) {
-  .trust { border-top: 1px solid #650d2033; padding-top: 40px; }
+  .trust { border-top: 1px solid rgba($bordeaux, 0.2); padding-top: 40px; }
 }
 @media (max-width: 600px) {
   .pricing h2, .trust h2 { font-size: clamp(2rem, 8vw, 2.5rem); }

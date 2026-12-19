@@ -38,8 +38,10 @@ export default function AboutPage() {
         </div>
         <motion.div className={styles.portrait} {...reveal(30)}>
           <img {...imageProps("/images/about-anna-red.jpg", "(max-width: 1024px) min(86vw, 440px), 464px")} alt="Anna Filippi in einem roten Kleid vor einer hellen Wand" fetchPriority="high" decoding="async" />
-          <ExpertiseMap title="Meine fachlichen Schwerpunkte" center="Full-Stack Webentwicklung" areas={expertiseAreas} />
         </motion.div>
+        <div className={styles.expertiseBlock}>
+          <ExpertiseMap title="Meine fachlichen Schwerpunkte" center="Full-Stack Webentwicklung" areas={expertiseAreas} />
+        </div>
         <div className={styles.details}>
           <section id="qualifikationen" className={styles.qualifications}>
             <h2>Ausbildung &amp; Qualifikationen</h2>

@@ -1,7 +1,6 @@
 @use '../../styles/variables' as *;
 
 .expertise {
-  margin-top: $space-lg;
   color: $bordeaux;
 
   h2 {
@@ -27,7 +26,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  stroke: #650d2070;
+  stroke: rgba($bordeaux, 0.4392);
   stroke-width: 1;
   pointer-events: none;
 }
@@ -49,6 +48,7 @@
 .areas {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(4.5rem, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -56,9 +56,11 @@
   li {
     position: relative;
     align-self: center;
+    justify-self: center;
+    width: min(calc(100% - 12px), 18rem);
     min-width: 0;
     padding: 8px 2px;
-    border: 1px solid #650d2055;
+    border: 1px solid rgba($bordeaux, 0.3333);
     border-radius: 6px;
     background: $ivory;
     color: $bordeaux;
@@ -66,9 +68,33 @@
     text-align: center;
   }
 
-  li:not(:nth-child(3)):not(:nth-child(4)) { width: calc(100% - 6px); }
+  li:nth-child(odd) { grid-column: 1 / 3; }
+  li:nth-child(even) { grid-column: 3 / 5; }
+  li:nth-child(3) { grid-column: 1 / 2; }
+  li:nth-child(4) { grid-column: 4 / 5; }
   li:nth-child(3), li:nth-child(4) { font-size: 1rem; letter-spacing: -.02em; }
-  li:nth-child(even) { justify-self: end; }
 }
 
 .areas li { background: $card-surface; box-shadow: 0 4px 12px rgba(55, 30, 35, .06); }
+
+@media (max-width: 600px) {
+  .lines { display: none; }
+  .center { position: static; transform: none; width: min(100%, 20rem); margin: 0 auto $space-sm; padding: 14px; }
+  .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 8px; }
+  .areas li:nth-child(n) { display: grid; place-items: center; align-self: stretch; grid-column: auto; width: 100%; padding: 12px 8px; overflow-wrap: anywhere; }
+  .areas li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1025px) {
+  .center { width: min(28%, 20rem); }
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .areas li { animation: float 5s ease-in-out infinite; }
+  .areas li:nth-child(even) { animation-delay: -2.5s; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}

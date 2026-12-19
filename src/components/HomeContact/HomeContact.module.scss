@@ -5,7 +5,7 @@
   background: $ivory;
   color: $bordeaux;
   text-align: center;
-  border-top: 1px solid #650d2026;
+  border-top: 1px solid rgba($bordeaux, 0.149);
   scroll-margin-top: 90px;
   h2 { margin: 0 0 20px; font: 400 #{$text-section}/1.1 $serif; letter-spacing: -.025em; }
   p { margin: 0 auto; max-width: 48ch; font: 400 18px/1.7 $sans; }
@@ -33,7 +33,7 @@
 }
 
 .contact h2 { max-width: 26ch; margin-inline: auto; }
-.actions .primaryAction { grid-column: 1 / -1; justify-self: center; background: $bordeaux; color: $ivory; max-width: 100%; &:hover { background: #580618; } }
+.actions .primaryAction { grid-column: 1 / -1; justify-self: center; background: $bordeaux-accent; color: $white; max-width: 100%; &:hover { background: $accent-hover; } }
 
 // Consistent reading rhythm, including narrow screens.
 .contact p { @include reading-text; text-align: center; }
