@@ -25,6 +25,7 @@ const examples = [
   ['/ueber-mich', 'Über mich', 'Hallo, ich bin Anna.'],
   ['/projekte', 'Ideen, die', 'Dana Tattoo Studio'],
   ['/insights', 'Wissen &amp; Insights', 'Digitale Lösungen verstehen.'],
+  ['/preise', 'Professionelle Websites mit transparenten Preisen.', 'Was kostet deine Website?'],
 ];
 for (const [path, heading, content] of examples) {
   test(`${path}: prerendered content, metadata and internal links`, async () => {
@@ -82,6 +83,9 @@ test('sitemap and Vercel rules cover all portfolio pages', async () => {
   assert.ok(adminRules.every(rule => rule.destination === '/admin.html'));
   const fixedRules = config.rewrites.filter(rule => !rule.source.includes(':') && !rule.source.startsWith('/admin/'));
   assert.equal(fixedRules.length, examples.length - 1);
+  for (const [path] of examples.filter(([path]) => path !== '/')) {
+    assert.ok(fixedRules.some(rule => rule.source === path && rule.destination === `${path}/index.html`), path);
+  }
   for (const rule of fixedRules) await access(`dist${rule.destination}`);
   const adminHtml = await readFile('dist/admin.html', 'utf8');
   assert.match(adminHtml, /<meta name="robots" content="noindex, nofollow, noarchive"/);

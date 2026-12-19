@@ -55,7 +55,7 @@ export const publishedInsights: InsightArticle[] = [
     },
     author: 'Anna Filippi',
     publishedAt: '2026-11-25',
-    updatedAt: '2026-11-26',
+    updatedAt: '2026-12-19',
     readingMinutes: 2,
     question: 'Was kostet eine professionelle Website?',
     answer: 'Der Aufwand hängt vom Umfang deiner Website, der Gestaltung und den gewünschten Funktionen ab. Ein Webauftritt mit wenigen Unterseiten und Kontaktformular benötigt andere Arbeitsschritte als ein Online-Shop mit Zahlungsabwicklung oder eine Anwendung mit KI-Integration. Den konkreten Leistungsumfang stimmen wir gemeinsam ab.',
@@ -106,6 +106,7 @@ export const publishedInsights: InsightArticle[] = [
     links: [
       { label: 'Webprojekte entdecken', href: '/projekte' },
       { label: 'Individuelle Webanwendungen', href: '/softwareentwicklung' },
+      { label: 'Website-Pakete und Preise', href: '/preise' },
     ],
     closing: {
       title: 'Deine Website. Deine Möglichkeiten.',
@@ -665,7 +666,7 @@ export const publishedInsights: InsightArticle[] = [
     },
     author: 'Anna Filippi',
     publishedAt: '2026-11-25',
-    updatedAt: '2026-11-25',
+    updatedAt: '2026-12-19',
     readingMinutes: 6,
     question: 'Welche Rolle spielen Produktbilder im E-Commerce?',
     answer: 'Produktbilder helfen Kundinnen und Kunden, Aussehen, Material und Details eines Artikels online besser einzuschätzen. Zusammen mit verständlichen Produktinformationen unterstützen sie die Orientierung im Shop.',
@@ -674,6 +675,7 @@ export const publishedInsights: InsightArticle[] = [
         id: 'warum-produktfotografie',
         title: 'Warum ist professionelle Produktfotografie so wichtig?',
         blocks: [
+          { type: 'paragraph', text: 'Dieser Artikel behandelt Produktbilder als Teil eines Online-Shops. Anna Filippi Studio bietet keine Fotodienstleistungen an.' },
           { type: 'paragraph', text: 'Hochwertige Produktbilder helfen potenziellen Kunden, ein Produkt besser zu verstehen und eine fundierte Kaufentscheidung zu treffen.' },
           { type: 'paragraph', text: 'Sie können dazu beitragen:' },
           { type: 'list', items: ['Vertrauen in eine Marke aufzubauen', 'Produkte verständlich und realistisch zu präsentieren', 'Material, Farbe und Verarbeitung sichtbar zu machen', 'Eine emotionale Verbindung zur Zielgruppe zu schaffen', 'Die Markenidentität zu stärken', 'Unsicherheiten vor dem Kauf zu reduzieren', 'Das Einkaufserlebnis zu verbessern'] },

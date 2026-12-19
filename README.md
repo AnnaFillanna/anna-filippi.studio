@@ -50,6 +50,14 @@ npm test
 
 `npm test` erstellt zuerst den TypeScript- und Produktionsbuild und führt anschließend alle vorhandenen Tests aus. Geprüft werden unter anderem gerenderte Routen, Kontaktverarbeitung, Fehlerfälle und Bewertungen. API-Tests verwenden simulierte Dienste. GitHub Actions führt die Prüfungen bei Änderungen an `main` und Pull Requests aus.
 
+Die browserbasierte Datenschutz- und Bedienungsprüfung der Preisseite benötigt lokal installiertes Chrome. Nach dem Build ausführen:
+
+```bash
+RUN_PRICING_BROWSER_TESTS=1 node --test tests/pricing-browser.integration.test.mjs
+```
+
+Unter Linux wird `/usr/bin/google-chrome` verwendet; ein anderer Chrome-Pfad kann über `CHROME_BIN` angegeben werden. Der Test verwendet nur einen lokalen Testserver mit simuliertem Kontaktversand.
+
 Weitere Details: [Kontakt-Setup](docs/KONTAKT-RESEND.md) · [Supabase](docs/SUPABASE.md) · [Projektbewertungen](docs/PROJECT-RATINGS.md)
 
 Die erforderlichen Kontakt-Variablen und Hinweise zur Umstellung stehen im [aktuellen Kontakt-Setup](docs/KONTAKT-RESEND.md). Der vorhandene allgemeine Supabase-Client bleibt unverändert; der Kontaktprozess verwendet ihn nicht.

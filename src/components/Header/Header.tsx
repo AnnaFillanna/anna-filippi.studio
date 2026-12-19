@@ -47,6 +47,7 @@ export default function Header() {
           Leistungen
         </a>
 
+        <a href="/preise" onClick={() => setOpen(false)}>Preise</a>
         <a href="/ueber-mich" onClick={() => setOpen(false)}>Über mich</a>
         <a href="/insights" onClick={() => setOpen(false)}>Insights</a>
         <a href="/kontakt" onClick={() => setOpen(false)}>Kontakt</a>

@@ -99,3 +99,50 @@ test('die eingestellte Fotografie-Route leitet dauerhaft zum Projektportfolio we
   assert.equal(redirect?.permanent, true);
   assert.ok(!config.rewrites.some(rule => rule.source === '/fotografie'));
 });
+
+test('footer links use existing pages and service fragments without inventing regional pages', () => {
+  for (const [path, html] of htmlByPath) {
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer, path);
+    assert.ok(!footer.includes('/images/footer-orchid-mobile.png'), path);
+    assert.ok(footer.includes('/images/footer.png'), path);
+    for (const href of ['/preise', '/preise#rechner', '/preise#care-title', '/#webdesign', '/#e-commerce', '/#ki-integrationen', '/#seo-geo']) {
+      assert.ok(footer.includes(`href="${href}"`), `${path}: ${href}`);
+    }
+    for (const city of ['Andernach', 'Koblenz', 'Neuwied', 'Mayen', 'Bonn', 'Bad Ems']) {
+      assert.ok(footer.includes(`>${city}</li>`), `${path}: ${city}`);
+    }
+  }
+});
+
+test('social metadata follows the canonical page and its article image', () => {
+  for (const [path, html] of htmlByPath) {
+    const get = name => [...html.matchAll(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`, 'g'))].map(match => match[1]);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = get('description')[0];
+    assert.deepEqual(get('og:title'), [title], path);
+    assert.deepEqual(get('twitter:title'), [title], path);
+    assert.deepEqual(get('og:description'), [description], path);
+    assert.deepEqual(get('twitter:description'), [description], path);
+    assert.deepEqual(get('og:url'), [origin + path], path);
+    assert.equal(get('og:image').length, 1, path);
+    assert.deepEqual(get('twitter:image'), get('og:image'), path);
+    assert.deepEqual(get('twitter:card'), ['summary_large_image'], path);
+    const imagePath = new URL(get('og:image')[0]).pathname;
+    assert.ok(imagePath.startsWith('/images/'), path);
+    if (path.startsWith('/insights/')) assert.ok(imagePath.startsWith('/images/insights/'), path);
+  }
+});
+
+test('structured business identity and editorial product imagery do not advertise photography services', () => {
+  const homepage = htmlByPath.get('/');
+  const graph = JSON.parse(homepage.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+  const studio = graph.find(item => item['@type'] === 'ProfessionalService');
+  assert.equal(studio.name, 'Anna Filippi Studio');
+  assert.equal(studio.address.addressLocality, 'Andernach');
+  assert.equal(studio.founder['@id'], `${origin}/#anna-filippi`);
+  assert.ok(!JSON.stringify(studio).toLowerCase().includes('fotografie'));
+  const article = htmlByPath.get('/insights/professionelle-produktfotografie');
+  assert.ok(article.includes('Anna Filippi Studio bietet keine Fotodienstleistungen an.'));
+  assert.ok(!article.includes('href="/fotografie"'));
+});

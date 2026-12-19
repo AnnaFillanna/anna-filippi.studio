@@ -13,6 +13,8 @@ Stand: 14.12.2026. **Die genehmigte Pfadbindung und der eingeschränkte SSH-Zuga
 
 Der alte Workflow `hetzner-artifact.yml` bleibt ein manueller **Build ohne Deployment**. Sein Archiv ist kein Promotion-Artefakt und wird vom neuen Empfänger nicht akzeptiert. Der historische TARGET-Marker `staging-local-supabase-redis` bleibt zur bytegleichen Promotion erhalten; er ändert keine Production-Redis-Konfiguration. Production verwendet weiterhin ihre bestehenden serverseitigen Einstellungen.
 
+Die Preisseite wird als `public/preise/index.html` ausgeliefert. `/preise/index.html` soll wie die anderen HTML-Aliase mit HTTP 308 auf `/preise` umleiten. Die angepasste Nginx-Vorlage ändert die aktive Serverkonfiguration nicht: Vor einem späteren Release die tatsächliche Konfiguration und den im Deployment-Profil hinterlegten Nginx-Hash prüfen und eine gegebenenfalls nötige Anpassung separat freigeben. Der isolierte Nginx-Integrationstest prüft den Redirect.
+
 ## Einmalige Vorbereitung – erst nach Live-Abgleich und Freigabe
 
 Die folgende Liste beschreibt die Einrichtung. Bereits erledigte Schritte nicht erneut ausführen; den aktuellen Nachweis enthält `docs/HETZNER-PRODUCTION-CICD-VORBEREITUNG.md`, Abschnitte 10–11.

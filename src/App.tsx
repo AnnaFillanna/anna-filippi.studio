@@ -2,7 +2,7 @@ import { imageProps } from "./data/responsiveImage";
 import { useEffect, useRef, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { BrowserRouter, StaticRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router";
-import { pages, origin, pageForPath, insightStructuredData, type PagePath } from "./routes";
+import { pages, origin, defaultSocialImage, pageForPath, insightStructuredData, type PagePath } from "./routes";
 import { getInsight } from "./data/insights";
 import AboutPage from "./components/AboutPage/AboutPage";
 import Header from "./components/Header/Header";
@@ -20,6 +20,7 @@ import Impressum from "./components/LegalPages/Impressum";
 import Datenschutz from "./components/LegalPages/Datenschutz";
 import Insights from "./components/Insights/Insights";
 import InsightPage from "./components/Insights/InsightPage";
+import Pricing, { initialPricingDraft, type PricingDraft } from "./components/Pricing/Pricing";
 
 export type InfoTopic =
   | "Über mich"
@@ -46,6 +47,13 @@ function Site() {
   const location = useLocation();
   const navigate = useNavigate();
   const pagePath = pageForPath(location.pathname);
+  const [pricingDraft, setPricingDraft] = useState(initialPricingDraft);
+  const [pricingInquiry, setPricingInquiry] = useState<{ summary: string; draft: PricingDraft } | null>(null);
+  const previousPath = useRef(location.pathname);
+  useEffect(() => {
+    if (previousPath.current === '/kontakt' && location.pathname !== '/kontakt') setPricingInquiry(null);
+    previousPath.current = location.pathname;
+  }, [location.pathname]);
   useEffect(() => {
     if (location.pathname === '/' && (location.hash === '#projekte' || location.hash === '#fotografie' || location.hash === '#ueber-mich')) {
       const destination = location.hash === '#fotografie' ? '/projekte' : `/${location.hash.slice(1)}`;
@@ -82,8 +90,12 @@ function Site() {
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta.description);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
     document.querySelector('meta[property="og:type"]')?.setAttribute('content', article ? 'article' : 'website');
+    const socialImage = article ? origin + article.image.src : defaultSocialImage;
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content', socialImage);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', meta.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', meta.description);
+    document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', socialImage);
     document.getElementById('insight-structured-data')?.remove();
-    document.getElementById('insight-og-image')?.remove();
     document.getElementById('insight-robots')?.remove();
     if (article) {
       const structuredData = document.createElement('script');
@@ -91,11 +103,6 @@ function Site() {
       structuredData.type = 'application/ld+json';
       structuredData.textContent = JSON.stringify(insightStructuredData(article)).replaceAll('<', '\\u003c');
       document.head.append(structuredData);
-      const image = document.createElement('meta');
-      image.id = 'insight-og-image';
-      image.setAttribute('property', 'og:image');
-      image.content = origin + article.image.src;
-      document.head.append(image);
     } else if (pagePath.startsWith('/insights/')) {
       const robots = document.createElement('meta');
       robots.id = 'insight-robots';
@@ -110,7 +117,7 @@ function Site() {
       if (target) target.scrollIntoView();
       else {
         window.scrollTo({ top: 0, behavior: 'instant' });
-        const heading = pagePath === '/kontakt' ? 'contact-title' : pagePath === '/impressum' || pagePath === '/datenschutz' ? 'legal-title' : (pagePath === '/softwareentwicklung' || pagePath === '/dana-tattoo-studio') ? 'software-title' : pagePath === '/projekte' ? 'projects-title' : pagePath === '/ueber-mich' ? 'about-page-title' : pagePath === '/insights' ? 'insights-title' : pagePath.startsWith('/insights/') ? 'insight-title' : null;
+        const heading = pagePath === '/kontakt' ? 'contact-title' : pagePath === '/preise' ? 'preise-title' : pagePath === '/impressum' || pagePath === '/datenschutz' ? 'legal-title' : (pagePath === '/softwareentwicklung' || pagePath === '/dana-tattoo-studio') ? 'software-title' : pagePath === '/projekte' ? 'projects-title' : pagePath === '/ueber-mich' ? 'about-page-title' : pagePath === '/insights' ? 'insights-title' : pagePath.startsWith('/insights/') ? 'insight-title' : null;
         if (heading) document.getElementById(heading)?.focus({ preventScroll: true });
       }
     });
@@ -132,7 +139,18 @@ function Site() {
           <Route path="/projekte" element={<Projects />} />
           <Route path="/fotografie" element={<Navigate to="/projekte" replace />} />
           <Route path="/ueber-mich" element={<AboutPage />} />
-          <Route path="/kontakt" element={<Contact />} />
+          <Route path="/kontakt" element={<Contact pricingSummary={pricingInquiry?.summary ?? ''} onSuccess={() => {
+            if (!pricingInquiry) return;
+            setPricingInquiry(current => current === pricingInquiry ? null : current);
+            setPricingDraft(current => {
+              if (current === pricingInquiry.draft) return initialPricingDraft();
+              return current.requirements === pricingInquiry.draft.requirements ? { ...current, requirements: '' } : current;
+            });
+          }} />} />
+          <Route path="/preise" element={<Pricing draft={pricingDraft} setDraft={setPricingDraft} onRequest={summary => {
+            setPricingInquiry({ summary, draft: pricingDraft });
+            void navigate('/kontakt');
+          }} />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/insights/:slug" element={<InsightPage />} />
           <Route path="/impressum" element={<Impressum />} />

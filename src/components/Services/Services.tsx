@@ -2,11 +2,11 @@ import { motion, useReducedMotion } from 'motion/react';
 import styles from './Services.module.scss';
 
 const services = [
-  { title: 'Webdesign & Websites', area: 'WEB', text: 'Ich gestalte Websites, die deine Persönlichkeit und dein Angebot verständlich vermitteln und auf allen Geräten funktionieren.', items: ['Unternehmenswebsites & Landingpages', 'Website-Relaunch und Weiterentwicklung', 'Responsive Gestaltung für Smartphone, Tablet & Desktop'], href: '/kontakt', link: 'Website-Projekt besprechen' },
+  { id: 'webdesign', title: 'Webdesign & Websites', area: 'WEB', text: 'Ich gestalte Websites, die deine Persönlichkeit und dein Angebot verständlich vermitteln und auf allen Geräten funktionieren.', items: ['Unternehmenswebsites & Landingpages', 'Website-Relaunch und Weiterentwicklung', 'Responsive Gestaltung für Smartphone, Tablet & Desktop'], href: '/kontakt', link: 'Website-Projekt besprechen' },
   { title: 'Software & Web-Apps', area: 'SOFTWARE', text: 'Wenn Standardlösungen nicht ausreichen, entwickle ich passende Web-Anwendungen und digitale Funktionen für deine Abläufe.', items: ['Individuelle Web-Anwendungen', 'Interaktive Funktionen & Formulare', 'Online-Terminbuchung'], href: '/softwareentwicklung', link: 'Softwarelösungen entdecken' },
-  { title: 'E-Commerce & Onlineshops', area: 'E-COMMERCE', text: 'Ich unterstütze dich bei der Planung und Umsetzung eines Onlineshops, der zu deinem Sortiment und deinen Abläufen passt.', items: ['Shopify-Onlineshops', 'Produktverwaltung & Bestellabläufe', 'Weiterentwicklung bestehender Shops'], href: '/kontakt', link: 'Onlineshop-Projekt besprechen' },
-  { title: 'SEO, AEO & GEO', area: 'SUCHSYSTEME', text: 'Ich unterstütze dich dabei, die technischen und inhaltlichen Grundlagen für die Sichtbarkeit deiner Website in Suchsystemen zu stärken.', items: ['Technische Suchmaschinenoptimierung', 'Strukturierte Inhalte und Metadaten', 'AEO und GEO für Such- und Antwortsysteme'], href: '/kontakt', link: 'Sichtbarkeit besprechen' },
-  { title: 'KI-Integration & Automatisierung', area: 'AUTOMATISIERUNG', text: 'Weniger Routine, mehr Zeit für dein Business. Gemeinsam finden wir heraus, welche Aufgaben sich sinnvoll automatisieren lassen.', items: ['KI-Chatbots für häufige Fragen', 'Automatisierte Kundenanfragen', 'Intelligente Workflows'], note: 'Bei komplexen KI-Lösungen klären wir Umfang und technische Machbarkeit gemeinsam.', href: '/kontakt', link: 'Lass uns darüber sprechen' },
+  { id: 'e-commerce', title: 'E-Commerce & Onlineshops', area: 'E-COMMERCE', text: 'Ich unterstütze dich bei der Planung und Umsetzung eines Onlineshops, der zu deinem Sortiment und deinen Abläufen passt.', items: ['Shopify-Onlineshops', 'Produktverwaltung & Bestellabläufe', 'Weiterentwicklung bestehender Shops'], href: '/kontakt', link: 'Onlineshop-Projekt besprechen' },
+  { id: 'seo-geo', title: 'SEO, AEO & GEO', area: 'SUCHSYSTEME', text: 'Ich unterstütze dich dabei, die technischen und inhaltlichen Grundlagen für die Sichtbarkeit deiner Website in Suchsystemen zu stärken.', items: ['Technische Suchmaschinenoptimierung', 'Strukturierte Inhalte und Metadaten', 'AEO und GEO für Such- und Antwortsysteme'], href: '/kontakt', link: 'Sichtbarkeit besprechen' },
+  { id: 'ki-integrationen', title: 'KI-Integration & Automatisierung', area: 'AUTOMATISIERUNG', text: 'Weniger Routine, mehr Zeit für dein Business. Gemeinsam finden wir heraus, welche Aufgaben sich sinnvoll automatisieren lassen.', items: ['KI-Chatbots für häufige Fragen', 'Automatisierte Kundenanfragen', 'Intelligente Workflows'], note: 'Bei komplexen KI-Lösungen klären wir Umfang und technische Machbarkeit gemeinsam.', href: '/kontakt', link: 'Lass uns darüber sprechen' },
   { title: 'Digitale Markt- & Wettbewerbsanalyse', area: 'ANALYSE', text: 'Ich ordne digitale Markt- und Wettbewerbsinformationen, damit du Chancen und Positionierung fundierter bewerten kannst.', items: ['Digitale Wettbewerbsauftritte vergleichen', 'Marktentwicklungen und Trends einordnen', 'Erkenntnisse als Entscheidungsgrundlage aufbereiten'], href: '/kontakt', link: 'Analyse besprechen' },
 ] as const;
 
@@ -19,7 +19,7 @@ export default function Services() {
       <p className={styles.description}>Jedes Business ist anders. Deshalb möchte ich zuerst verstehen, was du brauchst, bevor ich etwas für dich entwickle.</p>
       <ul className={styles.primaryList}>
         {services.map((service, index) => (
-          <motion.li key={service.title} className={styles.primaryService}
+          <motion.li key={service.title} id={'id' in service ? service.id : undefined} className={styles.primaryService}
             initial={reduced ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: .12 }}
@@ -44,6 +44,7 @@ export default function Services() {
         <h2 id="pricing-title">So individuell wie <em>dein Projekt.</em></h2>
         <p>Nicht jedes Projekt braucht dieselben Funktionen oder dasselbe Budget. Deshalb schauen wir gemeinsam, welche Lösung für dich sinnvoll ist.</p>
         <p>Du bekommst eine transparente Einschätzung des Aufwands und weißt, welche Leistungen du erwarten kannst.</p>
+        <p><a href="/preise">Website-Pakete und Preise ansehen</a></p>
         <p className={styles.pricingNote}>Manchmal ist eine kleine, sorgfältig gestaltete Website genau das Richtige.</p>
       </div>
         <section className={styles.trust} aria-labelledby="trust-title">

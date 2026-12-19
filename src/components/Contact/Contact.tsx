@@ -3,7 +3,7 @@ import { contact, projectTypes, budgets } from "../../config/contact";
 import { buildContactMailto } from "../../lib/contact-mail";
 import styles from "./Contact.module.scss";
 
-export default function Contact() {
+export default function Contact({ pricingSummary, onSuccess }: { pricingSummary: string; onSuccess: () => void }) {
   const busy = useRef(false);
   const attempt = useRef({ body: "", id: "" });
   const [status, setStatus] = useState<
@@ -49,7 +49,14 @@ export default function Contact() {
         "Vielen Dank! Deine Anfrage wurde erfolgreich gesendet. Ich melde mich so bald wie möglich bei dir.",
       );
       form.reset();
+      if (pricingSummary) {
+        const messageField = form.elements.namedItem("message");
+        const projectField = form.elements.namedItem("project");
+        if (messageField instanceof HTMLTextAreaElement) messageField.value = "";
+        if (projectField instanceof HTMLSelectElement) projectField.value = "";
+      }
       attempt.current = { body: "", id: "" };
+      onSuccess();
     } catch (error) {
       setStatus("error");
       if (error instanceof Error && ["TimeoutError", "TypeError", "NetworkError"].includes(error.name)) {
@@ -111,7 +118,7 @@ export default function Contact() {
             </div>
             <label>
               Was möchtest du umsetzen? *
-              <select name="project" required defaultValue="">
+              <select name="project" required defaultValue={pricingSummary ? "Webdesign / Website" : ""}>
                 <option value="" disabled>
                   Bitte auswählen
                 </option>
@@ -145,6 +152,8 @@ export default function Contact() {
                 minLength={10}
                 maxLength={5000}
                 rows={5}
+                autoComplete="off"
+                defaultValue={pricingSummary}
                 placeholder="Was ist deine Idee? Was ist dir besonders wichtig?"
               />
             </label>

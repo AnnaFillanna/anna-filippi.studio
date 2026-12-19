@@ -54,6 +54,10 @@
       "destination": "/kontakt/index.html"
     },
     {
+      "source": "/preise",
+      "destination": "/preise/index.html"
+    },
+    {
       "source": "/insights",
       "destination": "/insights/index.html"
     },
@@ -101,6 +105,11 @@
     {
       "source": "/kontakt/index.html",
       "destination": "https://annafilippi.studio/kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/preise/index.html",
+      "destination": "https://annafilippi.studio/preise",
       "permanent": true
     },
     {

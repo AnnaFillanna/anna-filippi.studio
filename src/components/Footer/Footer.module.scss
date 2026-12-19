@@ -77,23 +77,10 @@
 
 .content .personalNote { font: 400 16px/1.75 $sans; }
 
-/* On phones, give the flower its own space below the text. */
-.mobileFlower { display: none; }
 @media (max-width: 760px) {
   .background { display: none; }
   .footer { background: #f1e4d3; }
   .footer::before { display: none; }
-  .mobileFlower {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0 0 24px;
-    background: none;
-    box-shadow: none;
-    opacity: .88;
-    filter: saturate(.82);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  }
   .content { max-width: 100%; }
 }
 
@@ -124,16 +111,31 @@
 .invitation em { font-style: normal; }
 .content .personalNote { max-width: 44ch; color: $text-muted; }
 .content .signature { margin-top: 28px; }
+.content .businessDescription { @include reading-text; color: $text-muted; margin-top: 16px; }
 .bottom { gap: 16px 28px; }
 .socialProfiles { margin-top: 20px; }
 @media (max-width: 760px) {
-  .mobileFlower {
-    max-width: 360px;
-    width: 88%;
-    margin: 8px auto 32px;
-    pointer-events: none;
-    user-select: none;
-  }
   .bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .legal { flex-basis: 100%; order: 1; gap: 24px; }
+}
+
+.linkGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  padding: 28px;
+  margin-bottom: 32px;
+  background: #f5f0e9ed;
+  border: 1px solid #650d2026;
+  border-radius: 12px;
+}
+.linkGrid h2 { margin: 0 0 14px; font: 600 1rem/1.5 $sans; }
+.linkGrid ul { list-style: none; padding: 0; margin: 0; }
+.linkGrid li, .linkGrid a { font: 400 1rem/1.65 $sans; }
+.linkGrid a { display: inline-block; color: inherit; text-underline-offset: 4px; overflow-wrap: anywhere; padding: 4px 0; }
+.linkGrid section:last-child a { display: block; }
+@media (max-width: 1000px) { .linkGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) {
+  .linkGrid { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+  .linkGrid a { min-height: 44px; display: inline-flex; align-items: center; }
 }

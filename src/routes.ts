@@ -1,6 +1,7 @@
 import { publishedInsights, validateInsights, type InsightArticle } from './data/insights';
 
 export const origin = 'https://annafilippi.studio';
+export const defaultSocialImage = `${origin}/images/about-anna-red.jpg`;
 const basePages = {
   '/': {
     title: 'Webdesign für kleine Unternehmen in Andernach | Anna Filippi',
@@ -23,6 +24,7 @@ const basePages = {
     description: 'Webdesign für Dana Tattoo Studio in Andernach: responsive Website mit Tattoo- und Piercing-Galerien und WhatsApp-Kontakt. Kundenprojekt von Anna Filippi.',
   },
   '/kontakt': { title: 'Kontakt — Anna Filippi Studio', description: 'Erzähl mir von deiner Idee. Gemeinsam setzen wir dein Projekt um – persönlich und mit Liebe zum Detail.' },
+  '/preise': { title: 'Website-Preise und Pakete | Anna Filippi Studio', description: 'Website-Pakete vergleichen, Zusatzleistungen und monatliche Betreuung entdecken und eine unverbindliche Kostenschätzung für dein Webprojekt berechnen.' },
   '/impressum': { title: 'Impressum — Anna Filippi', description: 'Impressum von Anna Filippi Studio in Andernach: Anbieterkennzeichnung und Kontaktdaten.' },
   '/datenschutz': { title: 'Datenschutzerklärung — Anna Filippi', description: 'Datenschutzerklärung für annafilippi.studio: Informationen zur Verarbeitung personenbezogener Daten und zu deinen Rechten.' },
   '/insights': { title: 'Wissen & Insights | Anna Filippi Studio', description: 'Wissen und Insights zu Webdesign, SEO, E-Commerce, KI, Automatisierung und digitaler Marktanalyse.' },
