@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { request } from 'node:https';
 import { request as httpRequest } from 'node:http';
-import { cleanupDocker } from './hetzner-docker.mjs';
+import { cleanupDocker, waitForNginx } from './hetzner-docker.mjs';
 
 const enabled = process.env.RUN_NGINX_TESTS === '1';
 const docker = process.env.DOCKER_BIN || 'docker';
@@ -30,6 +30,7 @@ test('Nginx routes, redirects and admin isolation match the release contracts', 
       '-v', `${volume = command('volume', 'create')}:/run/anna-studio`,
       nginxImage);
     command('exec', container, 'nginx', '-t');
+    waitForNginx(command, container, 443);
     const portText = command('port', container, '443/tcp');
     const port = Number(portText.match(/:(\d+)$/)?.[1]);
     assert.ok(port > 0, 'Docker must publish a loopback test port');

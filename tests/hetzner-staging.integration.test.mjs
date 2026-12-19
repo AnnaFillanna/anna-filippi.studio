@@ -5,7 +5,7 @@ import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { request } from 'node:https';
-import { cleanupDocker } from './hetzner-docker.mjs';
+import { cleanupDocker, waitForNginx } from './hetzner-docker.mjs';
 
 const enabled = process.env.RUN_NGINX_TESTS === '1';
 const docker = process.env.DOCKER_BIN || 'docker';
@@ -35,6 +35,7 @@ test('staging enforces TLS, authentication and noindex on static, admin and API 
       '-v', `${join(tmp, 'htpasswd')}:/etc/anna-studio-staging/htpasswd:ro`,
       '-v', `${volume}:/run/anna-staging`, nginxImage);
     command('exec', nginx, 'nginx', '-t');
+    waitForNginx(command, nginx, 8443);
     const port = Number(command('port', nginx, '8443/tcp').match(/:(\d+)$/)?.[1]);
     assert.ok(port);
     const cert = await readFile(join(tmp, 'fullchain.pem'));
