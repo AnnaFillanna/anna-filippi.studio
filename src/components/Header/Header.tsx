@@ -4,6 +4,7 @@ import styles from "./Header.module.scss";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDetailsElement>(null);
+  const navigation = useRef<HTMLElement>(null);
   const closeMenu = () => {
     if (menu.current) menu.current.open = false;
     setOpen(false);
@@ -15,10 +16,14 @@ export default function Header() {
       if (event.target instanceof Node && !menu.current?.contains(event.target) && menu.current) {
         menu.current.open = false;
       }
+      if (open && event.target instanceof Node
+        && !navigation.current?.contains(event.target) && !toggle.current?.contains(event.target)) {
+        setOpen(false);
+      }
     };
     document.addEventListener("pointerdown", closeOutside);
     return () => document.removeEventListener("pointerdown", closeOutside);
-  }, []);
+  }, [open]);
 
   return (
     <header data-site-header className={`${styles.header} ${styles.atelier}`} onKeyDown={(event) => {
@@ -59,6 +64,7 @@ export default function Header() {
 
       <nav
         id="hauptnavigation"
+        ref={navigation}
         aria-label="Hauptnavigation"
         className={`${styles.nav} ${open ? styles.open : ""}`}
       >

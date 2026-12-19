@@ -169,8 +169,37 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
       assert.equal(await element(menu, 'return el.open;'), false);
       assert.equal(await evaluate(`document.activeElement === ${summary}`), true);
       await click(summary);
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: 2, y: 200, button: 'left', clickCount: 1 });
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 2, y: 200, button: 'left', clickCount: 1 });
+      assert.equal(await element(menu, 'return el.open;'), false);
+      await click(summary);
       await click(`${menu}.querySelector('a[href="/preise#rechner"]')`);
       await waitFor("location.pathname === '/preise' && location.hash === '#rechner' && document.activeElement?.id === 'calculator-title'");
+    });
+
+    await t.test('compact navigation closes outside without closing on inside clicks', async () => {
+      for (const width of [1024, 390]) {
+        await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+        await navigate('/');
+        const toggle = "document.querySelector('[data-menu-toggle]')";
+        const menu = "document.querySelector('nav[aria-label=\"Hauptnavigation\"] details')";
+        await click(toggle);
+        assert.equal(await element(toggle, "return el.getAttribute('aria-expanded');"), 'true');
+        await click(`${menu}.querySelector('summary')`);
+        assert.equal(await element(menu, 'return el.open;'), true);
+        assert.equal(await element(toggle, "return el.getAttribute('aria-expanded');"), 'true');
+        const size = await element(`${menu}.querySelector('summary')`, 'return parseFloat(getComputedStyle(el).fontSize);');
+        assert.ok(size <= 20, `Menu text is too large at ${width}px`);
+        await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: 2, y: 200, button: 'left', clickCount: 1 });
+        await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 2, y: 200, button: 'left', clickCount: 1 });
+        assert.equal(await element(toggle, "return el.getAttribute('aria-expanded');"), 'false');
+        assert.equal(await element(menu, 'return el.open;'), false);
+        await click(toggle);
+        await key('Escape', 'Escape', 27);
+        assert.equal(await element(toggle, "return el.getAttribute('aria-expanded');"), 'false');
+        assert.equal(await evaluate(`document.activeElement === ${toggle}`), true);
+      }
+      await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     });
 
     await t.test('package cards select and reflect the calculator choice', async () => {
