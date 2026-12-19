@@ -11,14 +11,7 @@
   h3 { font: 500 28px/1.2 $serif; }
   a, button, input, textarea, select, summary { &:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; } }
 }
-.hero, .section, .overview, .closing { padding-left: max(6%, calc((100% - 1320px) / 2)); padding-right: max(6%, calc((100% - 1320px) / 2)); }
-.hero {
-  padding-top: clamp(150px, 16vw, 220px);
-  padding-bottom: clamp(80px, 10vw, 140px);
-  background: linear-gradient(110deg, $ivory, #eee9e1);
-  h1 { font: 400 clamp(44px, 6vw, 86px)/1.03 $serif; max-width: 14ch; letter-spacing: -.025em; margin-bottom: 28px; }
-  > p:not(.eyebrow) { max-width: 58ch; margin-bottom: 32px; }
-}
+.section, .overview, .closing { padding-left: max(6%, calc((100% - 1320px) / 2)); padding-right: max(6%, calc((100% - 1320px) / 2)); }
 .eyebrow { color: $bordeaux; font: 600 12px/1.5 $sans; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 18px; }
 .primary, .secondary {
   @include pill-control;
@@ -29,10 +22,10 @@
 .secondary { color: $bordeaux; background: transparent; border: 1px solid $bordeaux; &:hover { background: #eee9e1; } }
 .reset { margin-top: $space-sm; }
 .overview {
-  padding-top: $space-xl; padding-bottom: $space-xl;
+  padding-top: clamp(140px, 12vw, 190px); padding-bottom: $space-xl;
   display: grid; grid-template-columns: 1fr 2fr; gap: $space-xl;
   border-bottom: 1px solid #d6c6c2;
-  h2 { font-size: clamp(28px, 2.8vw, 38px); }
+  h1 { font: 500 clamp(28px, 2.8vw, 38px)/1.13 $serif; max-width: 22ch; margin-bottom: $space-md; }
   ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: $space-md; list-style: none; margin: 0; padding: 0; }
   strong, span { display: block; }
   strong { color: $bordeaux; margin-bottom: 8px; }
@@ -142,8 +135,17 @@
   .packageGrid, .careGrid, .industryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .hero { padding-top: 145px; }
   .overview ul, .packageGrid, .careGrid, .industryGrid, .radioGrid, .extraGrid, .serviceList { grid-template-columns: 1fr; }
   .card { padding: 22px; }
   .section { scroll-margin-top: 12px; }
 }
+
+.overview { background: $white; }
+.card, .summary { box-shadow: none; }
+.card h3 { font-size: clamp(1.35rem, 1.7vw, 1.75rem); font-weight: 600; }
+.calculator { gap: clamp(24px, 3vw, 44px); }
+.controls { gap: 28px; }
+.controls fieldset { padding: clamp(20px, 2.5vw, 30px); border: 1px solid $card-border; border-radius: 20px; background: $white; }
+.controls legend { padding-inline: 8px; font-size: 1.25rem; font-weight: 600; }
+.choice:has(input:checked) { border-color: $bordeaux-accent; background: #f9eeef; }
+.choice input { accent-color: $bordeaux-accent; }

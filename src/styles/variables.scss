@@ -21,7 +21,7 @@ $space-md: 24px;
 $space-lg: 32px;
 $space-xl: 48px;
 $space-section: clamp(64px, 7vw, 96px);
-$page-gutter: clamp(24px, 6vw, 96px);
+$page-gutter: max(clamp(24px, 5vw, 80px), calc((100% - 1320px) / 2));
 $text-muted: #534447;
 @mixin pill-control {
   min-height: 48px;

@@ -1,126 +1,120 @@
 @use '../../styles/variables' as *;
-.hero { position: relative; isolation: isolate; min-height: 720px; height: max(720px, 56.25vw); overflow: hidden; color: $bordeaux; background: $ivory; }
-.portrait { position: absolute; inset: 0 15% 0 auto; width: min(48%, max(480px, 37.5vw)); z-index: -2;  img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; -webkit-mask: url("/images/anna-laptop-mask-alpha.png") center bottom / contain no-repeat; mask: url("/images/anna-laptop-mask-alpha.png") center bottom / contain no-repeat; mask-mode: alpha; } }
-.curve { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; pointer-events: none; fill: none; stroke: $bordeaux-accent; stroke-width: 1.2; path { vector-effect: non-scaling-stroke; } }
-.copy { position: relative; padding: clamp(145px, 11.7vw, 225px) 5.6% 90px; width: 52%; }
-.eyebrow { font: 500 clamp(10px, .95vw, 16px)/1.5 $sans; letter-spacing: .48em; margin-bottom: 14px; }
-.copy h1 { font: 400 clamp(76px, 8.15vw, 150px)/1 $sans; letter-spacing: -.015em; margin: 0; span { display: block; } span + span { margin-top: .06em; } }
-.headline { display: flex; align-items: center; gap: 1.3vw; margin-top: 30px; font: 500 clamp(15px, 1.4vw, 24px)/1.05 $serif; color: #493e34; }
-.service { display: flex; align-items: center; gap: 1vw; white-space: nowrap; svg { width: 2.5vw; min-width: 24px; height: 2.5vw; min-height: 24px; fill: none; stroke: $bordeaux-accent; stroke-width: 1.7; } }
-.separator { font-size: 0; width: 1px; min-width: 1px; height: 30px; background: #946b60; }
-.description { margin-top: 27px; font: 400 #{$text-body}/1.55 $sans; color: #51463f; strong { font-weight: 600; } }
-.actions { display: grid; grid-template-columns: 1.18fr 1fr; gap: 15px; margin-top: 22px; max-width: 490px; }
-.servicesLink, .projectLink { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 48px; padding: 10px 16px; border: 1px solid $bordeaux-accent; border-radius: 999px; white-space: normal; font: 500 #{$text-control}/1.3 $serif; transition: background .2s; }
-.servicesLink { background: $bordeaux-accent; color: $white; &:hover { background: $accent-hover; } }
-.projectLink { color: $bordeaux; &:hover { background: #ffffff50; } }
-.arrow { font-family: Arial, sans-serif; font-size: .9em; }
-.aiCredit { position: absolute; bottom: 12px; left: 5.6%; font: 400 8px/1.4 $sans; letter-spacing: .06em; color: #725b52; }
-@media (min-width: 761px) and (max-width: 1050px) {
-  .copy { width: 57%; padding-inline: 5%; }
-  .portrait { left: auto; right: 0; width: 48%; }
-  .copy h1 { font-size: 9vw; }
-  .headline { gap: 10px; font-size: 15px; }
-  .service { gap: 7px; }
-  .description { font-size: 16px; }
-  .desktopBreak { display: none; }
-  .actions { gap: 10px; }
-  .servicesLink, .projectLink { padding-inline: 10px; gap: 8px; font-size: $text-control; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  min-height: 700px;
+  padding: 150px $page-gutter 60px;
+  overflow: hidden;
+  background: $ivory;
+  color: $bordeaux;
 }
-@media (max-width: 760px) {
-  .hero { height: auto; min-height: 0; display: flex; flex-direction: column; background: $ivory; }
-  .copy { width: 100%; padding: 105px 6% 22px; }
-  .eyebrow { font-size: 9px; letter-spacing: .4em; margin-bottom: 17px; }
-  .copy h1 { font-size: clamp(66px, 18vw, 125px); line-height: 1; }
-  .headline { margin-top: 24px; justify-content: space-between; gap: 9px; font-size: clamp(14px, 3.5vw, 18px); }
-  .service { gap: 6px; svg { width: 22px; height: 22px; min-width: 22px; min-height: 22px; } }
-  .separator { height: 26px; }
-  .description { margin-top: 22px; font-size: 16px; line-height: 1.6; max-width: 48ch; }
-  .desktopBreak { display: none; }
-  .actions { width: 100%; max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .servicesLink, .projectLink { font-size: $text-control; padding: 10px 6px; gap: 8px; }
-  .arrow { display: none; }
-  .portrait { order: 1; position: relative; inset: auto; width: 100%; height: auto; margin-top: 0; z-index: -1;  img { height: auto; width: 100%; object-fit: contain; object-position: center; } }
-  .curve { display: none; }
-  .aiCredit { left: 6%; bottom: 10px; color: #3e3230; background: #f3e8dcd9; padding: 3px 6px; }
+.copy { grid-column: 1; grid-row: 1; position: relative; max-width: 650px; }
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: $text-muted;
+  font: 600 .8125rem/1.5 $sans;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
-@media (max-width: 360px) { .service svg { display: none; } }
-
-// The photograph remains untouched; a separate alpha mask hides only its backdrop.
-.hero::before { display: none; }
-
-@media (max-width: 760px) { .hero::before { top: 55%; width: 4%; } }
-
-.servicesLink, .projectLink { @include pill-control; font-family: $sans; font-size: 18px; min-height: 56px; }
-@media (max-width: 760px) { .servicesLink, .projectLink { padding-inline: 8px; } }
-@media (max-width: 420px) {
-  .headline { align-items: flex-start; gap: 6px; }
-  .service { flex-direction: column; text-align: center; white-space: normal; line-height: 1.25; }
-  .separator { align-self: center; }
+.copy h1 {
+  max-width: 12ch;
+  font: 600 clamp(2.75rem, 4.8vw, 4.75rem)/1.08 $sans;
+  letter-spacing: -.045em;
 }
-@media (min-width: 761px) and (max-width: 1050px) {
-  .servicesLink, .projectLink { padding-inline: 8px; }
-  .arrow { display: none; }
+.description { @include reading-text; max-width: 50ch; margin-top: 26px; color: #51463f; }
+.description strong { font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.servicesLink, .projectLink {
+  @include pill-control;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 54px;
+  padding: 14px 22px;
+  font: 600 1rem/1.4 $sans;
 }
-
-@media (max-width: 1050px) { .servicesLink, .projectLink { font-size: 17px; } }
-@media (min-width: 1051px) {
-  .actions { max-width: 560px; }
-  .servicesLink, .projectLink { padding-inline: 12px; gap: 12px; }
-}
-
-// Mobile-only navigation and composition. Original portrait and mask remain intact.
-
-@media (max-width: 760px) {
-  .copy { padding: 118px 6% 0; }
-  .eyebrow { display: none; }
-  .copy h1 { font-size: clamp(60px, 18vw, 110px); line-height: .98; }
-  .description { margin-top: 20px; line-height: 1.55; }
-  .actions { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 20px; max-width: 340px; }
-  .servicesLink, .projectLink { min-height: 50px; padding: 12px 18px; font-size: 16px; gap: 16px; }
-  .arrow { display: inline; }
-  .portrait {
-    width: 88%;
-    margin: -16px 0 0 auto;
-    img { height: auto; aspect-ratio: 853 / 1280; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-position: center; mask-position: center; }
+.servicesLink { background: $bordeaux; border: 1px solid $bordeaux; color: $white; &:hover { background: $bordeaux-hover; } }
+.projectLink { background: $white; border: 1px solid $card-border; color: $bordeaux; &:hover { border-color: $bordeaux; } }
+.heroNote { margin-top: 24px; color: $text-muted; font: 500 .875rem/1.6 $sans; }
+.heroNote::before { content: '✓'; margin-right: 10px; color: $bordeaux-accent; }
+.arrow { font-size: 1.1em; }
+.portrait {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: end;
+  min-width: 0;
+  min-height: 490px;
+  max-height: 660px;
+  border-radius: 36px;
+  background: #e9e4dc;
+  overflow: hidden;
+  img {
+    width: 100%;
+    height: 100%;
+    max-height: 660px;
+    object-fit: contain;
+    object-position: center bottom;
+    -webkit-mask: url("/images/anna-laptop-mask-alpha.png") center bottom / contain no-repeat;
+    mask: url("/images/anna-laptop-mask-alpha.png") center bottom / contain no-repeat;
+    mask-mode: alpha;
   }
-  .hero::before { display: none; }
 }
-
-@media (max-width: 600px) {
-  .eyebrow { margin-bottom: $space-sm; }
-  .copy h1 { font-size: clamp(58px, 17vw, 94px); }
-  .description { margin-top: $space-md; font-size: 15px; line-height: 1.55; }
-  .actions { margin-top: $space-md; gap: $space-sm; max-width: none; }
-  .servicesLink, .projectLink { min-height: 48px; padding-block: 10px; }
-  .portrait { width: 72%; max-width: 310px; margin-top: 0; }
-}
-
-// The benefit-led headline uses the existing display typeface and composition.
-.copy h1 { font-size: clamp(36px, 3.8vw, 58px); line-height: 1.12; overflow-wrap: break-word; }
-@media (max-width: 760px) { .copy h1 { font-size: clamp(34px, 8.5vw, 52px); } }
-
-// Consistent reading rhythm, including narrow screens.
-.description { @include reading-text; max-width: 48ch; }
-.eyebrow { font-size: .875rem; letter-spacing: .16em; }
+.curve { display: none; }
 
 .paths {
-  width: min(88%, 1260px);
-  margin: $space-section auto 0;
+  padding: 0 $page-gutter $space-section;
   color: $bordeaux;
-  h2 { font: 500 #{$text-section}/1.1 $serif; margin: 0 0 $space-md; }
-  div { display: grid; grid-template-columns: repeat(3, 1fr); gap: $space-sm; }
+  h2 { font: 600 #{$text-section}/1.15 $sans; margin: 0 0 $space-md; }
+  > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: path; }
   a {
-    display: flex; flex-direction: column; justify-content: space-between;
-    gap: $space-md; padding: clamp(20px, 2vw, 36px);
-    background: $white; border: 1px solid $card-border; border-radius: 20px;
-    color: inherit; font: 500 clamp(24px, 2vw, 32px)/1.12 $serif;
-    transition: border-color .2s, background-color .2s;
-    &:hover, &:focus-visible { border-color: $bordeaux; background: #fff; }
+    @include public-card;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 200px;
+    padding: clamp(22px, 2.4vw, 32px);
+    font: 600 clamp(1.25rem, 1.8vw, 1.6rem)/1.25 $sans;
+    transition: border-color .2s, transform .2s;
+    &::before { counter-increment: path; content: '0' counter(path); margin-bottom: 24px; color: $bordeaux-accent; font: 600 .8125rem/1.4 $sans; }
+    &:hover { border-color: $bordeaux; transform: translateY(-3px); }
     &:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
   }
-  small { font: 500 #{$text-small}/1.5 $sans; }
-  @media (max-width: 800px) {
-    div { grid-template-columns: 1fr; }
-    a { gap: $space-sm; }
-  }
+  small { margin-top: auto; padding-top: 20px; color: $text-muted; font: 500 .875rem/1.5 $sans; }
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 24px; }
+  .portrait { min-height: 390px; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; min-height: 0; padding-top: 125px; padding-bottom: 40px; }
+  .copy, .portrait { grid-column: 1; grid-row: auto; }
+  .copy { order: 0; }
+  .portrait { order: 1; width: 100%; min-height: 0; height: clamp(300px, 88vw, 460px); border-radius: 24px; }
+  .portrait img { height: 100%; }
+  .copy h1 { font-size: clamp(2.35rem, 8.5vw, 3.5rem); }
+  .eyebrow { margin-bottom: 18px; }
+  .description { margin-top: 20px; }
+  .actions { margin-top: 24px; }
+  .paths { padding-bottom: $space-xl; }
+  .paths > div { grid-template-columns: 1fr; }
+  .paths a { min-height: 0; }
+  .paths a::before { margin-bottom: 16px; }
+}
+@media (max-width: 420px) {
+  .actions { flex-direction: column; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paths a { transition: none; }
+  .paths a:hover { transform: none; }
 }

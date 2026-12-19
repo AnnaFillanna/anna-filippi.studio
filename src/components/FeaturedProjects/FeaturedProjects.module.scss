@@ -110,3 +110,24 @@
 .copy { padding: 24px; }
 
 .grid .ratingDisclosure { margin: 0 24px 12px; }
+
+.section { background: $white; }
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  h2 { margin: 0; font-weight: 600; }
+  p { color: $text-muted; }
+}
+.grid { gap: 20px; }
+.grid > li { overflow: hidden; box-shadow: none; }
+.image { aspect-ratio: 16 / 10; background: #e9e4dc; }
+.deviceScene { inset: 8% 5% 13%; }
+.copy { padding: clamp(24px, 2.5vw, 36px); }
+.badge { left: 18px; bottom: 18px; border-radius: 999px; padding: 6px 12px; }
+@media (min-width: 1101px) { .grid > li { flex-basis: 58%; } }
+@media (max-width: 600px) {
+  .heading { display: block; p { margin-top: 12px; } }
+  .image { aspect-ratio: 8 / 6; }
+}

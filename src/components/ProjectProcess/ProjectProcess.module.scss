@@ -81,3 +81,7 @@
 // Consistent reading rhythm, including narrow screens.
 .step p { @include reading-text; }
 .eyebrow { font-size: .875rem; }
+
+.process { background: $white; }
+.process h2 { font-weight: 600; }
+.step h3 { font-weight: 600; }

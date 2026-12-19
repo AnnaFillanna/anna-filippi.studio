@@ -20,7 +20,7 @@ export default function Hero() {
     >
       <div className={styles.portrait}>
         <img
-          {...imageProps("/images/anna-laptop-original.jpg", "(max-width: 600px) min(72vw, 310px), (max-width: 760px) 88vw, max(480px, 37.5vw)")}
+          {...imageProps("/images/anna-laptop-original.jpg", "(max-width: 760px) 90vw, 45vw")}
           alt="Anna Filippi im schwarzen Blazer mit einem Laptop."
           fetchPriority="high"
         decoding="async" />
@@ -28,7 +28,7 @@ export default function Hero() {
       <svg className={styles.curve} viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 515 C70 700 290 665 455 730 M1000 460 C1080 365 1160 325 1300 290" /></svg>
       <div className={styles.copy}>
         <motion.p {...intro(0.1)} className={styles.eyebrow}>
-          ANNA FILIPPI STUDIO
+          Webdesign · Entwicklung · E-Commerce
         </motion.p>
         <div className={styles.titleGroup}>
         <motion.h1 id="hero-title"
@@ -46,6 +46,7 @@ export default function Hero() {
           <a href="/kontakt" className={styles.servicesLink}>Projekt besprechen<span className={styles.arrow} aria-hidden="true">→</span></a>
           <a href="/preise#rechner" className={styles.projectLink}>Preis berechnen<span className={styles.arrow} aria-hidden="true">→</span></a>
         </motion.div>
+        <motion.p {...intro(0.7)} className={styles.heroNote}>Persönlich begleitet. Individuell für dein Business.</motion.p>
       </div>
     </section>
     <nav className={styles.paths} aria-labelledby="paths-title">

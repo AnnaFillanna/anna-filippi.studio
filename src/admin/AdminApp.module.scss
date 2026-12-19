@@ -655,3 +655,5 @@ $white: #FAF7F2;
     transition: none;
   }
 }
+
+.loginCard, .emptyPanel, .metricCard, .integrationCard { @include card-surface; }

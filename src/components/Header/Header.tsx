@@ -91,6 +91,7 @@ export default function Header() {
         <a href="/insights" onClick={closeMenu}>Insights</a>
         <a href="/kontakt" onClick={closeMenu}>Kontakt</a>
       </nav>
+      <a className={styles.inquiry} href="/kontakt">Projekt besprechen <span aria-hidden="true">↗</span></a>
     </header>
   );
 }

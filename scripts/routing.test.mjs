@@ -25,7 +25,7 @@ const examples = [
   ['/ueber-mich', 'Über mich', 'Hallo, ich bin Anna.'],
   ['/projekte', 'Ideen, die', 'Dana Tattoo Studio'],
   ['/insights', 'Wissen &amp; Insights', 'Digitale Lösungen verstehen.'],
-  ['/preise', 'Professionelle Websites mit transparenten Preisen.', 'Was kostet deine Website?'],
+  ['/preise', 'Preise: Klar geplant. Persönlich umgesetzt.', 'Was kostet deine Website?'],
 ];
 for (const [path, heading, content] of examples) {
   test(`${path}: prerendered content, metadata and internal links`, async () => {
@@ -50,6 +50,14 @@ for (const [path, heading, content] of examples) {
     JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
   });
 }
+
+test('pricing starts with the overview rather than the removed introduction', async () => {
+  const html = await readFile('dist/preise/index.html', 'utf8');
+  assert.match(html, /<h1[^>]*id="preise-title"[^>]*>Preise: Klar geplant\. Persönlich umgesetzt\.<\/h1>/);
+  assert.ok(html.includes('Auf einen Blick'));
+  assert.ok(!html.includes('Professionelle Websites mit transparenten Preisen.'));
+  assert.ok(!html.includes('Pakete entdecken'));
+});
 
 test('legacy hashes migrate with query strings intact', async () => {
   for (const hash of ['#projekte', '#fotografie', '#kontakt', '#ueber-mich', '#leistungen', '#inhalt']) {

@@ -54,15 +54,8 @@ export default function Pricing({ draft, setDraft, onRequest }: {
 
   return (
     <div className={styles.page}>
-      <section className={styles.hero} aria-labelledby="preise-title">
-        <p className={styles.eyebrow}>Webdesign · transparent & persönlich</p>
-        <h1 id="preise-title" tabIndex={-1}>Professionelle Websites mit transparenten Preisen.</h1>
-        <p>Von der ersten Idee bis zum individuellen Auftritt: Finde den passenden Rahmen für dein Projekt und stelle dir deine unverbindliche Kostenschätzung zusammen.</p>
-        <a className={styles.primary} href="#pakete">Pakete entdecken</a>
-      </section>
-
-      <section className={styles.overview} aria-labelledby="overview-title">
-        <div><p className={styles.eyebrow}>Auf einen Blick</p><h2 id="overview-title">Klar geplant. Persönlich umgesetzt.</h2></div>
+      <section className={styles.overview} aria-labelledby="preise-title">
+        <div><p className={styles.eyebrow}>Auf einen Blick</p><h1 id="preise-title" tabIndex={-1}>Preise: Klar geplant. Persönlich umgesetzt.</h1></div>
         <ul>
           <li><strong>Fünf Website-Pakete</strong><span>Vom kompakten Einstieg bis zum individuellen Projekt.</span></li>
           <li><strong>Transparente Kalkulation</strong><span>Einmalige Leistungen und monatliche Betreuung getrennt dargestellt.</span></li>
