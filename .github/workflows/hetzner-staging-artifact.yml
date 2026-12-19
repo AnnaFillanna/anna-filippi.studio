@@ -45,11 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p release/public release/server
-          if [[ "$GITHUB_REF" == refs/heads/migration/hetzner-node ]]; then
-            python3 deploy/hetzner/staging/package-public.py
-          else
-            cp -R dist/. release/public/
-          fi
+          python3 deploy/hetzner/staging/package-public.py
           cp -R dist-server/. release/server/
           printf '%s\n' "$GITHUB_SHA" > release/COMMIT
           printf 'staging-local-supabase-redis\n' > release/TARGET
