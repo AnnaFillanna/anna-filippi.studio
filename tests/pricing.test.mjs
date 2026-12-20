@@ -73,3 +73,21 @@ test('invalid page quantities cannot silently become a price', () => {
     assert.throws(() => calculate(selection({ additionalPages: count })), RangeError);
   }
 });
+
+test('Anfrage trennt Einzelpreise, Betreuung und einmalige Bruttosumme', () => {
+  const lines = selectionSummary(selection({
+    packageId: 'start', extraIds: ['logo', 'texts'], additionalPages: 2, maintenanceId: 'basic',
+  })).replaceAll('\u00a0', ' ').split('\n');
+  for (const line of [
+    'Website-Paket: Start – 449,00 €',
+    'Zusätzliche Inhaltsseiten: 2 × 80,00 € = 160,00 €',
+    'Logo-Design – 135,00 €',
+    'Website-Texte – ab 100,00 €',
+    'Monatlich brutto – 34,51 €',
+  ]) assert.ok(lines.includes(line), line);
+  assert.deepEqual(lines.slice(-3), [
+    'Summe netto – ab 844,00 €',
+    'MwSt. (19 %) – ab 160,36 €',
+    'Gesamt inkl. MwSt. – ab 1.004,36 €',
+  ]);
+});

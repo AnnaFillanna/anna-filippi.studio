@@ -215,17 +215,36 @@ export function calculate(selection: Selection) {
 export function selectionSummary(selection: Selection): string {
   const result = calculate(selection);
   const prefix = result.from ? 'ab ' : '';
-  const monthly = result.monthlyNet !== undefined && result.monthlyTax !== undefined
-    ? `${formatMoney(result.monthlyNet)} netto, ${formatMoney(result.monthlyTax)} MwSt., ${formatMoney(result.monthlyNet + result.monthlyTax)} brutto pro Monat`
-    : (result.maintenance ? 'Auf Anfrage' : 'Keine Betreuung gewählt');
-  return [
+  const pages = selection.additionalPages;
+  const lines = [
     'Unverbindliche Website-Kostenschätzung',
-    `Website-Paket: ${result.selectedPackage.name}`,
-    `Zusatzleistungen: ${result.chosen.map(extra => extra.label).join(', ') || 'Keine'}`,
-    `Zusätzliche Unterseiten: ${selection.additionalPages}`,
-    `Wartung: ${result.maintenance?.name ?? 'Keine'}`,
-    `Einmalig: ${prefix}${formatMoney(result.netCents)} netto, ${prefix}${formatMoney(result.taxCents)} MwSt., ${prefix}${formatMoney(result.grossCents)} brutto`,
-    `Monatlich: ${monthly}`,
-    `Individuell zu kalkulieren: ${result.individual.join('; ') || 'Keine'}`,
-  ].join('\n');
+    '',
+    'Einmalige Leistungen (netto)',
+    `Website-Paket: ${result.selectedPackage.name} – ${formatPrice(result.selectedPackage.price)}`,
+  ];
+  if (pages) {
+    const unit = extraPagePrice.netCents;
+    lines.push(`Zusätzliche Inhaltsseiten: ${pages} × ${formatMoney(unit)} = ${formatMoney(pages * unit)}`);
+  }
+  for (const { label, price } of result.chosen) {
+    if (price.kind === 'fixed' || price.kind === 'from') {
+      lines.push(`${label} – ${formatPrice(price)}`);
+    }
+  }
+  if (result.individual.length) {
+    lines.push('', 'Separat zu kalkulieren (nicht im Gesamtpreis enthalten)', ...result.individual);
+  }
+  if (result.monthlyNet !== undefined && result.monthlyTax !== undefined) {
+    lines.push('', 'Monatliche Betreuung',
+      `${result.maintenance?.name} – ${formatMoney(result.monthlyNet)} netto`,
+      `MwSt. (${VAT_PERCENT} %) – ${formatMoney(result.monthlyTax)}`,
+      `Monatlich brutto – ${formatMoney(result.monthlyNet + result.monthlyTax)}`);
+  } else if (!result.maintenance) {
+    lines.push('', 'Monatliche Betreuung: keine');
+  }
+  lines.push('', 'Einmalige Gesamtkosten',
+    `Summe netto – ${prefix}${formatMoney(result.netCents)}`,
+    `MwSt. (${VAT_PERCENT} %) – ${prefix}${formatMoney(result.taxCents)}`,
+    `Gesamt inkl. MwSt. – ${prefix}${formatMoney(result.grossCents)}`);
+  return lines.join('\n');
 }
