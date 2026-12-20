@@ -1,22 +1,20 @@
-# Anna Filippi — Digital Atelier
+# Anna Filippi Studio
 
-Mein digitales Studio für Webdesign und Webentwicklung, Software, E-Commerce, SEO, KI-Lösungen und digitale Marktanalysen. Die Website verbindet Kundenprojekte, interaktive Demos und redaktionelle Inhalte mit einem Kontaktformular für Projektanfragen.
+**Webdesign, Entwicklung und digitale Ideen – persönlich und individuell.**
 
-**[Website ansehen](https://annafilippi.studio/)**
+Ich bin Anna Filippi und unterstütze Selbstständige und Unternehmen dabei, ihren digitalen Auftritt und ihre Prozesse weiterzuentwickeln. Diese Website stellt meine Leistungen und Projekte vor und bietet Raum für Wissen, Inspiration und neue Projektideen.
 
-<p align="center">
-  <img src="docs/screenshots/desktop.png" alt="Anna Filippi Studio – Desktop-Ansicht" width="72%" />
-  &nbsp;
-  <img src="docs/screenshots/mobile.png" alt="Anna Filippi Studio – mobile Ansicht" width="23%" />
-</p>
+**[Website entdecken](https://annafilippi.studio/)** · [Projekte](https://annafilippi.studio/projekte) · [Preise](https://annafilippi.studio/preise) · [Kontakt](https://annafilippi.studio/kontakt)
 
-## Funktionen
+## Was dich erwartet
 
-- Eigene Seiten für Webentwicklung, Software, Projekte, Über mich und Kontakt
-- Projektpräsentationen und interaktive Buchungsdemo
-- Kontaktformular mit serverseitiger Prüfung und Schutz vor mehrfacher Übermittlung
-- Projektbewertungen mit gemeinsamem Zustand für wiederholte Projektkarten
-- Responsive Navigation, Tastaturbedienung und Reduced-Motion-Unterstützung
+- **Leistungen:** Webdesign und Websites, Software und Web-Apps, E-Commerce, SEO/AEO/GEO, KI-Integration, Automatisierung und digitale Marktanalyse.
+- **Projekte:** Einblicke in Kundenprojekte, eigene Produkte und interaktive Demos.
+- **Preise:** Website-Pakete und Zusatzleistungen vergleichen und mit dem Kalkulator eine unverbindliche Kostenschätzung erstellen.
+- **[Wissen & Insights](https://annafilippi.studio/insights):** Artikel rund um Webdesign, Sichtbarkeit und digitale Themen.
+- **[Über mich](https://annafilippi.studio/ueber-mich) & Kontakt:** Mehr über meinen Weg erfahren und eine Projektidee besprechen.
+
+Das responsive Design ist für Smartphone, Tablet und Desktop gestaltet und unterstützt Tastaturbedienung sowie reduzierte Animationen.
 
 ## Technische Entscheidungen
 
@@ -44,11 +42,12 @@ Die Oberfläche läuft lokal ohne Produktionszugänge. Kontaktversand, Bewertung
 ## Prüfungen
 
 ```bash
+npm run typecheck
 npm run lint
 npm test
 ```
 
-`npm test` erstellt zuerst den TypeScript- und Produktionsbuild und führt anschließend alle vorhandenen Tests aus. Geprüft werden unter anderem gerenderte Routen, Kontaktverarbeitung, Fehlerfälle und Bewertungen. API-Tests verwenden simulierte Dienste. GitHub Actions führt die Prüfungen bei Änderungen an `main` und Pull Requests aus.
+`npm test` erstellt zuerst den TypeScript- und Produktionsbuild und führt anschließend die Node-Test-Suite aus. Geprüft werden unter anderem gerenderte Routen, Kontaktverarbeitung, Fehlerfälle und Bewertungen. API-Tests verwenden simulierte Dienste.
 
 Die browserbasierte Datenschutz- und Bedienungsprüfung der Preisseite benötigt lokal installiertes Chrome. Nach dem Build ausführen:
 
