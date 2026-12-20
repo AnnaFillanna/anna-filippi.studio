@@ -231,14 +231,22 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
       await key('End', 'End', 35);
       await key('Backspace', 'Backspace', 8);
       await send('Input.insertText', { text: '2' });
-      await enterText("document.querySelector('#rechner textarea')", sentinel);
+      assert.equal(await evaluate("document.querySelector('#rechner textarea') === null"), true);
       await click("document.querySelector('fieldset button')");
       assert.equal(await evaluate("document.querySelectorAll('input[name=website-package]:checked, input[name=package-card]:checked').length"), 0);
-      assert.equal(await element(labelInput('Logo-Design'), 'return el.checked && el.matches(\":disabled\");'), true);
-      assert.equal(await element(labelInput('SEO-Optimierung'), 'return el.checked && el.matches(\":disabled\");'), true);
+      assert.equal(await element(labelInput('Logo-Design'), 'return el.checked && !el.matches(\":disabled\");'), true);
+      assert.equal(await element(labelInput('SEO-Optimierung'), 'return el.checked && !el.matches(\":disabled\");'), true);
       assert.equal(await element(labelInput('Plus49'), 'return el.checked;'), true);
       assert.equal(await element(pages, 'return el.value;'), '2');
-      assert.equal(await element("document.querySelector('#rechner textarea')", 'return el.value;'), sentinel);
+      assert.equal(await evaluate("document.querySelector('#rechner textarea') === null"), true);
+      await click(labelInput('Logo-Design'));
+      assert.equal(await element(labelInput('Logo-Design'), 'return el.checked;'), false);
+      await click(labelInput('Logo-Design'));
+      await click(pages);
+      await send('Input.insertText', { text: '4' });
+      assert.equal(await element(pages, 'return el.value;'), '4');
+      await click(pages);
+      await send('Input.insertText', { text: '2' });
       assert.match(await evaluate("document.querySelector('aside').innerText"), /Kein Website-Paket ausgewählt/);
       assert.equal(await evaluate("!!document.querySelector('aside h4')"), false);
       assert.equal(await evaluate("!!Array.from(document.querySelectorAll('button')).find(el => el.textContent.includes('Unverbindliches Angebot anfragen'))"), false);
@@ -256,7 +264,7 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
       let found = false;
       for (let attempt = 0; attempt < 80; attempt++) {
         await key('Tab', 'Tab', 9);
-        if (await evaluate("document.activeElement?.textContent.trim() === 'Im Rechner auswählen'")) { found = true; break; }
+        if (await evaluate("document.activeElement?.textContent.trim() === 'Paket wählen'")) { found = true; break; }
       }
       assert.ok(found);
       await key('Enter', 'Enter', 13);
@@ -296,15 +304,18 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
       await key('End', 'End', 35);
       await key('Backspace', 'Backspace', 8);
       await send('Input.insertText', { text: '2' });
-      await enterText("document.querySelector('#rechner textarea')", sentinel);
+      assert.equal(await evaluate("document.querySelector('#rechner textarea') === null"), true);
       assert.match(await element(status, 'return el.textContent;'), /1\.368,50/);
       assert.match(await element(status, 'return el.textContent;'), /58,31/);
       await requestQuote();
+      assert.equal(await evaluate("document.querySelectorAll('form select').length"), 0);
+      assert.match(await evaluate("document.querySelector('textarea[name=message]').value"), /Website-Paket/);
+      await enterText("document.querySelector('textarea[name=message]')", sentinel);
       assert.match(await evaluate("document.querySelector('textarea[name=message]').value"), new RegExp(sentinel));
       assert.equal(submissions, 0);
       await noBrowserStorage();
       await back();
-      assert.equal(await element("document.querySelector('#rechner textarea')", 'return el.value;'), sentinel);
+      assert.equal(await evaluate("document.querySelector('#rechner textarea') === null"), true);
       assert.equal(await element(labelInput('Website-Texte'), 'return el.checked;'), true);
       await requestQuote();
       await send('Page.reload');
@@ -317,8 +328,9 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
 
     await t.test('successful local test submission clears transferred data', async () => {
       await navigate('/preise');
-      await enterText("document.querySelector('#rechner textarea')", sentinel);
+      assert.equal(await evaluate("document.querySelector('#rechner textarea') === null"), true);
       await requestQuote();
+      await enterText("document.querySelector('textarea[name=message]')", sentinel);
       await enterText("document.querySelector('input[name=name]')", 'Testperson');
       await enterText("document.querySelector('input[name=email]')", 'test@example.invalid');
       rejectSubmission = true;
@@ -334,7 +346,7 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
       assert.equal(await evaluate("document.querySelector('textarea[name=message]').value"), '');
       await noBrowserStorage();
       await back();
-      assert.equal(await element("document.querySelector('#rechner textarea')", 'return el.value;'), '');
+      assert.equal(await evaluate("document.querySelector('#rechner textarea') === null"), true);
       await navigate('/kontakt');
       await send('Page.reload');
       await waitFor("document.readyState === 'complete' && !!document.querySelector('textarea[name=message]')");

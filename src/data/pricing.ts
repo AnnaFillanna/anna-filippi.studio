@@ -151,8 +151,8 @@ export function formatPrice(price: Price, gross = false): string {
   return `${price.kind === 'from' ? 'ab ' : ''}${formatMoney(amount)}${price.kind === 'hourly' ? ' / Std.' : ''}`;
 }
 
-export function extraAvailability(extra: Extra, selectedPackage: WebsitePackage, selected: ExtraId[]): string | null {
-  if (extra.includedFeatures?.some(feature => selectedPackage.features[feature] === 'Ja')) {
+export function extraAvailability(extra: Extra, selectedPackage: WebsitePackage | undefined, selected: ExtraId[]): string | null {
+  if (selectedPackage && extra.includedFeatures?.some(feature => selectedPackage.features[feature] === 'Ja')) {
     return extra.includedFeatures.length > 1
       ? 'Ein Bestandteil ist bereits im Paket enthalten.'
       : 'Bereits im Paket enthalten.';

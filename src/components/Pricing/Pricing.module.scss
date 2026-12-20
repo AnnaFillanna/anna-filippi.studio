@@ -56,7 +56,7 @@
 @media (hover: hover) { .packageGrid .card:hover { border-color: $bordeaux-accent; box-shadow: 0 8px 26px rgba($bordeaux-accent, .14); } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 .badge { align-self: flex-start; background: $bordeaux-accent; color: $white; padding: 4px 10px; border-radius: 999px; font-size: 12px; margin-bottom: 16px; }
-.cardPrice { color: $bordeaux; font: 600 24px/1.25 $sans; small { display: block; font-size: 13px; font-weight: 400; } }
+.cardPrice { color: $bordeaux; font: 600 24px/1.25 $sans; small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; } }
 .netPrice { color: $text-muted; font-size: 14px; }
 .tableScroll {
   overflow-x: auto; border: 1px solid $card-border; background: #fff;
@@ -67,7 +67,7 @@
   thead th { background: #f0ece5; color: $bordeaux; }
   tbody th { min-width: 190px; font-weight: 600; }
 }
-.notes { max-width: 90ch; color: $text-muted; font-size: 14px; margin-top: $space-md; }
+.page .notes { max-width: 90ch; color: $text-muted; font-size: 14px; margin-top: $space-before-note; }
 .calculator { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, .7fr); gap: 28px; align-items: start; }
 .controls {
   display: grid; gap: $space-lg;
@@ -82,7 +82,7 @@
   &:has(input:disabled) { background: #f2efec; cursor: not-allowed; }
   input { flex: 0 0 auto; width: 19px; height: 19px; margin: 4px 0 0; accent-color: $bordeaux; }
   span, small, strong { display: block; min-width: 0; }
-  small { font-size: 13px; color: $text-muted; }
+  small { margin-top: 6px; font-size: 13px; color: $text-muted; }
 }
 .numberLabel, .requirements {
   display: grid; gap: 8px; font-weight: 600; color: $bordeaux; margin-bottom: 16px;
@@ -107,7 +107,7 @@
   span { color: $text-muted; font-size: 14px; }
 }
 .individual, .disclaimer { font-size: 13px; line-height: 1.6; }
-.disclaimer { color: $text-muted; margin: 20px 0 0; }
+.summary .disclaimer { color: $text-muted; margin: $space-before-note 0 0; }
 .serviceList {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px;
   > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid $card-border; }
@@ -124,7 +124,7 @@
   summary { color: $bordeaux; font-weight: 600; cursor: pointer; padding: 20px 0; }
   p { max-width: 70ch; }
 }
-.closing { padding-top: $space-section; padding-bottom: $space-section; background: #eee9e1; h2 { max-width: 20ch; } }
+.closing { padding-top: $space-section; padding-bottom: $space-section; background: #eee9e1; h2 { max-width: 20ch; } h2 + p { margin-bottom: $space-md; } }
 @media (max-width: 1200px) {
   .packageGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .overview { grid-template-columns: 1fr; gap: 16px; }
@@ -149,3 +149,27 @@
 .controls legend { padding-inline: 8px; font-size: 1.25rem; font-weight: 600; }
 .choice:has(input:checked) { border-color: $bordeaux-accent; background: #f9eeef; }
 .choice input { accent-color: $bordeaux-accent; }
+
+.packageGrid .card {
+  padding: clamp(16px, 1.4vw, 22px);
+  font-size: .9375rem;
+  line-height: 1.5;
+  p:not(.cardPrice, .netPrice), li { font: inherit; }
+  ul { padding: 0; list-style: none; }
+  li { border-top: 1px solid $card-border; padding-top: 9px; }
+  .secondary { padding-inline: 8px; font-size: .9375rem; }
+}
+.badgeRow { display: flex; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 601px) {
+    .packageGrid .card {
+      display: grid;
+      grid-row: span 11;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+      ul { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; }
+      li + li { margin: 0; }
+    }
+  }
+}

@@ -106,10 +106,10 @@
 .topline { font-size: .875rem; letter-spacing: .06em; flex-wrap: wrap; }
 
 // A short, readable closing; handwriting remains only in the signature.
-.content { max-width: 560px; padding-block: 32px 40px; }
+.content { max-width: 560px; padding-block: 16px 24px; }
 .invitation { font: 500 clamp(1.75rem, 2.8vw, 2.5rem)/1.25 $serif; margin: 24px 0; }
 .invitation em { font-style: normal; }
-.content .personalNote { max-width: 44ch; color: $text-muted; }
+.content .personalNote { margin-top: 20px; max-width: 44ch; color: $text-muted; }
 .content .signature { margin-top: 28px; }
 .content .businessDescription { @include reading-text; color: $text-muted; margin-top: 16px; }
 .bottom { gap: 16px 28px; }
@@ -119,30 +119,68 @@
   .legal { flex-basis: 100%; order: 1; gap: 24px; }
 }
 
+
+.footerTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin-bottom: 8px;
+  font: 400 .8125rem/1.5 $sans;
+  color: #62575a;
+
+  details[open] { flex-basis: 100%; }
+  summary, > a { display: inline-flex; align-items: center; min-height: 36px; }
+  summary { cursor: pointer; list-style: none; gap: 7px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; }
+  details[open] summary::after { content: '−'; }
+  summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    summary, > a { min-height: 44px; }
+  }
+}
+
 .linkGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
-  padding: 28px;
-  margin-bottom: 32px;
-  background: #f5f0e9ed;
-  border: 1px solid rgba($bordeaux, 0.149);
-  border-radius: 12px;
-}
-.linkGrid h2 { margin: 0 0 14px; font: 600 1rem/1.5 $sans; }
-.linkGrid ul { list-style: none; padding: 0; margin: 0; }
-.linkGrid li, .linkGrid a { font: 400 1rem/1.65 $sans; }
-.linkGrid a { display: inline-block; color: inherit; text-underline-offset: 4px; overflow-wrap: anywhere; padding: 4px 0; }
-.linkGrid section:last-child a { display: block; }
-@media (max-width: 1000px) { .linkGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) {
-  .linkGrid { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
-  .linkGrid a { min-height: 44px; display: inline-flex; align-items: center; }
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid rgba($bordeaux, .16);
+  color: #594e4b;
+  font: 400 .8125rem/1.5 $sans;
+
+  nav, section, ul {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  h2 {
+    flex: 0 0 152px;
+    margin: 0;
+    font: 500 .8125rem/1.5 $sans;
+  }
+  ul { flex: 1; list-style: none; margin: 0; padding: 0; }
+  li, a { font: inherit; }
+  a {
+    display: inline-block;
+    padding: 3px 0;
+    color: inherit;
+    text-decoration: none;
+    &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  @media (max-width: 760px) {
+    gap: 12px;
+    h2 { flex-basis: 100%; font-weight: 600; }
+    ul { flex-basis: 100%; gap: 0 16px; }
+    a { padding-block: 7px; }
+  }
 }
 
 .footer { background: #eee9e1; }
-.footer::before { background: linear-gradient(90deg, #eee9e1 0%, #eee9e1f2 45%, #eee9e180 75%, #eee9e120 100%); }
-.inner { padding-top: clamp(48px, 6vw, 80px); }
-.linkGrid { background: $white; border-radius: 20px; padding: clamp(24px, 3vw, 40px); }
+.footer::before { background: linear-gradient(0deg, #eee9e1 0%, #eee9e1ed 200px, transparent 340px), linear-gradient(90deg, #eee9e1 0%, #eee9e1f2 45%, #eee9e180 75%, #eee9e120 100%); }
+.inner { padding-top: clamp(24px, 3vw, 42px); }
+.bottom { font-size: .8125rem; padding-top: 10px; border-color: rgba($bordeaux,.16); }
 .invitation { font-weight: 600; }
 @media (max-width: 760px) { .footer { background: #eee9e1; } .footer::before { display: none; } }

@@ -26,7 +26,7 @@ export default function Pricing({ draft, setDraft, onRequest }: {
   const { packageId, extraIds, pagesInput, maintenanceId, requirements } = draft;
   const selectedPackage = packages.find(item => item.id === packageId);
   if (packageId !== null && !selectedPackage) throw new RangeError('Unbekanntes Website-Paket.');
-  const additionalPages = /^(0|[1-9]\d*)$/.test(pagesInput) ? Number(pagesInput) : NaN;
+  const additionalPages = pagesInput === "" ? 0 : /^(0|[1-9]\d*)$/.test(pagesInput) ? Number(pagesInput) : NaN;
   const selection: Selection | null = packageId === null
     ? null : { packageId, extraIds, additionalPages, maintenanceId, requirements };
   let result: ReturnType<typeof calculate> | undefined;
@@ -74,7 +74,7 @@ export default function Pricing({ draft, setDraft, onRequest }: {
                 value={item.id} checked={packageId === item.id} onChange={() => choosePackage(item.id)}
                 aria-label={`${item.name} auswählen`} />
               <label className={styles.cardHitArea} htmlFor={`package-card-${item.id}`} aria-hidden="true" />
-              {item.recommended && <span className={styles.badge}>Meine Empfehlung</span>}
+              <div className={styles.badgeRow}>{item.recommended && <span className={styles.badge}>Meine Empfehlung</span>}</div>
               {packageId === item.id && <span className={styles.selectedLabel}>Ausgewählt</span>}
               <h3>{item.name}</h3>
               <p>{item.description}</p>
@@ -85,12 +85,12 @@ export default function Pricing({ draft, setDraft, onRequest }: {
                 <li>Individuelles, responsives Webdesign</li>
                 <li>{item.features.cms === 'Ja' ? 'CMS für vereinbarte Inhalte' : 'Ohne CMS'}</li>
                 <li>{item.features.seoAdvanced === 'Ja' ? 'Erweitertes SEO & GEO' : 'SEO-Basis'}</li>
-                <li>{item.features.revisions === 'Nach Vereinbarung' ? 'Korrekturen nach Vereinbarung' : `${item.features.revisions} Korrekturschleife${item.features.revisions === '1' ? '' : 'n'}`}</li>
+                <li>{item.features.revisions === 'Nach Vereinbarung' ? 'Korrekturen nach Vereinbarung' : `${item.features.revisions} Korrekturrunde${item.features.revisions === '1' ? '' : 'n'}`}</li>
               </ul>
               <a className={styles.secondary} href="#rechner" onClick={event => {
                 if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 choosePackage(item.id);
-              }}>Im Rechner auswählen</a>
+              }}>Paket wählen</a>
             </article>
           ))}
         </fieldset>
@@ -131,18 +131,18 @@ export default function Pricing({ draft, setDraft, onRequest }: {
                 Auswahl zurücksetzen
               </button>
             </fieldset>
-            <fieldset disabled={!selectedPackage}>
+            <fieldset>
               <legend>2. Zusatzleistungen wählen</legend>
-              {!selectedPackage && <p>Bitte wähle zuerst ein Website-Paket. Deine bisherige Auswahl bleibt erhalten.</p>}
+              {!selectedPackage && <p>Du kannst Extras schon jetzt auswählen. Den Gesamtpreis siehst du nach der Paketwahl.</p>}
               <label className={styles.numberLabel}>Zusätzliche Inhaltsseiten <span>{formatPrice(extraPagePrice)} netto pro Seite</span>
-                <input type="number" min="0" step="1" inputMode="numeric" value={pagesInput} onChange={event => {
+                <input type="number" min="0" step="1" inputMode="numeric" placeholder="0" value={pagesInput} onFocus={event => event.currentTarget.select()} onChange={event => {
                   const value = event.currentTarget.value;
-                  setDraft(current => ({ ...current, pagesInput: value }));
+                  setDraft(current => ({ ...current, pagesInput: value.replace(/^0+(?=\d)/, "") }));
                 }} aria-invalid={Boolean(error)} aria-describedby={error ? 'calculator-error' : undefined} />
               </label>
               <div className={styles.extraGrid}>
                 {extras.map(extra => {
-                  const reason = selectedPackage ? extraAvailability(extra, selectedPackage, extraIds.filter(id => id !== extra.id)) : null;
+                  const reason = extraAvailability(extra, selectedPackage, extraIds.filter(id => id !== extra.id));
                   return <label className={styles.choice} key={extra.id}>
                     <input type="checkbox" checked={extraIds.includes(extra.id)} disabled={Boolean(reason)} onChange={event => {
                       const checked = event.currentTarget.checked;
@@ -160,12 +160,6 @@ export default function Pricing({ draft, setDraft, onRequest }: {
                 {maintenancePlans.map(plan => <label className={styles.choice} key={plan.id}><input type="radio" name="maintenance" checked={maintenanceId === plan.id} onChange={() => setDraft(current => ({ ...current, maintenanceId: plan.id }))} /><span><strong>{plan.name}</strong><small>{formatPrice(plan.price)}{plan.price.kind === 'quote' ? '' : ' netto / Monat'}</small></span></label>)}
               </div>
             </fieldset>
-            <label className={styles.requirements}>Weitere Anforderungen <span>Optional, z. B. besondere Funktionen oder Umfang.</span>
-              <textarea rows={3} maxLength={1000} autoComplete="off" value={requirements} onChange={event => {
-                const value = event.currentTarget.value;
-                setDraft(current => ({ ...current, requirements: value }));
-              }} />
-            </label>
           </div>
           <aside className={styles.summary} aria-labelledby="summary-title">
             <h3 id="summary-title">Deine Auswahl</h3>

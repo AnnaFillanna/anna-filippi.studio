@@ -196,7 +196,7 @@
 .serviceMeta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .serviceMeta .serviceNumber { margin-bottom: 0; }
 .serviceArea { font: 500 11px/1.5 $sans; letter-spacing: .14em; color: $text-muted; }
-.primaryService .serviceNote { margin: -4px 0 24px; font: 500 14px/1.7 $sans; color: $bordeaux; }
+.primaryService .serviceNote { margin: $space-md 0 24px; font: 500 14px/1.7 $sans; color: $bordeaux; }
 @media (max-width: 600px) { .primaryList { grid-template-columns: minmax(0, 1fr); } }
 
 .serviceItems {

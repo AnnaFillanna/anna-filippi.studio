@@ -42,7 +42,7 @@
 }
 .servicesLink { background: $bordeaux; border: 1px solid $bordeaux; color: $white; &:hover { background: $bordeaux-hover; } }
 .projectLink { background: $white; border: 1px solid $card-border; color: $bordeaux; &:hover { border-color: $bordeaux; } }
-.heroNote { margin-top: 24px; color: $text-muted; font: 500 .875rem/1.6 $sans; }
+.heroNote { margin-top: $space-before-note; color: $text-muted; font: 500 .875rem/1.6 $sans; }
 .heroNote::before { content: '✓'; margin-right: 10px; color: $bordeaux-accent; }
 .arrow { font-size: 1.1em; }
 .portrait {

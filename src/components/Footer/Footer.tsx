@@ -49,10 +49,6 @@ export default function Footer() {
           >
             <AnimatedLetters text="ANNA FILIPPI" />
           </a>
-          <h2 className={styles.invitation}>
-            Deine Idee.<br />
-            <em>Meine Kreativität.</em>
-          </h2>
           <p className={styles.personalNote}>Mit Kreativität, Technologie und einem Blick fürs Detail entwickle ich digitale Lösungen für dein Business.</p>
           <p className={styles.businessDescription}>Individuelles Webdesign, moderne Webentwicklung, E-Commerce und KI-Integrationen aus Andernach. Persönliche Beratung in der Region Mittelrhein und deutschlandweite Zusammenarbeit.</p>
           <p className={styles.signature}>Mit Liebe,<br /><span>Anna Filippi</span></p>
@@ -62,24 +58,26 @@ export default function Footer() {
             ariaLabel="Anna Filippi auf GitHub, LinkedIn und XING"
           />
         </div>
-        <div className={styles.linkGrid}>
-          <nav aria-labelledby="footer-navigation">
-            <h2 id="footer-navigation">Navigation</h2>
-            <ul>{navigation.map(link => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>
-          </nav>
-          <nav aria-labelledby="footer-services">
-            <h2 id="footer-services">Leistungen</h2>
-            <ul>{services.map(link => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>
-          </nav>
-          <section aria-labelledby="footer-regions">
-            <h2 id="footer-regions">Webdesign in der Region</h2>
-            <ul>{regions.map(region => <li key={region}>{region}</li>)}</ul>
-          </section>
-          <section aria-labelledby="footer-contact">
-            <h2 id="footer-contact">Kontakt</h2>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            <a href="/kontakt">Projekt besprechen</a>
-          </section>
+        <div className={styles.footerTools}>
+          <details>
+            <summary id="footer-navigation">Navigation</summary>
+            <div className={styles.linkGrid}>
+              <nav aria-label="Seiten">
+                <h2>Seiten</h2>
+                <ul>{navigation.map(link => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>
+              </nav>
+              <nav aria-labelledby="footer-services">
+                <h2 id="footer-services">Leistungen</h2>
+                <ul>{services.map(link => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>
+              </nav>
+              <section aria-labelledby="footer-regions">
+                <h2 id="footer-regions">Webdesign in der Region</h2>
+                <ul>{regions.map(region => <li key={region}>{region}</li>)}</ul>
+              </section>
+            </div>
+          </details>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a href="/kontakt">Projekt besprechen</a>
         </div>
         <div className={styles.bottom}>
           <span>© {new Date().getFullYear()} Anna Filippi</span>

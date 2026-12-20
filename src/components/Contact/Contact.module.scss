@@ -273,7 +273,7 @@
 
 // Consistent reading rhythm, including narrow screens.
 .description { @include reading-text; margin-inline: auto; max-width: 54ch; }
-.note { font-size: .875rem; line-height: 1.7; }
+.form .note { margin-top: $space-before-note; font-size: .875rem; line-height: 1.7; }
 @media (max-width: 600px) { .intro { text-align: left; } .form label { font-size: 1rem; letter-spacing: normal; } }
 
 .layout { max-width: 1000px; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(36px, 6vw, 80px); }
@@ -282,3 +282,6 @@
 .description { margin-inline: 0; }
 .form { @include public-card; padding: clamp(24px, 3vw, 40px); box-shadow: none; }
 @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .form { max-width: none; } }
+
+.actions .submit { grid-column: 1 / -1; }
+.layout p a[href^="mailto:"] { text-decoration: underline; text-underline-offset: .2em; }

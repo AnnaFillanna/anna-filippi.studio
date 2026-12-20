@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
-import { contact, projectTypes, budgets } from "../../config/contact";
+import { contact } from "../../config/contact";
 import { buildContactMailto } from "../../lib/contact-mail";
 import styles from "./Contact.module.scss";
 
@@ -51,9 +51,7 @@ export default function Contact({ pricingSummary, onSuccess }: { pricingSummary:
       form.reset();
       if (pricingSummary) {
         const messageField = form.elements.namedItem("message");
-        const projectField = form.elements.namedItem("project");
         if (messageField instanceof HTMLTextAreaElement) messageField.value = "";
-        if (projectField instanceof HTMLSelectElement) projectField.value = "";
       }
       attempt.current = { body: "", id: "" };
       onSuccess();
@@ -69,7 +67,7 @@ export default function Contact({ pricingSummary, onSuccess }: { pricingSummary:
           error instanceof Error &&
             !["SyntaxError"].includes(error.name)
             ? error.message
-            : "Die Übermittlung konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten. Bitte versuche es erneut oder kontaktiere mich per WhatsApp.",
+            : "Die Übermittlung konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten. Bitte versuche es erneut oder kontaktiere mich per E-Mail.",
         );
       }
     } finally {
@@ -85,7 +83,7 @@ export default function Contact({ pricingSummary, onSuccess }: { pricingSummary:
       <div className={styles.layout}>
         <div className={styles.intro}>
           <h1 id="contact-title" tabIndex={-1}>Erzähl mir von deiner Idee.</h1>
-          <p className={styles.description}>Vielleicht weißt du schon genau, was du möchtest. Vielleicht stehst du noch ganz am Anfang. Beides ist völlig in Ordnung. Schreib mir einfach. Gemeinsam finden wir heraus, was zu dir und deinem Business passt.</p>
+          <p className={styles.description}>Schreib mir über das Formular oder direkt an <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
         </div>
         <form
           className={styles.form}
@@ -116,36 +114,10 @@ export default function Contact({ pricingSummary, onSuccess }: { pricingSummary:
                 />
               </label>
             </div>
+            <input type="hidden" name="project" value={pricingSummary ? "Webdesign / Website" : "Etwas anderes"} />
+            <input type="hidden" name="budget" value="" />
             <label>
-              Was möchtest du umsetzen? *
-              <select name="project" required defaultValue={pricingSummary ? "Webdesign / Website" : ""}>
-                <option value="" disabled>
-                  Bitte auswählen
-                </option>
-                {projectTypes.map((value) => (
-                  <option key={value}>{value}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Dein ungefähres Budget
-              <select
-                name="budget"
-                defaultValue=""
-                aria-describedby="budget-note"
-              >
-                <option value="">Optional auswählen</option>
-                {budgets.map((value) => (
-                  <option key={value}>{value}</option>
-                ))}
-              </select>
-            </label>
-            <p id="budget-note" className={styles.note}>
-              Die Budgetangabe ist freiwillig und stellt keine verbindliche
-              Preisangabe dar.
-            </p>
-            <label>
-              Erzähl mir von deinem Projekt *
+              Deine Nachricht *
               <textarea
                 name="message"
                 required
@@ -154,7 +126,7 @@ export default function Contact({ pricingSummary, onSuccess }: { pricingSummary:
                 rows={5}
                 autoComplete="off"
                 defaultValue={pricingSummary}
-                placeholder="Was ist deine Idee? Was ist dir besonders wichtig?"
+                placeholder="Wie kann ich dir helfen? (mind. 10 Zeichen)"
               />
             </label>
             <div className={styles.trap} aria-hidden="true">
@@ -184,20 +156,12 @@ export default function Contact({ pricingSummary, onSuccess }: { pricingSummary:
             >
               {status === "sending" ? "Wird gesendet …" : "Anfrage absenden"}
             </button>
-          <a
-            className={styles.whatsapp}
-            href={`https://wa.me/${contact.whatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Per WhatsApp kontaktieren (öffnet einen neuen Tab)"
-          >
-            Per WhatsApp kontaktieren
-          </a>
+
             </div>
           </fieldset>
           {!contact.formEnabled && <p className={styles.note}>
             Der Formularversand ist noch nicht verfügbar. Schreib mir gerne per{' '}
-            <a href={`mailto:${contact.email}`}>E-Mail</a> oder WhatsApp.
+            <a href={`mailto:${contact.email}`}>E-Mail</a>.
           </p>}
           <p
             className={styles.status}
