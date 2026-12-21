@@ -25,7 +25,6 @@ export default function Hero() {
           fetchPriority="high"
         decoding="async" />
       </div>
-      <svg className={styles.curve} viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 515 C70 700 290 665 455 730 M1000 460 C1080 365 1160 325 1300 290" /></svg>
       <div className={styles.copy}>
         <motion.p {...intro(0.1)} className={styles.eyebrow}>
           Webdesign · Entwicklung · E-Commerce
@@ -40,21 +39,21 @@ export default function Hero() {
 
         </div>
         <motion.p {...intro(0.4)} className={styles.description}>
-          Du hast eine Idee, möchtest dein <strong>Business online sichtbar</strong> machen oder deinen Kundinnen und Kunden etwas Besonderes bieten? Ich helfe dir dabei. Mit <strong>individuellem Webdesign</strong>, <strong>durchdachter Webentwicklung</strong> und kreativen Lösungen, die zu dir passen. Aus Andernach bei Koblenz – für dein Business, deutschlandweit.
+          Ich gestalte und entwickle <strong>Websites und Onlineshops</strong> für Selbstständige und Unternehmen. Aus Andernach bei Koblenz, für Kundinnen und Kunden in ganz Deutschland.
         </motion.p>
         <motion.div {...intro(0.55)} className={styles.actions}>
-          <a href="/kontakt" className={styles.servicesLink}>Projekt besprechen<span className={styles.arrow} aria-hidden="true">→</span></a>
-          <a href="/preise#rechner" className={styles.projectLink}>Preis berechnen<span className={styles.arrow} aria-hidden="true">→</span></a>
+          <a href="/kontakt" className={styles.servicesLink}>Projekt besprechen</a>
+          <a href="/preise#rechner" className={styles.projectLink}>Preis berechnen</a>
         </motion.div>
-        <motion.p {...intro(0.7)} className={styles.heroNote}>Persönlich begleitet. Individuell für dein Business.</motion.p>
+        <motion.p {...intro(0.7)} className={styles.heroNote}>Vom ersten Gespräch bis zum Launch bin ich deine Ansprechpartnerin.</motion.p>
       </div>
     </section>
     <nav className={styles.paths} aria-labelledby="paths-title">
       <h2 id="paths-title">Was hast du vor?</h2>
       <div>
-        <a href="/#webdesign">Ich brauche eine Website<small>Webdesign entdecken →</small></a>
-        <a href="/#ausgewaehlte-projekte">Ich möchte meine Website erneuern<small>Projekte ansehen →</small></a>
-        <a href="/#e-commerce">Ich möchte online verkaufen<small>Onlineshops entdecken →</small></a>
+        <a href="/#webdesign">Ich brauche eine Website<small>Webdesign entdecken</small></a>
+        <a href="/#ausgewaehlte-projekte">Ich möchte meine Website erneuern<small>Projekte ansehen</small></a>
+        <a href="/#e-commerce">Ich möchte online verkaufen<small>Onlineshops entdecken</small></a>
       </div>
     </nav>
     </>

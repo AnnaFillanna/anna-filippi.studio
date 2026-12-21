@@ -42,9 +42,10 @@ a {
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 7px;
+  outline: 2px solid $bordeaux;
+  outline-offset: 4px;
 }
+main :where(details, summary) { @include rounded; }
 img {
   display: block;
   max-width: 100%;
@@ -59,6 +60,7 @@ p {
   color: $white;
 }
 .skip-link {
+  @include rounded;
   position: fixed;
   top: 10px;
   left: 15px;
@@ -71,6 +73,7 @@ p {
   }
 }
 .dialog {
+  @include rounded($radius-panel);
   border: 0;
   padding: clamp(28px, 5vw, 60px);
   width: min(90%, 560px);
@@ -91,14 +94,7 @@ p {
     font-size: 14px;
     line-height: 1.9;
   }
-  button {
-    display: block;
-    margin-left: auto;
-    background: none;
-    border: 0;
-    font-size: $text-control;
-    padding: 10px;
-  }
+  button { @include pill-control(icon); display: flex; margin-left: auto; font-size: 24px; }
   a {
     display: inline-block;
     margin-top: 25px;
@@ -127,43 +123,6 @@ body { font-size: $text-body; line-height: 1.7; }
 h1, h2, h3 { text-wrap: balance; }
 h1, h2, h3, h4, h5, h6,
 :is(h1, h2, h3, h4, h5, h6) :is(em, i) { font-style: normal; }
-
-/* One continuous floral composition behind the demo and page closing. */
-.floral-closing {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #f1e4d3;
-}
-.floral-closing-image {
-  position: absolute;
-  z-index: -2;
-  right: 0;
-  bottom: 90px;
-  width: min(1000px, 100%);
-  height: auto;
-  object-fit: contain;
-  object-position: right bottom;
-  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 75%, transparent);
-}
-.floral-closing::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, #f5f0e8 0%, #f1e4d3 10%, #f1e4d300 42%), linear-gradient(90deg, #f5f0e9f5 0%, #f5f0e9df 30%, #f5f0e940 60%, transparent 85%);
-  pointer-events: none;
-}
-.floral-closing > #buchungsdemo,
-.floral-closing > footer { background: transparent; border-top: 0; }
-.floral-closing > footer::before,
-.floral-closing > footer > img { display: none; }
-@media (max-width: 760px) {
-  .floral-closing-image { display: none; }
-  .floral-closing::before {
-    background: linear-gradient(180deg, #f5f0e8, #f1e4d3 38%);
-  }
-}
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 p, li, dd { overflow-wrap: break-word; }

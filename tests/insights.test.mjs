@@ -94,7 +94,7 @@ test('der freigegebene Artikel erscheint mit Inhalt und Bild in Übersicht und S
   assert.ok(article.includes('<li>Individuelles Webdesign</li>'));
   assert.ok(article.includes('Wird eine individuell entwickelte Website bei Google besser gefunden?'));
   assert.ok(article.includes('href="#abschluss"'));
-  assert.ok(article.includes('Jetzt unverbindlich Kontakt aufnehmen'));
+  assert.ok(article.split('<main')[1].split('</main>')[0].includes('>Projekt besprechen</a>'));
 });
 
 test('der zweite Artikel enthält den Vergleich und ist mit dem ersten Artikel verknüpft', async () => {
@@ -112,7 +112,7 @@ test('der zweite Artikel enthält den Vergleich und ist mit dem ersten Artikel v
   assert.ok(article.includes('<li>Transparente Angebote</li>'));
   assert.ok(article.includes('Was ist für kleine Unternehmen sinnvoller?'));
   assert.ok(article.includes('Lass uns gemeinsam über dein digitales Projekt sprechen.'));
-  assert.ok(article.includes('>Kontakt aufnehmen</a>'));
+  assert.ok(article.split('<main')[1].split('</main>')[0].includes('>Projekt besprechen</a>'));
   assert.ok(first.includes(`/insights/${slug}`));
   assert.ok(article.includes('/insights/was-kostet-eine-professionelle-website'));
 });
@@ -196,7 +196,7 @@ test('der Artikel zu Produktbildern bleibt redaktioneller E-Commerce-Inhalt ohne
   assert.ok(article.includes('Einblick in die Praxis: FILLANNA'));
   assert.ok(article.includes('Wie lassen sich Produktbilder und Webdesign aufeinander abstimmen?'));
   assert.ok(article.includes('Dein Shop. Deine Ziele. Deine digitale Lösung.'));
-  assert.ok(article.includes('Lass uns über dein E-Commerce-Projekt sprechen.'));
+  assert.ok(article.includes('>Onlineshop besprechen</a>'));
   assert.ok(!article.includes('href="/fotografie"'));
   assert.ok(!article.includes('Meine Fotografien entdecken'));
   assert.ok(article.includes(`rel="canonical" href="${origin}/insights/${slug}"`));

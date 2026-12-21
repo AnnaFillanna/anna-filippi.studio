@@ -6,7 +6,7 @@
 .section p:not(.eyebrow) { font: 400 16px/1.8 $sans; }
 .headerCopy { margin: 0; color: $text-muted; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.cards article { display: flex; flex-direction: column; min-width: 0; padding: 28px; border: 1px solid rgba($bordeaux, 0.1647); border-radius: 16px; background: #faf7f2; }
+.cards article { display: flex; flex-direction: column; min-width: 0; padding: 28px; border: 1px solid rgba($bordeaux, 0.1647); @include rounded($radius-card); background: #faf7f2; }
 .number { font: italic 28px/1 $serif; color: $bordeaux-accent; }
 .section h3 { font: 500 29px/1.2 $serif; margin: 24px 0 16px; }
 .cards p { color: $text-muted; }
@@ -15,12 +15,11 @@
 .integration { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 40px 0; }
 .integration h3 { margin-top: 0; }
 .integration p { color: $text-muted; margin-bottom: 0; }
-.integration a { justify-self: end; display: inline-flex; align-items: center; gap: 16px; padding: 16px 22px; border-radius: 999px; background: $bordeaux-accent; color: $white; font: 500 15px/1.6 $sans; text-decoration: none; }
-.demoLink { display: inline-flex; align-items: center; gap: 16px; min-height: 48px; padding-block: 8px; border-bottom: 1px solid rgba($bordeaux, 0.3333); color: $bordeaux; font: 500 15px/1.6 $sans; text-decoration: none; }
+.integration a { @include pill-control(primary); justify-self: end; }
+.demoLink { @include pill-control(tertiary); }
 @media (max-width: 760px) { .demoLink { display: none; } }
-.section a:focus-visible { outline: 2px solid $bordeaux; outline-offset: 5px; }
 @media (max-width: 900px) { .header { grid-template-columns: 1fr; gap: 24px; } .cards { grid-template-columns: 1fr; } .cards article { padding: 24px; } .integration { grid-template-columns: 1fr; gap: 24px; } .integration a { justify-self: start; } }
-@media (max-width: 600px) { .section { padding: 48px 20px; } .header h2 { font-size: 38px; } .integration a { border-radius: 24px; } }
+@media (max-width: 600px) { .section { padding: 48px 20px; } .header h2 { font-size: 38px; } }
 
 // Consistent reading rhythm, including narrow screens.
 .section p:not(.eyebrow) { @include reading-text; max-width: 60ch; }

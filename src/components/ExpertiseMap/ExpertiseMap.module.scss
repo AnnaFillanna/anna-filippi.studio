@@ -38,7 +38,7 @@
   width: 48%;
   margin: 0;
   padding: 12px 4px;
-  border-radius: 6px;
+  @include rounded;
   background: $bordeaux;
   color: $white;
   font: 500 1.125rem/1.15 $serif;
@@ -61,7 +61,7 @@
     min-width: 0;
     padding: 8px 2px;
     border: 1px solid rgba($bordeaux, 0.3333);
-    border-radius: 6px;
+    @include rounded;
     background: $ivory;
     color: $bordeaux;
     font: 500 1.0625rem/1.2 $serif;

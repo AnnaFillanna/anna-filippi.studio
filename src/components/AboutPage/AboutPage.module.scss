@@ -1,8 +1,8 @@
 @use '../../styles/variables' as *;
 
 .aboutPage { background: $ivory; color: $bordeaux; padding: 120px max(7%, calc((100% - 1120px) / 2)) 80px; overflow-x: clip; }
-.back { display: inline-block; color: inherit; text-decoration: none; border-bottom: 1px solid rgba($bordeaux, 0.251); padding: 12px 0; font: 16px/1.7 $sans; letter-spacing: .12em; }
-.back:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.back { @include pill-control(tertiary); }
+.inquiry { @include pill-control(primary); }
 .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; align-content: start; column-gap: 8%; row-gap: $space-lg; margin-top: 42px; }
 .biography { display: contents; }
 .intro { min-width: 0; grid-column: 1; grid-row: 1; }
@@ -97,9 +97,9 @@
 .aboutPage { padding-inline: $page-gutter; }
 .layout { column-gap: clamp(36px, 6vw, 90px); }
 .intro h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
-.portrait { overflow: hidden; border-radius: 24px; background: #e9e4dc; }
+.portrait { overflow: hidden; @include rounded($radius-panel); background: #e9e4dc; }
 .qualificationGroups > section { @include public-card; padding: 24px; box-shadow: none; }
-.details > section:last-child { padding: clamp(28px, 4vw, 48px); border: 1px solid $card-border; border-radius: 20px; background: $white; }
+.details > section:last-child { padding: clamp(28px, 4vw, 48px); border: 1px solid $card-border; @include rounded($radius-card); background: $white; }
 @media (max-width: 760px) {
   .aboutPage { padding-top: 110px; }
   .intro h1 { font-size: clamp(2.35rem, 9vw, 3.5rem); }

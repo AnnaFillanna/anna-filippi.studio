@@ -81,7 +81,7 @@ export default function AboutPage() {
             <div className={styles.text}>
               <p>Ob du eine neue Webseite brauchst oder deine bestehende verbessern möchtest – schreib mir einfach. Ich freue mich, von dir zu hören.</p>
             </div>
-            <Link className={styles.back} to="/kontakt">Kontakt aufnehmen</Link>
+            <Link className={styles.inquiry} to="/kontakt">Projekt besprechen</Link>
             <SocialLinks
               className={styles.socialProfiles}
               ariaLabel="Profile von Anna Filippi"

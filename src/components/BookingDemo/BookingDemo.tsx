@@ -52,7 +52,7 @@ export default function BookingDemo() {
           <fieldset><legend>Tag auswählen</legend><div className={styles.options}>{dates.map(item => <label key={item}><input type="radio" name="demo-date" value={item} checked={date === item} onChange={() => { setDate(item); setTime(''); }} /><span>{dateLabel(item)}</span></label>)}</div></fieldset>
           <fieldset disabled={!date}><legend>Uhrzeit auswählen</legend><div className={styles.options}>{times.map(item => <label key={item}><input type="radio" name="demo-time" value={item} checked={time === item} onChange={() => setTime(item)} /><span>{item}</span></label>)}</div></fieldset>
           <p className={styles.small}>Datum und Uhrzeit in deiner lokalen Zeitzone.</p>
-          <button className={styles.primary} disabled={!date || !time} onClick={() => go(1)}>Weiter zu den Angaben →</button>
+          <button className={styles.primary} disabled={!date || !time} onClick={() => go(1)}>Weiter zu den Angaben</button>
           <noscript>Bitte aktiviere JavaScript, um die Buchungsdemo auszuprobieren.</noscript>
         </>}
         {step === 1 && <form onSubmit={event => { event.preventDefault(); if (name.trim()) go(2); }}>
@@ -60,7 +60,7 @@ export default function BookingDemo() {
           <button type="button" className={styles.textButton} onClick={() => { setName('Alex Muster'); setEmail('alex@example.com'); }}>Beispieldaten einsetzen</button>
           <label className={styles.field}>Name<input required maxLength={100} pattern=".*\S.*" autoComplete="off" value={name} onChange={event => setName(event.target.value)} /></label>
           <label className={styles.field}>E-Mail<input type="email" required maxLength={254} autoComplete="off" value={email} onChange={event => setEmail(event.target.value)} /></label>
-          <div className={styles.actions}><button type="button" onClick={() => go(0)}>Zurück</button><button className={styles.primary} type="submit">Angaben prüfen →</button></div>
+          <div className={styles.actions}><button type="button" onClick={() => go(0)}>Zurück</button><button className={styles.primary} type="submit">Angaben prüfen</button></div>
         </form>}
         {step >= 2 && <>
           {step === 3 && <p role="status" className={styles.success}>Danke, {name}! Du hast die Demo erfolgreich durchgespielt. Es wurde kein Termin gebucht und keine E-Mail versendet.</p>}

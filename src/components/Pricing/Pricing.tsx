@@ -126,9 +126,9 @@ export default function Pricing({ draft, setDraft, onRequest }: {
               <div className={styles.radioGrid}>
                 {packages.map(item => <label className={styles.choice} key={item.id}><input type="radio" name="website-package" value={item.id} checked={packageId === item.id} onChange={() => choosePackage(item.id)} /><span><strong>{item.name}</strong><small>{formatPrice(item.price)} netto</small></span></label>)}
               </div>
-              <button type="button" className={`${styles.secondary} ${styles.reset}`}
+              <button type="button" className={styles.reset}
                 onClick={() => setDraft(current => ({ ...current, packageId: null }))}>
-                Auswahl zurücksetzen
+                Paketauswahl aufheben
               </button>
             </fieldset>
             <fieldset>
@@ -201,7 +201,11 @@ export default function Pricing({ draft, setDraft, onRequest }: {
         <h2 id="care-title">Website-Wartung & Betreuung.</h2>
         <p className={styles.intro}>Für Standard-Websites kannst du eine monatliche Betreuung ergänzen. Der konkrete Umfang wird vertraglich vereinbart.</p>
         <div className={styles.careGrid}>
-          {maintenancePlans.map(plan => <article className={styles.card} key={plan.id}><h3>{plan.name}</h3><p className={styles.cardPrice}>{formatPrice(plan.price, true)}{plan.price.kind !== 'quote' && <small> brutto / Monat</small>}</p>{plan.price.kind !== 'quote' && <p className={styles.netPrice}>{formatPrice(plan.price)} netto / Monat</p>}<ul>{plan.features.map(feature => <li key={feature}>{feature}</li>)}</ul></article>)}
+          {maintenancePlans.map(plan => <article className={styles.card} key={plan.id}><h3>{plan.name}</h3><p className={styles.cardPrice}>{formatPrice(plan.price, true)}{plan.price.kind !== 'quote' && <small> brutto / Monat</small>}</p>{plan.price.kind !== 'quote' && <p className={styles.netPrice}>{formatPrice(plan.price)} netto / Monat</p>}<ul>{plan.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+            <a href="/kontakt" aria-label={plan.id === 'individual' ? undefined : `Betreuung anfragen – ${plan.name}`} className={plan.id === 'individual' ? styles.primary : styles.secondary}>
+              {plan.id === 'individual' ? 'Individuelle Betreuung anfragen' : 'Betreuung anfragen'}
+            </a>
+          </article>)}
         </div>
         <p className={styles.notes}>Nicht genutzte Zeit für Inhaltsänderungen wird nicht übertragen. Kein unbegrenzter Service und kein garantierter 24/7-Support oder feste Reaktionszeiten.</p>
       </section>
@@ -229,7 +233,7 @@ export default function Pricing({ draft, setDraft, onRequest }: {
           <details><summary>Garantieren SEO und GEO bestimmte Ergebnisse?</summary><p>Nein. Maßnahmen werden passend zum Projekt umgesetzt; bestimmte Platzierungen oder Ergebnisse können nicht garantiert werden.</p></details>
         </div>
       </section>
-      <section className={styles.closing} aria-labelledby="closing-title"><p className={styles.eyebrow}>Deine Idee. Dein nächster Schritt.</p><h2 id="closing-title">Lass uns über dein Projekt sprechen.</h2><p>Ob konkrete Vorstellung oder erste Fragen: Ich freue mich darauf, von dir zu hören.</p><a className={styles.primary} href="/kontakt">Kontakt aufnehmen</a></section>
+      <section className={styles.closing} aria-labelledby="closing-title"><p className={styles.eyebrow}>Deine Idee. Dein nächster Schritt.</p><h2 id="closing-title">Lass uns über dein Projekt sprechen.</h2><p>Ob konkrete Vorstellung oder erste Fragen: Ich freue mich darauf, von dir zu hören.</p><a className={styles.primary} href="/kontakt">Projekt besprechen</a></section>
     </div>
   );
 }

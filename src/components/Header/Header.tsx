@@ -90,8 +90,9 @@ export default function Header() {
         <a href="/ueber-mich" onClick={closeMenu}>Über mich</a>
         <a href="/insights" onClick={closeMenu}>Insights</a>
         <a href="/kontakt" onClick={closeMenu}>Kontakt</a>
+        <a className={styles.mobileInquiry} href="/kontakt" onClick={closeMenu}>Projekt besprechen</a>
       </nav>
-      <a className={styles.inquiry} href="/kontakt">Projekt besprechen <span aria-hidden="true">↗</span></a>
+      <a className={styles.inquiry} href="/kontakt">Projekt besprechen</a>
     </header>
   );
 }

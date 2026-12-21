@@ -130,7 +130,7 @@ export default function Projects({
               Projekt ansehen
               <span className={styles.visuallyHidden}> (neuer Tab)</span>
             </a>
-            {softwareOnly && <a className={styles.formsLink} href="#formularloesungen">Formulare & Terminbuchung entdecken <span aria-hidden="true">↓</span></a>}
+            {softwareOnly && <a className={styles.formsLink} href="#formularloesungen">Formulare & Terminbuchung entdecken</a>}
           </header>
           <a
             className={styles.devices}

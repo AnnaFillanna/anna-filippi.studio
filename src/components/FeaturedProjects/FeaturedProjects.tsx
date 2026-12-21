@@ -101,7 +101,7 @@ export default function FeaturedProjects() {
       id="ausgewaehlte-projekte" className={styles.section} aria-labelledby="featured-projects-title">
       <header className={styles.heading}>
         <h2 id="featured-projects-title">Ausgewählte Projekte</h2>
-        <p>Ein Einblick in meine Arbeit.</p>
+        <p>Kundenprojekte und interaktive Demos</p>
       </header>
       <ul ref={track} id="featured-project-track" className={styles.grid} aria-label="Ausgewählte Projekte" tabIndex={0}
         onKeyDown={event => {
@@ -120,16 +120,16 @@ export default function FeaturedProjects() {
                 <div className={styles.image}>
                   <div className={styles.deviceScene}>
                     <div className={styles.desktopDevice}>
-                      <img {...imageProps(`/images/projects/${project.imagePrefix}-desktop.${project.imageExtension}`, "(max-width: 760px) 70vw, 460px")}
+                      <img {...imageProps(`/images/projects/${project.imagePrefix}-desktop.${project.imageExtension}`, "(max-width: 760px) 70vw, (max-width: 1100px) 50vw, min(46vw, 660px)")}
                         alt={`Desktop-Vorschau: ${project.name}`}
                         loading="lazy" decoding="async" />
                     </div>
                     <div className={styles.tabletDevice} aria-hidden="true">
-                      <img {...imageProps(project.tabletImage ?? `/images/projects/${project.imagePrefix}-mobile.${project.mobileImageExtension ?? project.imageExtension}`, "(max-width: 760px) 26vw, 180px")}
+                      <img {...imageProps(project.tabletImage ?? `/images/projects/${project.imagePrefix}-mobile.${project.mobileImageExtension ?? project.imageExtension}`, "(max-width: 760px) 26vw, min(19vw, 250px)")}
                         alt="" loading="lazy" decoding="async" />
                     </div>
                     <div className={styles.phoneDevice} aria-hidden="true">
-                      <img {...imageProps(`/images/projects/${project.imagePrefix}-mobile.${project.mobileImageExtension ?? project.imageExtension}`, "(max-width: 760px) 16vw, 110px")}
+                      <img {...imageProps(`/images/projects/${project.imagePrefix}-mobile.${project.mobileImageExtension ?? project.imageExtension}`, "(max-width: 760px) 16vw, min(11vw, 140px)")}
                         alt="" loading="lazy" decoding="async" />
                     </div>
                   </div>
@@ -166,7 +166,7 @@ export default function FeaturedProjects() {
           aria-current={active === index ? 'true' : undefined} onClick={() => goTo(index)}><span /></button>)}
         <button className={styles.arrow} type="button" aria-label="Nächstes Projekt" aria-controls="featured-project-track" onClick={() => move(1)}>→</button>
       </div>
-      <a className={styles.allProjects} href="/projekte">Alle Projekte ansehen</a>
+      <a className={styles.allProjects} href="/projekte">Projekte ansehen</a>
     </motion.section>
   );
 }

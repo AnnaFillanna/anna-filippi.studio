@@ -115,7 +115,7 @@ export const publishedInsights: InsightArticle[] = [
         'Gemeinsam finden wir heraus, welche Website zu deinen Anforderungen passt.',
       ],
     },
-    cta: { label: 'Jetzt unverbindlich Kontakt aufnehmen', href: '/kontakt' },
+    cta: { label: 'Projekt besprechen', href: '/kontakt' },
     relatedSlugs: ['webdesign-agentur-oder-freelancer'],
   },
   {
@@ -202,7 +202,7 @@ export const publishedInsights: InsightArticle[] = [
       { label: 'Webprojekte entdecken', href: '/projekte' },
       { label: 'Individuelle Webanwendungen', href: '/softwareentwicklung' },
     ],
-    cta: { text: 'Lass uns gemeinsam über dein digitales Projekt sprechen.', label: 'Kontakt aufnehmen', href: '/kontakt' },
+    cta: { text: 'Lass uns gemeinsam über dein digitales Projekt sprechen.', label: 'Projekt besprechen', href: '/kontakt' },
     relatedSlugs: ['was-kostet-eine-professionelle-website'],
   },
   {
@@ -461,7 +461,7 @@ export const publishedInsights: InsightArticle[] = [
         'Individuelle digitale Lösungen sollen nicht nur heute funktionieren, sondern auch Raum für zukünftige Entwicklungen bieten.',
       ],
     },
-    cta: { text: 'Deine Produkte. Deine Marke. Deine digitalen Möglichkeiten.', label: 'Lass uns gemeinsam über dein E-Commerce-Projekt sprechen.', href: '/kontakt' },
+    cta: { text: 'Deine Produkte. Deine Marke. Deine digitalen Möglichkeiten.', label: 'Onlineshop besprechen', href: '/kontakt' },
     relatedSlugs: ['was-kostet-eine-professionelle-website', 'seo-und-aeo-fuer-kleine-unternehmen'],
   },
   {
@@ -647,7 +647,7 @@ export const publishedInsights: InsightArticle[] = [
         'Ob intelligente Kundenkommunikation, vernetzte Systeme oder individuelle digitale Lösungen – entscheidend ist, was deinem Unternehmen wirklich hilft.',
       ],
     },
-    cta: { text: 'Weniger Routine. Mehr Raum für dein Business.', label: 'Lass uns gemeinsam über deine digitalen Möglichkeiten sprechen.', href: '/kontakt' },
+    cta: { text: 'Weniger Routine. Mehr Raum für dein Business.', label: 'Projekt besprechen', href: '/kontakt' },
     relatedSlugs: ['e-commerce-fuer-kleine-unternehmen', 'seo-und-aeo-fuer-kleine-unternehmen'],
   },
   {
@@ -823,7 +823,7 @@ export const publishedInsights: InsightArticle[] = [
         'Anna Filippi Studio entwickelt digitale Lösungen für E-Commerce und Online-Shops.',
       ],
     },
-    cta: { text: 'Dein Shop. Deine Ziele. Deine digitale Lösung.', label: 'Lass uns über dein E-Commerce-Projekt sprechen.', href: '/kontakt' },
+    cta: { text: 'Dein Shop. Deine Ziele. Deine digitale Lösung.', label: 'Onlineshop besprechen', href: '/kontakt' },
     relatedSlugs: ['e-commerce-fuer-kleine-unternehmen', 'was-kostet-eine-professionelle-website'],
   },
 ];

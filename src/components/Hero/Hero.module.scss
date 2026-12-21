@@ -7,13 +7,13 @@
   grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   align-items: center;
   gap: clamp(32px, 5vw, 80px);
-  min-height: 700px;
-  padding: 150px $page-gutter 60px;
+  min-height: 0;
+  padding: 132px $page-gutter clamp(64px, 6vw, 96px);
   overflow: hidden;
   background: $ivory;
   color: $bordeaux;
 }
-.copy { grid-column: 1; grid-row: 1; position: relative; max-width: 650px; }
+.copy { grid-column: 1; grid-row: 1; position: relative; max-width: 650px; container-type: inline-size; }
 .eyebrow {
   display: inline-block;
   margin-bottom: 24px;
@@ -23,28 +23,18 @@
   text-transform: uppercase;
 }
 .copy h1 {
-  max-width: 12ch;
-  font: 600 clamp(2.75rem, 4.8vw, 4.75rem)/1.08 $sans;
+  max-width: 100%;
+  font: 600 clamp(2rem, 11.6cqi, 4.75rem)/1.08 $sans;
   letter-spacing: -.045em;
 }
 .description { @include reading-text; max-width: 50ch; margin-top: 26px; color: #51463f; }
 .description strong { font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.servicesLink, .projectLink {
-  @include pill-control;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  min-height: 54px;
-  padding: 14px 22px;
-  font: 600 1rem/1.4 $sans;
-}
-.servicesLink { background: $bordeaux; border: 1px solid $bordeaux; color: $white; &:hover { background: $bordeaux-hover; } }
-.projectLink { background: $white; border: 1px solid $card-border; color: $bordeaux; &:hover { border-color: $bordeaux; } }
+.servicesLink { @include pill-control(primary); }
+.projectLink { @include pill-control; }
 .heroNote { margin-top: $space-before-note; color: $text-muted; font: 500 .875rem/1.6 $sans; }
 .heroNote::before { content: '✓'; margin-right: 10px; color: $bordeaux-accent; }
-.arrow { font-size: 1.1em; }
+
 .portrait {
   grid-column: 2;
   grid-row: 1;
@@ -53,12 +43,22 @@
   display: flex;
   align-items: end;
   min-width: 0;
-  min-height: 490px;
+  min-height: clamp(490px, 39vw, 620px);
   max-height: 660px;
-  border-radius: 36px;
+  @include rounded($radius-panel);
   background: #e9e4dc;
   overflow: hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/images/footer-leaf-shadows.webp') left top / cover;
+    filter: saturate(.25);
+    opacity: .58;
+  }
   img {
+    transform: scale(1.18);
+    transform-origin: center 8%;
     width: 100%;
     height: 100%;
     max-height: 660px;
@@ -69,7 +69,6 @@
     mask-mode: alpha;
   }
 }
-.curve { display: none; }
 
 .paths {
   padding: 0 $page-gutter $space-section;
@@ -84,9 +83,9 @@
     min-height: 200px;
     padding: clamp(22px, 2.4vw, 32px);
     font: 600 clamp(1.25rem, 1.8vw, 1.6rem)/1.25 $sans;
-    transition: border-color .2s, transform .2s;
+    transition: border-color .2s;
     &::before { counter-increment: path; content: '0' counter(path); margin-bottom: 24px; color: $bordeaux-accent; font: 600 .8125rem/1.4 $sans; }
-    &:hover { border-color: $bordeaux; transform: translateY(-3px); }
+    &:hover { border-color: $bordeaux; }
     &:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
   }
   small { margin-top: auto; padding-top: 20px; color: $text-muted; font: 500 .875rem/1.5 $sans; }
@@ -95,14 +94,14 @@
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 24px; }
   .portrait { min-height: 390px; }
+  .portrait img { transform: none; }
 }
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; min-height: 0; padding-top: 125px; padding-bottom: 40px; }
   .copy, .portrait { grid-column: 1; grid-row: auto; }
   .copy { order: 0; }
-  .portrait { order: 1; width: 100%; min-height: 0; height: clamp(300px, 88vw, 460px); border-radius: 24px; }
+  .portrait { order: 1; width: 100%; min-height: 0; height: clamp(300px, 88vw, 460px); }
   .portrait img { height: 100%; }
-  .copy h1 { font-size: clamp(2.35rem, 8.5vw, 3.5rem); }
   .eyebrow { margin-bottom: 18px; }
   .description { margin-top: 20px; }
   .actions { margin-top: 24px; }
@@ -116,5 +115,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .paths a { transition: none; }
-  .paths a:hover { transform: none; }
 }

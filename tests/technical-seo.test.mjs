@@ -105,7 +105,9 @@ test('footer links use existing pages and service fragments without inventing re
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
     assert.ok(footer, path);
     assert.ok(!footer.includes('/images/footer-orchid-mobile.png'), path);
-    assert.ok(footer.includes('/images/footer.png'), path);
+    assert.ok(!footer.includes('/images/footer.png'), path);
+    assert.ok(footer.includes('id="footer-navigation"'), path);
+    assert.ok(footer.includes('href="/kontakt">Projekt besprechen'), path);
     for (const href of ['/preise', '/preise#rechner', '/preise#care-title', '/#webdesign', '/#e-commerce', '/#ki-integrationen', '/#seo-geo']) {
       assert.ok(footer.includes(`href="${href}"`), `${path}: ${href}`);
     }

@@ -59,7 +59,7 @@
     min-height: 48px;
     border: 0;
     border-bottom: 1px solid rgba($bordeaux, 0.3333);
-    border-radius: 0;
+    @include rounded;
     background: transparent;
     color: $black;
     font: inherit;
@@ -104,39 +104,6 @@
   a {
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-}
-.submit {
-  width: auto;
-  min-height: 48px;
-  padding: 12px 0;
-  border: 0;
-  border-bottom: 1px solid rgba($bordeaux, 0.4392);
-  background: transparent;
-  color: $bordeaux;
-  font: inherit;
-  font-size: 16px;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: background 0.25s;
-  &:hover:not(:disabled) {
-    border-bottom-color: $bordeaux;
-  }
-  &:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-}
-.whatsapp {
-  display: inline-block;
-  font-size: $text-small;
-  letter-spacing: 0.02em;
-  line-height: 1.8;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba($bordeaux, 0.3333);
-  transition: border-color 0.25s;
-  &:hover {
-    border-color: $bordeaux;
   }
 }
 .status {
@@ -184,8 +151,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.footer a:focus-visible,
-.submit:focus-visible {
+.footer a:focus-visible {
   outline: 2px solid $bordeaux;
   outline-offset: 5px;
 }
@@ -216,12 +182,7 @@
     margin-top: 48px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .submit,
-  .whatsapp {
-    transition: none;
-  }
-}
+
 .footer {
   border-top: 1px solid rgba($bordeaux, 0.1882);
   scroll-margin-top: 28px;
@@ -234,7 +195,7 @@
   margin-top: 32px;
 }
 
-.submit { font: 500 #{$text-control}/1.5 $serif; }
+
 .note { font-size: $text-small; }
 
 // The existing form now has its own page below the shared header.
@@ -244,32 +205,10 @@
 .form { max-width: none; }
 @media (max-width: 540px) { .footer { padding-top: 104px; } }
 
-.actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-  .submit, .whatsapp {
-    @include pill-control;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 56px;
-    padding: 14px 18px;
-    border: 1px solid $bordeaux;
-    font: 500 18px/1.5 $sans;
-    letter-spacing: 0;
-    text-decoration: none;
-    color: $bordeaux;
-    background: transparent;
-  }
-  .submit:hover:not(:disabled), .whatsapp:hover { background: #e9dfd3; }
-}
-@media (max-width: 600px) { .actions { grid-template-columns: minmax(0, 1fr); } }
+.actions { margin-top: $space-md; }
+.submit { @include pill-control(primary); width: 100%; }
 
 .footer { padding-bottom: $space-section; }
-.actions .submit { background: $bordeaux-accent; color: $white; &:hover:not(:disabled) { background: $accent-hover; } }
 
 // Consistent reading rhythm, including narrow screens.
 .description { @include reading-text; margin-inline: auto; max-width: 54ch; }
@@ -283,5 +222,4 @@
 .form { @include public-card; padding: clamp(24px, 3vw, 40px); box-shadow: none; }
 @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .form { max-width: none; } }
 
-.actions .submit { grid-column: 1 / -1; }
 .layout p a[href^="mailto:"] { text-decoration: underline; text-underline-offset: .2em; }

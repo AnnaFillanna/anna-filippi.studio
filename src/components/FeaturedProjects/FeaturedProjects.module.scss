@@ -11,25 +11,23 @@
 .grid:focus-visible { outline: 2px solid $bordeaux; outline-offset: 6px; }
 .grid > li { min-width: 0; flex: 0 0 45%; scroll-snap-align: start; }
 .link { display: block; color: inherit; text-decoration: none; }
-.link:focus-visible, .allProjects:focus-visible { outline: 2px solid $bordeaux; outline-offset: 7px; }
+.link:focus-visible { outline: 2px solid $bordeaux; outline-offset: 7px; }
 .image {
   position: relative; aspect-ratio: 8 / 5; overflow: hidden; background: $ivory;
   img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .3s ease; }
 }
 .badge { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px; background: $ivory; color: $bordeaux; font: 500 #{$text-small}/1.4 $sans; }
-.developmentBadge { display: inline-block; max-width: 100%; margin-block: 12px; padding: 6px 12px; border: 1px solid rgba($bordeaux, 0.251); border-radius: 999px; background: $ivory; color: $bordeaux; font: 500 #{$text-small}/1.5 $sans; }
+.developmentBadge { display: inline-block; max-width: 100%; margin-block: 12px; padding: 6px 12px; border: 1px solid rgba($bordeaux, 0.251); @include rounded; background: $ivory; color: $bordeaux; font: 500 #{$text-small}/1.5 $sans; }
 .copy {
   padding-top: 22px;
   p { font: 400 14px/1.7 $sans; margin: 0 0 10px; }
   h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 400 #{$text-card}/1.15 $serif; margin: 0; }
   h3 span { flex-shrink: 0; font: 400 22px/1 $sans; }
 }
-.allProjects { display: table; margin: 48px auto 0; padding: 14px 26px; border: 1px solid $bordeaux; border-radius: 999px; color: inherit; text-decoration: none; font: 500 #{$text-control}/1.5 $sans; }
-.allProjects span { margin-left: 12px; }
-@media (hover: hover) { .link:hover img { transform: scale(1.025); } .allProjects:hover { background: $ivory; } }
+@media (hover: hover) { .link:hover img { transform: scale(1.025); } }
 @media (prefers-reduced-motion: reduce) { .image img { transition: none; } }
 @media (max-width: 1100px) { .grid > li { flex-basis: 68%; } }
-@media (max-width: 600px) { .grid { gap: 18px; } .grid > li { flex-basis: 100%; } .allProjects { padding-inline: 20px; font-size: 16px; } }
+@media (max-width: 600px) { .grid { gap: 18px; } .grid > li { flex-basis: 100%; } }
 
 .pagination { display: flex; justify-content: center; gap: 4px; margin-top: 24px;
   button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: $bordeaux; }
@@ -38,11 +36,9 @@
   button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
 
-.pagination .arrow { border: 1.5px solid $bordeaux; border-radius: 50%; font: 500 26px/1 $sans; margin-inline: 12px; }
-.pagination .arrow:disabled { opacity: .3; cursor: default; }
-@media (hover: hover) { .pagination .arrow:hover:not(:disabled) { background: $ivory; } }
+.allProjects { @include pill-control; display: flex; width: fit-content; margin: $space-md auto 0; }
+.pagination .arrow { @include pill-control(icon); font-size: 26px; margin-inline: 12px; }
 
-.allProjects { @include pill-control; }
 
 @media (max-width: 600px) {
   .section { padding-block: $space-xl; }
@@ -53,12 +49,10 @@
   .badge { left: 8px; bottom: 8px; padding: 4px 8px; font-size: 12px; }
   .pagination { flex-wrap: wrap; gap: 0; margin-top: $space-sm; button { flex: 0 0 44px; } }
   .pagination .arrow { margin-inline: 0; }
-  .allProjects { margin-top: $space-md; }
 }
 
 .copy .projectDescription { margin: 12px 0 0; font: 400 16px/1.65 $sans; color: #403437; }
 
-.projectAction { display: inline-flex; align-items: center; gap: $space-xs; min-height: 44px; margin-top: $space-xs; border-bottom: 1px solid rgba($bordeaux, 0.4392); font: 500 #{$text-control}/1.5 $sans; }
 
 /* Responsive previews, arranged as a quiet editorial still life. */
 .image { aspect-ratio: 8 / 6; background: radial-gradient(ellipse at 70% 25%, #fffdf8, #e6d9cc); }
@@ -71,10 +65,10 @@
   box-shadow: 0 10px 18px #34252726, inset 0 0 0 1px #ffffff26;
   img { object-fit: cover; object-position: top center; }
 }
-.desktopDevice { left: 0; top: 4%; width: 83%; aspect-ratio: 16 / 10; border-radius: 7px; border-bottom-width: 7px; }
-.tabletDevice { right: 12%; bottom: 0; width: 31%; aspect-ratio: 3 / 4; border-radius: 8px; border-width: 4px; }
-.phoneDevice { right: 0; bottom: -3%; width: 17%; aspect-ratio: 9 / 19; border-radius: 9px; }
-.phoneDevice::after { content: ''; position: absolute; top: 0; left: 31%; width: 38%; height: 4px; border-radius: 0 0 4px 4px; background: #292628; }
+.desktopDevice { left: 0; top: 4%; width: 83%; aspect-ratio: 16 / 10; @include rounded; border-bottom-width: 7px; }
+.tabletDevice { right: 12%; bottom: 0; width: 31%; aspect-ratio: 3 / 4; @include rounded; border-width: 4px; }
+.phoneDevice { right: 0; bottom: -3%; width: 17%; aspect-ratio: 9 / 19; @include rounded; }
+.phoneDevice::after { content: ''; position: absolute; top: 0; left: 31%; width: 38%; height: 4px; @include rounded; background: #292628; }
 .badge { bottom: 10px; left: 12px; font-size: 11px; padding: 4px 8px; background: #fffaf3e8; }
 @media (max-width: 600px) { .image { aspect-ratio: 8 / 6; } }
 
@@ -86,11 +80,10 @@
 .copy {
   padding-top: 28px;
   h3 { display: block; font: 500 clamp(1.75rem, 2.3vw, 2rem)/1.2 $serif; }
-  .projectDescription { margin-top: 16px; max-width: 42ch; }
+  .projectDescription { margin-top: 16px; max-width: 55ch; color: $text-muted; }
 }
 .projectActions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; }
-.projectAction { margin: 0; padding-block: 8px; font-size: 1rem; font-weight: 600; }
-.detailsLink { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; text-decoration: underline; text-underline-offset: 5px; }
+.projectAction, .detailsLink { @include pill-control(tertiary); }
 .ratingDisclosure {
   margin-top: 28px;
   border-top: 1px solid rgba($bordeaux, 0.149);
@@ -106,7 +99,7 @@
 // Keep the full project preview and its copy on one distinct surface.
 .grid { padding: 12px 4px 32px; }
 .grid > li { @include public-card; }
-.image { border-radius: 19px 19px 0 0; }
+.image { @include rounded($radius-card $radius-card 0 0); }
 .copy { padding: 24px; }
 
 .grid .ratingDisclosure { margin: 0 24px 12px; }
@@ -123,10 +116,10 @@
 .grid { gap: 20px; }
 .grid > li { overflow: hidden; box-shadow: none; }
 .image { aspect-ratio: 16 / 10; background: #e9e4dc; }
-.deviceScene { inset: 8% 5% 13%; }
+.deviceScene { inset: 6% 4% 12%; }
 .copy { padding: clamp(24px, 2.5vw, 36px); }
-.badge { left: 18px; bottom: 18px; border-radius: 999px; padding: 6px 12px; }
-@media (min-width: 1101px) { .grid > li { flex-basis: 58%; } }
+.badge { left: 18px; bottom: 18px; @include rounded; padding: 6px 12px; }
+@media (min-width: 1101px) { .grid > li { flex-basis: 64%; } }
 @media (max-width: 600px) {
   .heading { display: block; p { margin-top: 12px; } }
   .image { aspect-ratio: 8 / 6; }

@@ -6,7 +6,7 @@ const services = [
   { title: 'Software & Web-Apps', area: 'SOFTWARE', text: 'Wenn Standardlösungen nicht ausreichen, entwickle ich passende Web-Anwendungen und digitale Funktionen für deine Abläufe.', items: ['Individuelle Web-Anwendungen', 'Interaktive Funktionen & Formulare', 'Online-Terminbuchung'], href: '/softwareentwicklung', link: 'Softwarelösungen entdecken' },
   { id: 'e-commerce', title: 'E-Commerce & Onlineshops', area: 'E-COMMERCE', text: 'Ich unterstütze dich bei der Planung und Umsetzung eines Onlineshops, der zu deinem Sortiment und deinen Abläufen passt.', items: ['Shopify-Onlineshops', 'Produktverwaltung & Bestellabläufe', 'Weiterentwicklung bestehender Shops'], href: '/kontakt', link: 'Onlineshop-Projekt besprechen' },
   { id: 'seo-geo', title: 'SEO, AEO & GEO', area: 'SUCHSYSTEME', text: 'Ich unterstütze dich dabei, die technischen und inhaltlichen Grundlagen für die Sichtbarkeit deiner Website in Suchsystemen zu stärken.', items: ['Technische Suchmaschinenoptimierung', 'Strukturierte Inhalte und Metadaten', 'AEO und GEO für Such- und Antwortsysteme'], href: '/kontakt', link: 'Sichtbarkeit besprechen' },
-  { id: 'ki-integrationen', title: 'KI-Integration & Automatisierung', area: 'AUTOMATISIERUNG', text: 'Weniger Routine, mehr Zeit für dein Business. Gemeinsam finden wir heraus, welche Aufgaben sich sinnvoll automatisieren lassen.', items: ['KI-Chatbots für häufige Fragen', 'Automatisierte Kundenanfragen', 'Intelligente Workflows'], note: 'Bei komplexen KI-Lösungen klären wir Umfang und technische Machbarkeit gemeinsam.', href: '/kontakt', link: 'Lass uns darüber sprechen' },
+  { id: 'ki-integrationen', title: 'KI-Integration & Automatisierung', area: 'AUTOMATISIERUNG', text: 'Weniger Routine, mehr Zeit für dein Business. Gemeinsam finden wir heraus, welche Aufgaben sich sinnvoll automatisieren lassen.', items: ['KI-Chatbots für häufige Fragen', 'Automatisierte Kundenanfragen', 'Intelligente Workflows'], note: 'Bei komplexen KI-Lösungen klären wir Umfang und technische Machbarkeit gemeinsam.', href: '/kontakt', link: 'KI-Projekt besprechen' },
   { title: 'Digitale Markt- & Wettbewerbsanalyse', area: 'ANALYSE', text: 'Ich ordne digitale Markt- und Wettbewerbsinformationen, damit du Chancen und Positionierung fundierter bewerten kannst.', items: ['Digitale Wettbewerbsauftritte vergleichen', 'Marktentwicklungen und Trends einordnen', 'Erkenntnisse als Entscheidungsgrundlage aufbereiten'], href: '/kontakt', link: 'Analyse besprechen' },
 ] as const;
 
@@ -31,7 +31,12 @@ export default function Services() {
               {service.items.map(item => <li key={item}>{item}</li>)}
             </ul>
             {'note' in service && <p className={styles.serviceNote}>{service.note}</p>}
-            <a className={styles.serviceLink} href={service.href}>{service.link} <span aria-hidden="true">→</span></a>
+            <div className={styles.serviceActions}>
+              <a className={styles.serviceLink} href={service.href}>{service.link}</a>
+              {'id' in service && service.id === 'e-commerce' && (
+                <a className={styles.serviceLink} href="/kontakt">Shopify-Betreuung anfragen</a>
+              )}
+            </div>
           </motion.li>
         ))}
       </ul>
@@ -44,7 +49,7 @@ export default function Services() {
         <h2 id="pricing-title">So individuell wie <em>dein Projekt.</em></h2>
         <p>Nicht jedes Projekt braucht dieselben Funktionen oder dasselbe Budget. Deshalb schauen wir gemeinsam, welche Lösung für dich sinnvoll ist.</p>
         <p>Du bekommst eine transparente Einschätzung des Aufwands und weißt, welche Leistungen du erwarten kannst.</p>
-        <p><a href="/preise">Website-Pakete und Preise ansehen</a></p>
+        <p><a href="/preise">Preise ansehen</a></p>
         <p className={styles.pricingNote}>Manchmal ist eine kleine, sorgfältig gestaltete Website genau das Richtige.</p>
       </div>
         <section className={styles.trust} aria-labelledby="trust-title">

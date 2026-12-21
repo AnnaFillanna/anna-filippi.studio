@@ -13,10 +13,10 @@ export default function HomeContact() {
       <h2 id="home-contact-title">Erzähl mir von deiner Idee.</h2>
       <p>Vielleicht weißt du schon genau, was du möchtest. Vielleicht stehst du noch ganz am Anfang. Beides ist völlig in Ordnung. Schreib mir einfach. Gemeinsam finden wir heraus, was zu dir und deinem Business passt.</p>
       <div className={styles.actions}>
-        <a className={styles.primaryAction} href="/kontakt">Lass uns kennenlernen <span aria-hidden="true">→</span></a>
-        <a href={`mailto:${contact.email}`}>Schreib mir eine E-Mail <span aria-hidden="true">→</span></a>
+        <a className={styles.primaryAction} href="/kontakt">Projekt besprechen</a>
+        <a href={`mailto:${contact.email}`}>E-Mail schreiben</a>
         <a href={`https://wa.me/${contact.whatsappNumber}`}>
-          Schreib mir auf WhatsApp <span aria-hidden="true">→</span>
+          WhatsApp
         </a>
       </div>
     </motion.section>

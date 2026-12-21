@@ -24,15 +24,73 @@ $space-xl: 48px;
 $space-section: clamp(64px, 7vw, 96px);
 $page-gutter: max(clamp(24px, 5vw, 80px), calc((100% - 1320px) / 2));
 $text-muted: #534447;
-@mixin pill-control {
-  min-height: 48px;
-  padding: 12px 20px;
-  border-radius: 999px;
-  font-size: $text-control;
-  line-height: 1.5;
-  font-weight: 500;
+$radius-default: 12px;
+$radius-card: 20px;
+$radius-panel: 24px;
+
+// Circular arcs remain the fallback where continuous corners are unsupported.
+@mixin rounded($radius: $radius-default) {
+  border-radius: $radius;
+  corner-shape: superellipse(1.5);
+}
+
+$button-primary: #85515C;
+$button-primary-hover: #70414B;
+
+@mixin pill-control($variant: secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 50px;
+  padding: 12px $space-md;
+  border: 1px solid $bordeaux;
+  @if $variant == primary or $variant == secondary { @include rounded; }
+  background: transparent;
+  color: $bordeaux;
+  font: 600 #{$text-control}/1.5 $sans;
   text-align: center;
-  &:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  @if $variant == primary {
+    background: $button-primary;
+    border-color: $button-primary;
+    color: $white;
+    &:enabled:active, &:any-link:active { background: $bordeaux-hover; border-color: $bordeaux-hover; }
+  } @else if $variant == tertiary {
+    min-height: 44px;
+    padding: $space-xs 0;
+    border: 0;
+    border-bottom: 1px solid rgba($bordeaux, .44);
+    border-radius: 0;
+    font-weight: 500;
+    &:active { color: $accent-hover; }
+  } @else if $variant == icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled):not(:active) {
+      @if $variant == primary { background: $button-primary-hover; border-color: $button-primary-hover; }
+      @else if $variant == tertiary { color: $bordeaux-accent; border-color: currentColor; }
+      @else { background: #eee9e1; }
+    }
+  }
+  @if $variant == secondary or $variant == icon {
+    &:active:not(:disabled) { background: $bordeaux; color: $white; }
+  }
+  &:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
+  &:disabled { opacity: .55; cursor: not-allowed; }
+  &[aria-busy="true"] { cursor: progress; }
 }
 
 // Shared reading styles respect the reader’s browser font size.
@@ -54,7 +112,7 @@ $card-shadow: 0 10px 28px rgba(55, 30, 35, .08);
 @mixin card-surface {
   background: $card-surface;
   border: 1px solid $card-border;
-  border-radius: 20px;
+  @include rounded($radius-card);
   box-shadow: $card-shadow;
 }
 

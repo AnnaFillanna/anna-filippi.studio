@@ -1,8 +1,6 @@
-import { imageProps } from "../../data/responsiveImage";
 import { legal } from "../../config/legal";
 import { contact } from "../../config/contact";
 import styles from "./Footer.module.scss";
-import AnimatedLetters from "../Animation/AnimatedLetters";
 import SocialLinks from "../SocialLinks/SocialLinks";
 
 
@@ -29,17 +27,11 @@ export default function Footer() {
   ];
   const regions = ["Andernach", "Koblenz", "Neuwied", "Mayen", "Bonn", "Bad Ems"];
   return (
-    <footer className={styles.footer} aria-label="Seitenabschluss">
-      <img
-        className={styles.background}
-        {...imageProps("/images/footer.png", "100vw")}
-        alt=""
-        loading="lazy"
-      decoding="async" />
+    <footer id="footer" className={styles.footer} aria-label="Seitenabschluss">
       <div className={styles.inner} data-nosnippet="">
         <div className={styles.topline}>
           <span>DIGITAL ATELIER</span>
-          <span className={styles.location}>ANDERNACH · DE</span>
+          <span>ANDERNACH · DE</span>
         </div>
         <div className={styles.content}>
           <a
@@ -47,7 +39,7 @@ export default function Footer() {
             className={styles.wordmark}
             aria-label="Anna Filippi – Startseite"
           >
-            <AnimatedLetters text="ANNA FILIPPI" />
+            ANNA FILIPPI
           </a>
           <p className={styles.personalNote}>Mit Kreativität, Technologie und einem Blick fürs Detail entwickle ich digitale Lösungen für dein Business.</p>
           <p className={styles.businessDescription}>Individuelles Webdesign, moderne Webentwicklung, E-Commerce und KI-Integrationen aus Andernach. Persönliche Beratung in der Region Mittelrhein und deutschlandweite Zusammenarbeit.</p>
@@ -77,7 +69,7 @@ export default function Footer() {
             </div>
           </details>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <a href="/kontakt">Projekt besprechen</a>
+          <a className={styles.inquiry} href="/kontakt">Projekt besprechen</a>
         </div>
         <div className={styles.bottom}>
           <span>© {new Date().getFullYear()} Anna Filippi</span>
@@ -94,7 +86,7 @@ export default function Footer() {
               ),
             )}
           </nav>
-          <a className={styles.up} href="/#start">
+          <a href="/#start">
             Nach oben{" "}
           </a>
         </div>

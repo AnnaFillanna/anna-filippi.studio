@@ -159,8 +159,10 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
 
     await t.test('service navigation reaches the calculator with keyboard focus', async () => {
       await navigate('/');
-      assert.equal(await evaluate("!!document.querySelector('#buchungsdemo')"), true);
+      assert.equal(await evaluate("!!document.querySelector('#buchungsdemo')"), false);
+      await navigate('/softwareentwicklung');
       assert.notEqual(await evaluate("getComputedStyle(document.querySelector('#buchungsdemo')).display"), 'none');
+      await navigate('/');
       const menu = "document.querySelector('nav[aria-label=\"Hauptnavigation\"] details')";
       const summary = `${menu}.querySelector('summary')`;
       await click(summary);
@@ -272,7 +274,7 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
       await key('Tab', 'Tab', 9);
       assert.equal(await evaluate("document.activeElement?.getAttribute('name')"), 'website-package');
       await key('Tab', 'Tab', 9);
-      assert.equal(await evaluate("document.activeElement?.textContent.trim()"), 'Auswahl zurücksetzen');
+      assert.equal(await evaluate("document.activeElement?.textContent.trim()"), 'Paketauswahl aufheben');
       await key('Tab', 'Tab', 9);
       assert.equal(await evaluate("document.activeElement?.getAttribute('type')"), 'number');
       await key('Tab', 'Tab', 9);
@@ -358,7 +360,7 @@ test('pricing navigation, privacy, accessibility and touch interaction', { skip:
       await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
       await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
       await navigate('/');
-      assert.equal(await evaluate("getComputedStyle(document.querySelector('#buchungsdemo')).display"), 'none');
+      assert.equal(await evaluate("!!document.querySelector('#buchungsdemo')"), false);
       await navigate('/softwareentwicklung');
       assert.equal(await evaluate("getComputedStyle(document.querySelector('#buchungsdemo')).display"), 'none');
       assert.equal(await evaluate("getComputedStyle(document.querySelector('a[href=\"#buchungsdemo\"]')).display"), 'none');

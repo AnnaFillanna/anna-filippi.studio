@@ -151,6 +151,7 @@ export default function Contact({ pricingSummary, onSuccess }: { pricingSummary:
             <div className={styles.actions}>
             <button
               className={styles.submit}
+              aria-busy={status === "sending"}
               type="submit"
               disabled={!contact.privacyUrl || !contact.formEnabled}
             >

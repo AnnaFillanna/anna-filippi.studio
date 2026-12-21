@@ -1,6 +1,6 @@
 @use "../../styles/variables" as *;
 
-.developmentBadge { display: inline-block; max-width: 100%; margin-block: 12px; padding: 6px 12px; border: 1px solid rgba($bordeaux, 0.251); border-radius: 999px; background: $ivory; color: $bordeaux; font: 500 #{$text-small}/1.5 $sans; }
+.developmentBadge { display: inline-block; max-width: 100%; margin-block: 12px; padding: 6px 12px; border: 1px solid rgba($bordeaux, 0.251); @include rounded; background: $ivory; color: $bordeaux; font: 500 #{$text-small}/1.5 $sans; }
 .projects {
   padding: 150px 7% 110px;
   background: $ivory;
@@ -146,15 +146,7 @@
   }
 }
 
-.back {
-  display: inline-block;
-  color: inherit;
-  font-size: 16px;
-  letter-spacing: 0.12em;
-  text-decoration: none;
-  margin-bottom: 45px;
-  padding-block: 12px;
-}
+.back { @include pill-control(tertiary); margin-bottom: 45px; }
 
 .cover {
   position: relative;
@@ -262,35 +254,7 @@
   font: 400 #{$text-body}/1.65 $sans;
 }
 
-.caseButton {
-  // Keep screen-reader labels inside their own carousel card.
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  margin-top: 26px;
-  border-bottom: 1px solid currentColor;
-  background: transparent;
-  color: $bordeaux;
-  font: 400 clamp(22px, 2.2vw, 32px)/1.2 $serif;
-  letter-spacing: 0;
-  text-transform: none;
-  text-decoration: none;
-  transition:
-    opacity 0.3s ease,
-    border-color 0.3s ease;
-  padding: 8px 0 12px;
-  border-radius: 0;
-
-  &:hover {
-    border-bottom-width: 2px;
-  }
-
-  &:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 5px;
-  }
-}
+.caseButton { @include pill-control(tertiary); position: relative; width: fit-content; margin-top: $space-md; }
 
 .devices {
   position: relative;
@@ -301,7 +265,7 @@
 }
 .laptopScreen {
   border: clamp(5px, 1.3vw, 15px) solid #111416;
-  border-radius: 18px 18px 4px 4px;
+  @include rounded;
   box-shadow:
     0 0 0 2px #aaa9a4,
     0 14px 30px #39291926;
@@ -323,7 +287,7 @@
   width: 110%;
   margin-left: -5%;
   background: linear-gradient(#e0ded9, #9e9c98 65%, #dedbd5);
-  border-radius: 0 0 45% 45%;
+  @include rounded;
   box-shadow: 0 8px 12px #39291926;
 }
 .phone {
@@ -332,7 +296,7 @@
   right: 0;
   bottom: 0;
   border: clamp(3px, 0.65vw, 8px) solid #141718;
-  border-radius: clamp(12px, 2.5vw, 30px);
+  @include rounded;
   background: #1b2029;
   overflow: hidden;
   box-shadow:
@@ -366,7 +330,6 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-.caseButton:focus-visible,
 .devices:focus-visible {
   outline: 2px solid $bordeaux;
   outline-offset: 6px;
@@ -395,20 +358,13 @@
     font-size: 16px;
     line-height: 1.7;
   }
-  .caseButton {
-    margin-top: 18px;
-    padding: 8px 0 10px;
-    font-size: clamp(21px, 5.4vw, 32px);
-  }
+  .caseButton { margin-top: 18px; }
   .caseButton > span[aria-hidden] {
     width: 32px;
     height: 32px;
   }
   .devices {
     margin: 26px -2% 30px;
-  }
-  .laptopScreen {
-    border-radius: 9px 9px 2px 2px;
   }
   .caseDetails h2 {
     margin: 28px 0 20px;
@@ -443,13 +399,11 @@
     .devices { margin: 28px 0 30px; }
     .laptopScreen {
       border-width: 7px;
-      border-radius: 10px 10px 3px 3px;
     }
     .laptopBase { height: 10px; }
-    .phone { border-width: 4px; border-radius: 16px; }
+    .phone { border-width: 4px; }
     .copy h2 { font-size: $text-card; }
     .description { font-size: 16px; }
-    .caseButton { font-size: $text-control; }
   }
 
   @media (max-width: 760px) {
@@ -473,11 +427,11 @@
     .back { margin-bottom: 20px; }
     .caseIntro h1 { font-size: clamp(40px, 3.5vw, 48px); margin: 18px 0; }
     .accent { margin: 18px 0; }
-    .caseButton { margin-top: 14px; font-size: 24px; }
+    .caseButton { margin-top: 14px; }
     .devices { max-width: 680px; margin: 24px auto 32px; }
-    .laptopScreen { border-width: 8px; border-radius: 12px 12px 4px 4px; }
+    .laptopScreen { border-width: 8px; }
     .laptopBase { height: 12px; }
-    .phone { border-width: 5px; border-radius: 20px; }
+    .phone { border-width: 5px; }
   }
 }
 
@@ -491,8 +445,7 @@
 .projects .lead { max-width: 52ch; font-size: 17px; line-height: 1.7; }
 
 
-.formsLink { display: inline-flex; align-items: center; gap: 12px; margin: 16px 0 0 24px; min-height: 48px; padding-block: 8px; color: $bordeaux; border-bottom: 1px solid rgba($bordeaux, 0.3333); text-decoration: none; font: 500 15px/1.6 $sans; }
-.formsLink:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
+.formsLink { @include pill-control(tertiary); margin: 16px 0 0 24px; }
 @media (max-width: 600px) { .formsLink { display: flex; width: fit-content; margin-left: 0; } }
 
 // Three-device composition shared by the overview and individual projects.
@@ -504,7 +457,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border: clamp(3px, .55vw, 7px) solid #141718;
-  border-radius: clamp(8px, 1.3vw, 16px);
+  @include rounded;
   background: #1b2029;
   box-shadow: 0 0 0 1px #a9a5a0, 0 10px 20px #39291926;
   img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -553,4 +506,5 @@
   .projects .ratingDisclosure { grid-row: 4; }
 }
 
+.projects .cover { @include rounded; }
 .projects .card { @include public-card; padding: clamp(18px, 2.5vw, 28px); }

@@ -1,4 +1,3 @@
-import { imageProps } from "./data/responsiveImage";
 import { useEffect, useRef, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { BrowserRouter, StaticRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router";
@@ -163,13 +162,8 @@ function Site() {
         </Routes>
         {pagePath === "/" && <HomeContact />}
       </main>
-      {pagePath === '/' || pagePath === '/softwareentwicklung' ? (
-        <div className="floral-closing">
-          <img className="floral-closing-image" {...imageProps("/images/footer.png", "100vw")} alt="" loading="lazy" decoding="async" />
-          <BookingDemo />
-          <Footer />
-        </div>
-      ) : <Footer />}
+      {pagePath === '/softwareentwicklung' && <BookingDemo />}
+      <Footer />
       <dialog
         ref={dialog}
         className="dialog"
@@ -178,8 +172,8 @@ function Site() {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
       >
-        <button type="button" onClick={() => dialog.current?.close()} autoFocus>
-          Schließen ×
+        <button type="button" aria-label="Schließen" onClick={() => dialog.current?.close()} autoFocus>
+          ×
         </button>
         <h2 id="info-title">{topic}</h2>
         <p>{descriptions[topic]}</p>

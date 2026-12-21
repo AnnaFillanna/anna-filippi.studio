@@ -182,7 +182,7 @@ test('about page includes the requested personal text and original portrait', as
   assert.ok(html.includes('href="https://github.com/AnnaFillanna"'));
   assert.ok(html.includes('href="https://www.linkedin.com/in/anna-filippi-studio/"'));
   assert.ok(!html.includes('ausgebildete Berufsfotografin'));
-  assert.match(html, /<a\b[^>]*href="\/kontakt"[^>]*>Kontakt aufnehmen<\/a>/);
+  assert.match(html.split('<main')[1].split('</main>')[0], /<a\b[^>]*href="\/kontakt"[^>]*>Projekt besprechen<\/a>/);
 });
 
 test('about page presents the professional focus areas as accessible text', async () => {

@@ -15,10 +15,12 @@
   padding: 10px 16px;
   min-height: 44px;
   border: 1px solid rgba($bordeaux, 0.3333);
-  border-radius: 999px;
+  @include rounded;
   background: transparent;
   font-size: .875rem;
   color: $bordeaux;
+  &:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
+  &:hover, &:active { border-color: $bordeaux; }
   &[aria-pressed='true'] { background: $bordeaux; color: $ivory; }
 }
 .empty { @include reading-text; color: $text-muted; max-width: 60ch; }
@@ -32,7 +34,7 @@
 .textLink { display: inline-block; margin-top: $space-sm; border-bottom: 1px solid; }
 .article { max-width: 1200px; margin: auto; }
 .breadcrumbs { font-size: .875rem; margin-bottom: $space-lg; a { text-decoration: underline; text-underline-offset: 3px; } }
-.cover { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.cover { @include rounded($radius-card); width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .content {
   max-width: 72ch;
   color: $black;
@@ -72,7 +74,7 @@
 .tableWrap table { border-collapse: collapse; width: 100%; text-align: left; }
 .tableWrap caption { text-align: left; font-weight: 600; margin-bottom: $space-sm; }
 .tableWrap th, .tableWrap td { padding: 10px; border-bottom: 1px solid rgba($bordeaux, 0.2); vertical-align: top; }
-.cta { display: inline-block; max-width: 100%; margin-top: $space-xl; padding: 12px 20px; border-radius: 999px; background: $bordeaux-accent; color: $white; text-align: center; text-wrap: balance; }
+.cta { @include pill-control(primary); margin-top: $space-xl; text-wrap: balance; }
 .content .ctaIntro { margin-top: $space-xl; }
 .ctaIntro + p .cta { margin-top: $space-sm; }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -85,4 +87,4 @@
 }
 
 .card { @include public-card; height: 100%; padding: 24px; }
-.card img { border-radius: 10px; }
+.card img { @include rounded; }

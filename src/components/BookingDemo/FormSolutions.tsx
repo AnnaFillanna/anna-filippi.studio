@@ -19,6 +19,6 @@ export default function FormSolutions() {
       <div><h3>Dein Design. Dein Ablauf.</h3><p>Farben, Texte, Formularfelder und Schritte werden individuell angepasst.</p><p>Je nach Bedarf und technischer Grundlage können E-Mail-Versand, Kalender oder bestehende Systeme angebunden werden. Den Umfang stimmen wir gemeinsam ab.</p></div>
       <a href="/kontakt">Formular für meine Website anfragen</a>
     </div>
-    <a className={styles.demoLink} href="#buchungsdemo">So könnte es aussehen: Buchungsdemo ausprobieren <span aria-hidden="true">↓</span></a>
+    <a className={styles.demoLink} href="#buchungsdemo">So könnte es aussehen: Buchungsdemo ausprobieren</a>
   </section>;
 }

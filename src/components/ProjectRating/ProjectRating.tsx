@@ -29,7 +29,7 @@ function RatingControls({ project, name }: { project: string; name: string }) {
               <span aria-hidden="true">{value <= vote ? '★' : '☆'}</span>
             </label>)}
           </div>
-          {!state.rating?.myVote && <button type="submit" disabled={!stars}>{state.busy ? 'Wird gespeichert …' : 'Bewertung senden'}</button>}
+          {!state.rating?.myVote && <button type="submit" aria-busy={state.busy} disabled={!stars}>{state.busy ? 'Wird gespeichert …' : 'Bewertung senden'}</button>}
         </fieldset>
       </form>}
       {state.rating?.myVote && !state.message && <p className={styles.note}>Aus deinem Netzwerk bereits bewertet: {state.rating.myVote} von 5.</p>}
