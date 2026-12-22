@@ -19,6 +19,12 @@ const profiles = [
     label: 'XING-Profil von Anna Filippi (öffnet in neuem Tab)',
     icon: 'xing',
   },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/_fillanna_/',
+    label: 'Instagram-Profil von Anna Filippi (öffnet in neuem Tab)',
+    icon: 'instagram',
+  },
 ] as const;
 
 type Props = {
@@ -58,6 +64,18 @@ export default function SocialLinks({
 }
 
 function ProfileIcon({ name }: { name: (typeof profiles)[number]['icon'] }) {
+  if (name === 'instagram') {
+    return (
+      <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="2" y="2" width="20" height="20" rx="6" />
+          <circle cx="12" cy="12" r="4.5" />
+        </g>
+        <circle cx="18" cy="6" r="1.25" fill="currentColor" />
+      </svg>
+    );
+  }
+
   if (name === 'github') {
     return (
       <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">

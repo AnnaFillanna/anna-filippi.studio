@@ -215,6 +215,7 @@ test('software page contains only the software project, without the general port
     ['https://github.com/AnnaFillanna', 'GitHub-Profil von Anna Filippi (öffnet in neuem Tab)'],
     ['https://www.linkedin.com/in/anna-filippi-studio/', 'LinkedIn-Profil von Anna Filippi (öffnet in neuem Tab)'],
     ['https://www.xing.com/profile/Anna_Filippi085827', 'XING-Profil von Anna Filippi (öffnet in neuem Tab)'],
+    ['https://www.instagram.com/_fillanna_/', 'Instagram-Profil von Anna Filippi (öffnet in neuem Tab)'],
   ];
   for (const [url, label] of profiles) {
     const link = [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)]
