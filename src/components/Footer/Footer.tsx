@@ -50,6 +50,13 @@ export default function Footer() {
             ariaLabel="Anna Filippi auf GitHub, LinkedIn und XING"
           />
         </div>
+        <div className={styles.review}>
+          <p>Wie war die Zusammenarbeit mit mir?</p>
+          <a className={styles.reviewButton} href="https://de.trustpilot.com/evaluate/annafilippi.studio" referrerPolicy="no-referrer">
+            <span aria-hidden="true">★</span>
+            Auf Trustpilot bewerten
+          </a>
+        </div>
         <div className={styles.footerTools}>
           <details>
             <summary id="footer-navigation">Navigation</summary>
@@ -69,9 +76,6 @@ export default function Footer() {
             </div>
           </details>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <a href="https://de.trustpilot.com/evaluate/annafilippi.studio" referrerPolicy="no-referrer">
-            Auf Trustpilot bewerten
-          </a>
           <a className={styles.inquiry} href="/kontakt">Projekt besprechen</a>
         </div>
         <div className={styles.bottom}>
