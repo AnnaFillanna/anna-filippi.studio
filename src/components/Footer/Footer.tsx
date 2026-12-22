@@ -69,6 +69,9 @@ export default function Footer() {
             </div>
           </details>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a href="https://de.trustpilot.com/evaluate/annafilippi.studio" referrerPolicy="no-referrer">
+            Auf Trustpilot bewerten
+          </a>
           <a className={styles.inquiry} href="/kontakt">Projekt besprechen</a>
         </div>
         <div className={styles.bottom}>
