@@ -47,7 +47,7 @@ export default function Footer() {
           <SocialLinks
             iconsOnly
             className={styles.socialProfiles}
-            ariaLabel="Anna Filippi auf GitHub, LinkedIn und XING"
+            ariaLabel="Anna Filippi auf GitHub, LinkedIn, XING und Instagram"
           />
         </div>
         <div className={styles.review}>
