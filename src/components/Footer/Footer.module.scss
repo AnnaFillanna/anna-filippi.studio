@@ -59,6 +59,15 @@
   padding-block: $space-md;
   border-top: 1px solid rgba($bordeaux, .22);
   p { margin: 0; font: 500 clamp(1.125rem, 1.65vw, 1.5rem)/1.35 $sans; }
+  .reviewRead {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $bordeaux-accent;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
   .reviewButton {
     @include pill-control(primary);
     &:hover { color: $white; }
@@ -96,6 +105,8 @@
 }
 @media (max-width: 760px) {
   .footer::before { background-position: 25% top; opacity: .16; }
+  .review p, .review .reviewRead { width: 100%; }
+  .review .reviewRead { justify-content: center; }
   .content, .linkGrid { grid-template-columns: minmax(0, 1fr); }
   .content > * { grid-column: auto; grid-row: auto; }
   .footerTools, .bottom { flex-direction: column; align-items: flex-start; }

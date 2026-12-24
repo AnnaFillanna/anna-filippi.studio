@@ -84,6 +84,7 @@ export default function Contact({ pricingSummary, onSuccess }: { pricingSummary:
         <div className={styles.intro}>
           <h1 id="contact-title" tabIndex={-1}>Erzähl mir von deiner Idee.</h1>
           <p className={styles.description}>Schreib mir über das Formular oder direkt an <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+          <p className={styles.description}>Du kannst mir auch <a href={`https://wa.me/${contact.whatsappNumber}`}>per WhatsApp schreiben</a> – ein Telefonat ist nicht erforderlich.</p>
         </div>
         <form
           className={styles.form}

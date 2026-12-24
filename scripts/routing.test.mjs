@@ -117,28 +117,41 @@ test('sitemap and Vercel rules cover all portfolio pages', async () => {
 test('home presents six services and introduces the personal collaboration approach', async () => {
   const html = await readFile('dist/index.html', 'utf8');
   for (const id of ['start', 'leistungen', 'kontakt']) assert.ok(html.includes(`id="${id}"`));
-  for (const title of ['Webdesign &amp; Websites', 'Software &amp; Web-Apps', 'E-Commerce &amp; Onlineshops', 'SEO, AEO &amp; GEO', 'KI-Integration &amp; Automatisierung', 'Digitale Markt- &amp; Wettbewerbsanalyse']) {
-    assert.ok(html.includes(title), `Missing service: ${title}`);
+  for (const title of ['Webdesign &amp; Redesign', 'Webentwicklung &amp; Web-Apps', 'E-Commerce &amp; Shopify', 'Online-Sichtbarkeit – SEO, AEO &amp; GEO', 'KI &amp; Automatisierung', 'Digitale Markt- &amp; Wettbewerbsanalyse']) {
+    assert.ok(html.replaceAll('\u00ad', '').includes(title), `Missing service: ${title}`);
   }
   assert.ok(!html.includes('id="ueber-mich"'));
   assert.ok(!html.includes('04 / KONTAKT'));
   assert.ok(!/<span[^>]*>0[1-6] —<\/span>/.test(html));
   assert.ok(html.includes('Meine Leistungen'));
   assert.ok(html.includes('Bei komplexen KI-Lösungen klären wir Umfang und technische Machbarkeit gemeinsam.'));
-  assert.equal((html.match(/class="[^"]*serviceArea[^"]*"/g) ?? []).length, 6);
+  assert.equal((html.match(/<summary>Leistungsumfang<\/summary>/g) ?? []).length, 6);
   assert.ok(html.includes('Softwarelösungen entdecken'));
   assert.ok(!html.includes('Produktfotografie'));
   assert.ok(!html.includes('VISUAL'));
   assert.ok(!html.includes('href="/fotografie"'));
   assert.ok(html.includes('Warum mit mir arbeiten?'));
   assert.match(html, /<h2[^>]*id="services-title"[^>]*>Meine Leistungen<\/h2>/);
-  for (const benefit of ['Deine Idee steht im Mittelpunkt', 'Transparente Zusammenarbeit', 'Direkter Kontakt']) assert.ok(html.includes(benefit));
+  for (const benefit of ['Deine Idee steht im Mittelpunkt', 'Transparente Kosten', 'Direkter Kontakt']) assert.ok(html.includes(benefit));
   assert.ok(html.includes('Mit Kreativität, Technologie und einem Blick fürs Detail entwickle ich digitale Lösungen für dein Business.'));
   const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer);
   assert.ok(!footer.includes('Cookies'));
   assert.ok(html.includes('Online-Terminbuchung'));
   for (const label of ['Impressum', 'Datenschutz']) assert.ok(html.includes(label));
+});
+
+test('homepage conversion links preserve portfolio ratings elsewhere and show the entry price', async () => {
+  const home = await readFile('dist/index.html', 'utf8');
+  const projects = await readFile('dist/projekte/index.html', 'utf8');
+  const contact = await readFile('dist/kontakt/index.html', 'utf8');
+  assert.match(home, /<h1[^>]*>Moderne Websites für dein Business\.<\/h1>/);
+  assert.ok(home.includes('Deine Vision. Meine Kreativität.'));
+  assert.ok(home.replaceAll(/<!--.*?-->/g, '').includes('Websites ab 300,00 € netto / 357,00 € inkl. MwSt.'));
+  assert.ok(!home.includes('Projekt bewerten'));
+  assert.ok(projects.includes('Projekt bewerten'));
+  assert.ok(contact.includes('https://wa.me/4917662310068'));
+  assert.ok(home.includes('https://de.trustpilot.com/review/annafilippi.studio'));
 });
 
 test('about page includes the requested personal text and original portrait', async () => {

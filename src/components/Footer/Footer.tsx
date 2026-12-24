@@ -52,6 +52,7 @@ export default function Footer() {
         </div>
         <div className={styles.review}>
           <p>Wie war die Zusammenarbeit mit mir?</p>
+          <a className={styles.reviewRead} href="https://de.trustpilot.com/review/annafilippi.studio" referrerPolicy="no-referrer">Bewertungen ansehen</a>
           <a className={styles.reviewButton} href="https://de.trustpilot.com/evaluate/annafilippi.studio" referrerPolicy="no-referrer">
             <span aria-hidden="true">★</span>
             Auf Trustpilot bewerten

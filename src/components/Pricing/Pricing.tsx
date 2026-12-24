@@ -152,6 +152,7 @@ export default function Pricing({ draft, setDraft, onRequest }: {
                   </label>;
                 })}
               </div>
+              <p className={styles.notes}>Express-Service nach Verfügbarkeit und Vereinbarung. Individuelle Webentwicklung wird nach vereinbartem Stundenumfang berechnet.</p>
             </fieldset>
             <fieldset>
               <legend>3. Monatliche Betreuung wählen</legend>
@@ -183,17 +184,6 @@ export default function Pricing({ draft, setDraft, onRequest }: {
             <p className={styles.disclaimer}>{disclaimer}</p>
           </aside>
         </div>
-      </section>
-
-      <section className={`${styles.section} ${styles.alternate}`} aria-labelledby="extras-title">
-        <p className={styles.eyebrow}>Flexibel ergänzen</p>
-        <h2 id="extras-title">Zusatzleistungen für dein Vorhaben.</h2>
-        <p className={styles.intro}>Von zusätzlichen Seiten bis zur individuellen Entwicklung: Der Umfang wird passend zu deinem Projekt vereinbart.</p>
-        <div className={styles.serviceList}>
-          <div><strong>Zusätzliche Inhaltsseite</strong><span>{formatPrice(extraPagePrice)} netto / Seite</span></div>
-          {extras.map(extra => <div key={extra.id}><strong>{extra.label}</strong><span>{formatPrice(extra.price)}{extra.price.kind === 'quote' ? '' : ' netto'}</span></div>)}
-        </div>
-        <p className={styles.notes}>Express-Service nach Verfügbarkeit und Vereinbarung. Individuelle Webentwicklung wird nach vereinbartem Stundenumfang berechnet.</p>
       </section>
 
       <section className={styles.section} aria-labelledby="care-title">

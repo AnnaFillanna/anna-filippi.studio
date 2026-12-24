@@ -33,7 +33,6 @@
 .servicesLink { @include pill-control(primary); }
 .projectLink { @include pill-control; }
 .heroNote { margin-top: $space-before-note; color: $text-muted; font: 500 .875rem/1.6 $sans; }
-.heroNote::before { content: '✓'; margin-right: 10px; color: $bordeaux-accent; }
 
 .portrait {
   grid-column: 2;
@@ -70,27 +69,6 @@
   }
 }
 
-.paths {
-  padding: 0 $page-gutter $space-section;
-  color: $bordeaux;
-  h2 { font: 600 #{$text-section}/1.15 $sans; margin: 0 0 $space-md; }
-  > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: path; }
-  a {
-    @include public-card;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-height: 200px;
-    padding: clamp(22px, 2.4vw, 32px);
-    font: 600 clamp(1.25rem, 1.8vw, 1.6rem)/1.25 $sans;
-    transition: border-color .2s;
-    &::before { counter-increment: path; content: '0' counter(path); margin-bottom: 24px; color: $bordeaux-accent; font: 600 .8125rem/1.4 $sans; }
-    &:hover { border-color: $bordeaux; }
-    &:focus-visible { outline: 2px solid $bordeaux; outline-offset: 4px; }
-  }
-  small { margin-top: auto; padding-top: 20px; color: $text-muted; font: 500 .875rem/1.5 $sans; }
-}
-
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 24px; }
   .portrait { min-height: 390px; }
@@ -105,14 +83,7 @@
   .eyebrow { margin-bottom: 18px; }
   .description { margin-top: 20px; }
   .actions { margin-top: 24px; }
-  .paths { padding-bottom: $space-xl; }
-  .paths > div { grid-template-columns: 1fr; }
-  .paths a { min-height: 0; }
-  .paths a::before { margin-bottom: 16px; }
 }
 @media (max-width: 420px) {
   .actions { flex-direction: column; align-items: stretch; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .paths a { transition: none; }
 }

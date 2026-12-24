@@ -1,14 +1,11 @@
 import { imageProps } from "../../data/responsiveImage";
-import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { projects } from '../../data/projects';
 import styles from './FeaturedProjects.module.scss';
-import ProjectRating from '../ProjectRating/ProjectRating';
 
 const featuredProjects = projects.filter(project => project.featuredCategory);
 
 export default function FeaturedProjects() {
-  const reduced = useReducedMotion();
   const track = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   useEffect(() => {
@@ -94,11 +91,7 @@ export default function FeaturedProjects() {
     if (slide) scrollToSlide(slide);
   };
   return (
-    <motion.section
-      initial={reduced ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .1 }}
-      transition={{ duration: reduced ? 0 : .7, ease: [.22, 1, .36, 1] }}
-      id="ausgewaehlte-projekte" className={styles.section} aria-labelledby="featured-projects-title">
+    <section id="ausgewaehlte-projekte" className={styles.section} aria-labelledby="featured-projects-title">
       <header className={styles.heading}>
         <h2 id="featured-projects-title">Ausgewählte Projekte</h2>
         <p>Kundenprojekte und interaktive Demos</p>
@@ -149,12 +142,6 @@ export default function FeaturedProjects() {
                   {project.imagePrefix === 'dana' && <a className={styles.detailsLink} href={project.detailHref}>Über das Projekt</a>}
                 </div>
               </div>
-              {!project.status.includes('In Entwicklung') && (
-                <details className={styles.ratingDisclosure}>
-                  <summary>Projekt bewerten</summary>
-                  <ProjectRating project={project.imagePrefix} name={project.name} />
-                </details>
-              )}
             </article>
           </li>
         ))}
@@ -167,6 +154,6 @@ export default function FeaturedProjects() {
         <button className={styles.arrow} type="button" aria-label="Nächstes Projekt" aria-controls="featured-project-track" onClick={() => move(1)}>→</button>
       </div>
       <a className={styles.allProjects} href="/projekte">Projekte ansehen</a>
-    </motion.section>
+    </section>
   );
 }
