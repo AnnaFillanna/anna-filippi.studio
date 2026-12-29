@@ -49,10 +49,10 @@ export default function AboutPage() {
               <section>
                 <h3>Ausbildung &amp; praktische Erfahrung</h3>
                 <ul>
-                  <li>Fachoberschule – Technik und Elektronik</li>
-                  <li>Abgeschlossene Ausbildung zur Verkäuferin</li>
-                  <li>Sechsmonatiges Praktikum – E-Commerce &amp; Fulfillment</li>
-                  <li>Eigenes E-Commerce-Projekt FILLANNA – Shopify, aktuell im Relaunch</li>
+                  <li>Abgeschlossene Berufsausbildung zur Verkäuferin (IHK)</li>
+                  <li>Fachoberschule – Schwerpunkt Technik und Elektronik</li>
+                  <li>Sechsmonatiges Praktikum im Bereich E-Commerce &amp; Fulfillment</li>
+                  <li>Eigenes E-Commerce-Projekt FILLANNA – aktuell im Relaunch</li>
                 </ul>
               </section>
               <section>

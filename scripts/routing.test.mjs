@@ -179,7 +179,14 @@ test('about page includes the requested personal text and original portrait', as
     '<p>Zum Detail</p>',
   ]) assert.ok(!html.includes(removed), removed);
   for (const heading of ['Ausbildung &amp; Qualifikationen', 'Ausbildung &amp; praktische Erfahrung', 'Aktuelle Weiterbildungen', 'Zusätzliche Zertifikate']) assert.ok(html.includes(`<h2>${heading}</h2>`) || html.includes(`<h3>${heading}</h3>`), heading);
-  for (const item of ['Fachoberschule – Technik und Elektronik', 'Abgeschlossene Ausbildung zur Verkäuferin', 'E-Commerce &amp; Fulfillment', '2026–2027 · 20 Monate', 'Abschlussziel: internationales Zertifikat', '<strong>E-Commerce Management</strong> (10 Monate; IHK-Zertifikat als Abschlussziel)']) assert.ok(html.includes(item), item);
+  const experienceList = html.split('<h3>Ausbildung &amp; praktische Erfahrung</h3>')[1].split('</ul>')[0];
+  assert.deepEqual([...experienceList.matchAll(/<li>(.*?)<\/li>/g)].map((match) => match[1]), [
+    'Abgeschlossene Berufsausbildung zur Verkäuferin (IHK)',
+    'Fachoberschule – Schwerpunkt Technik und Elektronik',
+    'Sechsmonatiges Praktikum im Bereich E-Commerce &amp; Fulfillment',
+    'Eigenes E-Commerce-Projekt FILLANNA – aktuell im Relaunch',
+  ]);
+  for (const item of ['2026–2027 · 20 Monate', 'Abschlussziel: internationales Zertifikat', '<strong>E-Commerce Management</strong> (10 Monate; IHK-Zertifikat als Abschlussziel)']) assert.ok(html.includes(item), item);
   assert.match(html, /<strong>Full-Stack-Webentwicklung<\/strong>/);
   assert.ok(!html.includes('Zukünftige Spezialisierung'));
   assert.ok(!html.includes('In Zukunft'));
