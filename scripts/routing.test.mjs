@@ -187,8 +187,9 @@ test('about page includes the requested personal text and original portrait', as
     'Sechsmonatiges Praktikum im Bereich E-Commerce &amp; Fulfillment',
     'Eigenes E-Commerce-Projekt FILLANNA – aktuell im Relaunch',
   ]);
-  for (const item of ['2026–2027 · 20 Monate', 'Abschlussziel: internationales Zertifikat', '<strong>E-Commerce Management</strong> (10 Monate; IHK-Zertifikat als Abschlussziel)']) assert.ok(html.includes(item), item);
-  assert.match(html, /<strong>Full-Stack-Webentwicklung<\/strong>/);
+  const training = html.split('<h3>Aktuelle Weiterbildungen</h3>')[1].split('</section>')[0];
+  for (const item of ['<h4>Full-Stack-Webentwicklung</h4>', 'Yandex Practicum – Extended Program', 'Februar 2026 – Oktober 2027', '1.016 akademische Unterrichtsstunden', '<strong>Frontend-Module erfolgreich abgeschlossen</strong>', 'Backend-Entwicklung: laufende Weiterbildung', 'Abschlusszertifikat voraussichtlich im Oktober 2027', '<h4>E-Commerce Management</h4>', '10-monatige Weiterbildung', 'Angestrebter Abschluss: IHK-Zertifikat']) assert.ok(training.includes(item), item);
+  assert.ok(!training.includes('In Weiterbildung'));
   assert.ok(!html.includes('Zukünftige Spezialisierung'));
   assert.ok(!html.includes('In Zukunft'));
   assert.ok(!html.includes('Market Intelligence'));

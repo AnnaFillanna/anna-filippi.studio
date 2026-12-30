@@ -57,15 +57,24 @@ export default function AboutPage() {
               </section>
               <section>
                 <h3>Aktuelle Weiterbildungen</h3>
-                <p className={styles.status}>In Weiterbildung</p>
-                <ul>
-                  <li>
-                    <strong>Full-Stack-Webentwicklung</strong>
-                    <span>2026–2027 · 20 Monate</span>
-                    <span>Abschlussziel: internationales Zertifikat</span>
-                  </li>
-                  <li><strong>E-Commerce Management</strong> (10 Monate; IHK-Zertifikat als Abschlussziel)</li>
-                </ul>
+                <div className={styles.trainingProgram}>
+                  <h4>Full-Stack-Webentwicklung</h4>
+                  <p>Yandex Practicum – Extended Program</p>
+                  <ul>
+                    <li>Februar 2026 – Oktober 2027</li>
+                    <li>1.016 akademische Unterrichtsstunden</li>
+                    <li className={styles.completedModule}><strong>Frontend-Module erfolgreich abgeschlossen</strong></li>
+                    <li>Backend-Entwicklung: laufende Weiterbildung</li>
+                    <li>Abschlusszertifikat voraussichtlich im Oktober 2027</li>
+                  </ul>
+                </div>
+                <div className={styles.trainingProgram}>
+                  <h4>E-Commerce Management</h4>
+                  <ul>
+                    <li>10-monatige Weiterbildung</li>
+                    <li>Angestrebter Abschluss: IHK-Zertifikat</li>
+                  </ul>
+                </div>
               </section>
               <section>
                 <h3>Zusätzliche Zertifikate</h3>

@@ -66,6 +66,12 @@
 .qualificationGroups li > strong, .qualificationGroups li > span { display: block; }
 .qualificationGroups li > span { color: $text-muted; font-size: .9em; }
 .qualificationGroups li + li { margin-top: $space-xs; }
+.trainingProgram { font: #{$text-body}/1.7 $sans; overflow-wrap: anywhere; }
+.trainingProgram + .trainingProgram { margin-top: $space-md; }
+.trainingProgram h4 { margin: 0 0 $space-xs; font: inherit; font-weight: 600; }
+.trainingProgram p { margin: 0 0 $space-sm; color: $text-muted; font-size: .9em; }
+.completedModule { color: $bordeaux; }
+.completedModule strong { font-weight: 600; }
 
 .portraitDivider { display: none; }
 @media (max-width: 760px) {
