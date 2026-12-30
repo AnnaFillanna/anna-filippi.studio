@@ -157,15 +157,16 @@ test('homepage conversion links preserve portfolio ratings elsewhere and show th
 test('about page includes the requested personal text and original portrait', async () => {
   const html = await readFile('dist/ueber-mich/index.html', 'utf8');
   for (const text of [
-    'Technologie, Business und Kreativität',
-    'sechsmonatiges Praktikum im Bereich <strong>E-Commerce und Fulfillment</strong>',
-    'Shopify-Onlineshop <strong>FILLANNA</strong>',
-    'Seit Februar 2026',
-    'zehnmonatige Weiterbildung zur E-Commerce-Managerin',
+    '<strong>Technologie, Business und Kreativität</strong> – drei Bereiche, die mich begeistern und die ich bei Anna Filippi Studio miteinander verbinde.',
+    'Durch mein <strong>eigenes E-Commerce-Projekt</strong>',
+    '<strong>Gestaltung, Technik und Marketing zusammenpassen</strong>',
+    '<strong>Webentwicklung, E-Commerce und digitales Marketing</strong>',
+    '<strong>KI und Automatisierung</strong>',
+    '<strong>durchdachte digitale Lösungen</strong>',
+    'die gut aussehen, im Alltag funktionieren und zu den Zielen eines Unternehmens passen.',
     'IHK-Zertifikat',
     'Digitales Marketing, SEO, GEO und AEO',
     'SEO, GEO und AEO',
-    'Dafür steht Anna Filippi Studio.',
   ]) assert.ok(html.includes(text), text);
   assert.ok(!html.includes('So arbeite ich'));
   assert.ok(!html.includes('Mir ist der <strong>persönliche Kontakt</strong> wichtig.'));

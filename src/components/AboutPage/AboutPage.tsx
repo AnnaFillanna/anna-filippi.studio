@@ -24,15 +24,15 @@ export default function AboutPage() {
             <p className={styles.eyebrow}>ANNA FILIPPI / PERSÖNLICH</p>
             <h1 id="about-page-title" tabIndex={-1}>Hallo, ich bin Anna.</h1>
             <div className={styles.text}>
-              <p><strong>Technologie, Business und Kreativität</strong> – drei Bereiche, die mich begeistern und die ich miteinander verbinde.</p>
+              <p><strong>Technologie, Business und Kreativität</strong> – drei Bereiche, die mich begeistern und die ich bei Anna Filippi Studio miteinander verbinde.</p>
             </div>
           </div>
           <motion.div className={styles.copy} {...reveal(-30)}>
             <div className={styles.text}>
-              <p>Mein beruflicher Weg begann an einer Fachoberschule mit dem Schwerpunkt <strong>Technik und Elektronik</strong>. Nach einer Familienphase, in der ich mich meinen Kindern widmete, absolvierte ich eine Ausbildung zur Verkäuferin.</p>
-              <p>Durch ein sechsmonatiges Praktikum im Bereich <strong>E-Commerce und Fulfillment</strong> sowie meinen eigenen Shopify-Onlineshop <strong>FILLANNA</strong> sammelte ich praktische und unternehmerische Erfahrungen im Onlinehandel. Aktuell arbeite ich am Relaunch meines Shops.</p>
-              <p>Seit Februar 2026 absolviere ich eine Weiterbildung zur <strong>Full-Stack-Webentwicklerin</strong> und parallel eine zehnmonatige Weiterbildung zur E-Commerce-Managerin mit angestrebtem IHK-Zertifikat. Ergänzend habe ich Zertifikate der HubSpot Academy erworben und beschäftige mich mit <strong>SEO, GEO und AEO</strong>.</p>
-              <p>Mein Ziel ist es, Technologie und unternehmerisches Denken miteinander zu verbinden, die Herausforderungen von Unternehmen zu verstehen und passende digitale Lösungen zu entwickeln. Dafür steht Anna Filippi Studio.</p>
+              <p>Mich interessiert, wie digitale Technologien den Unternehmensalltag erleichtern und neue Geschäftsmöglichkeiten eröffnen können. Durch mein <strong>eigenes E-Commerce-Projekt</strong> kenne ich viele Fragen und Herausforderungen beim Aufbau eines Online-Business aus eigener Erfahrung.</p>
+              <p>Dabei habe ich gelernt: Eine ansprechende Website ist ein wichtiger Anfang. Damit sie ein Unternehmen sinnvoll unterstützt, müssen <strong>Gestaltung, Technik und Marketing zusammenpassen</strong> – und zu den Menschen, die man erreichen möchte.</p>
+              <p>Mit Anna Filippi Studio bringe ich <strong>Webentwicklung, E-Commerce und digitales Marketing</strong> zusammen. <strong>KI und Automatisierung</strong> interessieren mich besonders dort, wo sie Abläufe vereinfachen und mehr Zeit für das eigentliche Geschäft schaffen.</p>
+              <p>Ich lerne kontinuierlich dazu und setze neue Kenntnisse in eigenen Projekten um. Mein Anspruch ist es, <strong>durchdachte digitale Lösungen</strong> zu entwickeln, die gut aussehen, im Alltag funktionieren und zu den Zielen eines Unternehmens passen.</p>
             </div>
           </motion.div>
         </div>
